@@ -645,13 +645,17 @@ def save_gv_song_media(
     week = int(week)
     start_s = max(0, int(clip_start_sec or 0))
     dur_s = max(1, int(clip_duration_sec or 20))
+    clean_file = (audio_filename or "").strip()
+    clean_url = (audio_url or "").strip()
+    if not clean_url and clean_file:
+        clean_url = f"/api/goldenvision/audio/{clean_file}"
     media_doc = {
         "season": season,
         "week": week,
         "entry_id": int(entry_id or 0),
         "pending_id": int(pending_id or 0),
-        "audio_url": (audio_url or "").strip(),
-        "audio_filename": (audio_filename or "").strip(),
+        "audio_url": clean_url,
+        "audio_filename": clean_file,
         "doc_name": (doc_name or "").strip(),
         "clip_start_sec": start_s,
         "clip_duration_sec": dur_s,
@@ -720,13 +724,23 @@ def clear_gv_week_songs_and_audio(season: int, week: int):
     season = int(season)
     week = int(week)
     audio_docs = list(gv_audio_col.find({"season": season, "week": week}, {"_id": 0}))
+    entry_docs = list(gv_entries_col.find({"season": season, "week": week}, {"audio_filename": 1}))
     deleted_entries = gv_entries_col.delete_many({"season": season, "week": week}).deleted_count
     deleted_audio = gv_audio_col.delete_many({"season": season, "week": week}).deleted_count
     gv_ballots_col.delete_many({"season": season, "week": week})
+    files_set = {
+        (a.get("audio_filename") or "").strip()
+        for a in audio_docs
+        if (a.get("audio_filename") or "").strip()
+    } | {
+        (e.get("audio_filename") or "").strip()
+        for e in entry_docs
+        if (e.get("audio_filename") or "").strip()
+    }
     return {
         "deleted_entries": int(deleted_entries),
         "deleted_audio": int(deleted_audio),
-        "removed_files": [a.get("audio_filename", "") for a in audio_docs if a.get("audio_filename")]
+        "removed_files": list(files_set)
     }
 
 
@@ -873,8 +887,10 @@ def review_gv_pending_entry(
     if approve:
         existing = gv_entries_col.find_one({"season": season, "week": week, "user_id": target_uid})
         entry_id = int(existing["entry_id"]) if existing else int(datetime.datetime.now().timestamp() * 1000)
-        final_audio_url = (audio_url or p_doc.get("audio_url") or "").strip()
         final_audio_file = (audio_filename or p_doc.get("audio_filename") or "").strip()
+        final_audio_url = (audio_url or p_doc.get("audio_url") or "").strip()
+        if not final_audio_url and final_audio_file:
+            final_audio_url = f"/api/goldenvision/audio/{final_audio_file}"
         final_doc_name = (doc_name or p_doc.get("doc_name") or "").strip()
         start_s = max(0, int(clip_start_sec if clip_start_sec is not None else p_doc.get("clip_start_sec", 0) or 0))
         dur_s = max(1, int(clip_duration_sec if clip_duration_sec is not None else p_doc.get("clip_duration_sec", 20) or 20))
