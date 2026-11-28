@@ -295,8 +295,9 @@ async def api_ml_lobby_start(request: Request):
                 "skyEvent": data.get("skyEvent", current.get("skyEvent", "blue_moon")),
                 "turn": data.get("turn", current.get("turn", 1)),
                 "timeLeft": data.get("timeLeft", current.get("timeLeft", 165)),
-                "activeMechStage": data.get("activeMechStage", "🏝️ 3D Ada Aktif"),
+                "activeMechStage": data.get("activeMechStage", "🃏 Çekirdek Kart Aktif"),
                 "lastActionSummary": data.get("lastActionSummary", current.get("lastActionSummary", "")),
+                "anonItem": data.get("anonItem", None),
                 "lobbyMembers": members,
             }
             state = database.sync_ml_state(sync_payload)
@@ -557,8 +558,7 @@ async def api_gv_studio_media(request: Request):
         clip_start_sec=start_sec,
         clip_duration_sec=dur_sec,
     )
-    if isinstance(media_doc, dict) and audio_url and not media_doc.get("audio_url"):
-        media_doc["audio_url"] = audio_url
+    resolved_audio_url = media_doc.get("audio_url") or audio_url
     database.log_action(
         0,
         "GV_MEDIA_SAVE",
@@ -566,7 +566,7 @@ async def api_gv_studio_media(request: Request):
         "Host",
         f"Sezon {s} H{w} medya kaydı ({start_sec}sn başlangıç / {dur_sec}sn kesit).",
     )
-    return {"success": True, "media": media_doc, "audio_url": audio_url}
+    return {"success": True, "media": media_doc, "audio_url": resolved_audio_url}
 
 
 @app.post("/api/goldenvision/studio/delete-song")
@@ -743,14 +743,19 @@ async def api_gv_studio_review(request: Request):
     dur_sec = max(1, int(round(dur_val * 60.0 if dur_unit in ["min", "dk", "dakika"] else dur_val)))
     start_sec = max(0, int(data.get("clip_start_sec", 0) or 0))
 
+    audio_fname = str(data.get("audio_filename", "") or "").strip()
+    audio_u = str(data.get("audio_url", "") or "").strip()
+    if not audio_u and audio_fname:
+        audio_u = f"/api/goldenvision/audio/{_safe_audio_filename(audio_fname)}"
+
     res = database.review_gv_pending_entry(
         season=season,
         week=week,
         pending_id=pending_id,
         approve=approve,
         reject_reason=reject_reason,
-        audio_url=str(data.get("audio_url", "")),
-        audio_filename=str(data.get("audio_filename", "")),
+        audio_url=audio_u,
+        audio_filename=audio_fname,
         doc_name=str(data.get("doc_name", "")),
         clip_start_sec=start_sec,
         clip_duration_sec=dur_sec,
