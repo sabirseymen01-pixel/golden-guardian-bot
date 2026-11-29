@@ -79,6 +79,20 @@ def _resolve_audio_file_path(filename: str) -> Optional[str]:
         full_path = os.path.abspath(os.path.join(base_abs, safe_name))
         if full_path.startswith(base_abs) and os.path.isfile(full_path):
             return full_path
+
+    if hasattr(database, "get_gv_audio_record"):
+        try:
+            rec = database.get_gv_audio_record(safe_name)
+            raw_b = rec.get("audio_bytes") if rec else None
+            if raw_b:
+                os.makedirs(GV_AUDIO_DIR, exist_ok=True)
+                restore_path = os.path.abspath(os.path.join(os.path.abspath(GV_AUDIO_DIR), safe_name))
+                if restore_path.startswith(os.path.abspath(GV_AUDIO_DIR)):
+                    with open(restore_path, "wb") as rf:
+                        rf.write(bytes(raw_b))
+                    return restore_path
+        except Exception as e:
+            logger.error(f"MP3 MongoDB geri yükleme hatası ({safe_name}): {e}")
     return None
 
 
@@ -557,6 +571,7 @@ async def api_gv_studio_media(request: Request):
         doc_name=final_doc_name,
         clip_start_sec=start_sec,
         clip_duration_sec=dur_sec,
+        audio_bytes=raw_bytes if raw_bytes else None,
     )
     resolved_audio_url = media_doc.get("audio_url") or audio_url
     database.log_action(
