@@ -15,7 +15,6 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 import uvicorn
 import httpx
-import edge_tts
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup, WebAppInfo, ChatPermissions
 from telegram.ext import (
     ApplicationBuilder,
@@ -30,6 +29,13 @@ from telegram.error import Conflict
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 
 import database
+
+try:
+    import edge_tts
+    EDGE_TTS_AVAILABLE = True
+except ImportError:
+    edge_tts = None
+    EDGE_TTS_AVAILABLE = False
 
 try:
     import config
@@ -161,6 +167,8 @@ async def track_bot_group_join(update: Update, context: ContextTypes.DEFAULT_TYP
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     global tg_application
+    if not EDGE_TTS_AVAILABLE:
+        logger.warning("edge_tts yüklü değil; /api/ml/tts fallback modunda çalışacak. (requirements.txt içine edge-tts ekleyin)")
     os.makedirs(GV_AUDIO_DIR, exist_ok=True)
     database.init_db()
     async with _ml_state_lock:
@@ -256,6 +264,12 @@ async def health_check():
 @app.post("/api/ml/tts")
 async def api_ml_tts(request: Request):
     try:
+        if not EDGE_TTS_AVAILABLE or edge_tts is None:
+            return JSONResponse(
+                {"success": False, "error": "edge-tts paketi sunucuda kurulu değil."},
+                status_code=503,
+            )
+
         data = await request.json()
         text = _clean_tts_text(data.get("text", ""))
         if not text:
