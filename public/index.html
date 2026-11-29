@@ -295,6 +295,76 @@
         .modal-tab-content { display: none; flex-direction: column; gap: 8px; }
         .modal-tab-content.active { display: flex; }
 
+        /* 25 HAFTA BUTON TAKVİMİ */
+        .week-picker-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px;
+        }
+        .week-btn-pill {
+            background: linear-gradient(145deg, rgba(44, 30, 9, 0.94), rgba(22, 15, 5, 0.98));
+            border: 1.2px solid rgba(212, 175, 55, 0.45);
+            border-radius: 9px;
+            padding: 6px 4px;
+            color: var(--gold-light);
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            min-height: 40px;
+        }
+        .week-btn-pill:active { transform: scale(0.95); }
+        .week-btn-pill.selected {
+            background: linear-gradient(135deg, var(--gold-light), var(--gold-base));
+            color: #140d02;
+            border-color: #fff6c4;
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.45);
+        }
+        .week-btn-num { font-size: 8.5px; font-weight: 900; line-height: 1.1; }
+        .week-btn-sub {
+            font-size: 6px;
+            font-weight: 800;
+            line-height: 1.15;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            opacity: 0.9;
+        }
+        .week-selected-banner {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(36, 25, 8, 0.94);
+            border: 1.2px solid var(--gold-base);
+            border-radius: 10px;
+            padding: 7px 10px;
+        }
+        .week-selected-tag {
+            background: linear-gradient(135deg, var(--gold-light), var(--gold-base));
+            color: #140d02;
+            font-size: 8.5px;
+            font-weight: 900;
+            padding: 5px 9px;
+            border-radius: 7px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .week-note-preview-card {
+            background: linear-gradient(145deg, rgba(42, 29, 8, 0.95), rgba(20, 14, 4, 0.98));
+            border: 1.2px solid var(--border-gold);
+            border-left: 3px solid var(--gold-light);
+            border-radius: 10px;
+            padding: 9px 11px;
+            font-size: 8.5px;
+            line-height: 1.45;
+            color: var(--gold-light);
+        }
+
         .staff-card-box {
             background: linear-gradient(145deg, rgba(36, 25, 8, 0.92), rgba(20, 14, 4, 0.96));
             border: 1.5px solid var(--border-gold);
@@ -486,22 +556,31 @@
             </div>
 
             <div id="studio-tab-haftalar" class="modal-tab-content">
-                <select id="stEditWeekNum" onchange="loadWeekFormFromCache()"></select>
-                <select id="stEditWeekType">
+                <div style="font-size:8px; color:var(--gold-light); font-weight:900;">🗓️ Düzenlenecek Haftayı Seç (1–25 Takvimi):</div>
+                <div class="week-picker-grid" id="stWeekButtonsGrid"></div>
+
+                <div class="week-selected-banner">
+                    <span class="week-selected-tag" id="stSelectedWeekBadge">Hafta 1</span>
+                    <input type="text" id="stEditConcept" placeholder="Hafta İsmi Yaz (Örn: Madonna Haftası)" style="margin-bottom:0;" oninput="previewSelectedWeekLive()">
+                </div>
+
+                <select id="stEditWeekType" onchange="previewSelectedWeekLive()">
                     <option value="NORMAL HAFTA">NORMAL HAFTA</option>
                     <option value="ÇAKILI HAFTA">ÇAKILI HAFTA</option>
                     <option value="ÇİFT HAFTASI">ÇİFT HAFTASI</option>
                     <option value="ÖZEL HAFTA">ÖZEL HAFTA (Konsept / Saygı)</option>
                     <option value="SECOND CHANCE">SECOND CHANCE</option>
                 </select>
-                <input type="text" id="stEditConcept" placeholder="Hafta Adı / Konsept (Örn: Madonna Haftası)">
-                <textarea id="stEditRuleNote" rows="2" placeholder="Hafta kural notu..."></textarea>
+                <textarea id="stEditRuleNote" rows="2" placeholder="Host Notu (Hafta kuralı ve yarışmacılara görünecek açıklama)..." oninput="previewSelectedWeekLive()"></textarea>
                 <select id="stEditNoViewLimit">
                     <option value="false">İzlenme Sınırı: Aktif (75M / ABD-TR 50M)</option>
                     <option value="true">İzlenme Sınırı: Sınırsız</option>
                 </select>
-                <button class="gold-btn" onclick="saveGvWeekEdit(this)">Hafta Konseptini Güncelle ✨</button>
-                <div id="stWeeksOverviewList" style="display:flex; flex-direction:column; gap:4px; max-height:190px; overflow-y:auto;"></div>
+                <button class="gold-btn" onclick="saveGvWeekEdit(this)">Hafta İsmini & Host Notunu Kaydet ✨</button>
+
+                <div class="week-note-preview-card" id="stWeekHostNotePreview">
+                    Takvimden bir haftaya dokunduğunda o haftanın Host notu ve detayları burada görünür.
+                </div>
             </div>
 
             <div id="studio-tab-yetki" class="modal-tab-content">
@@ -628,6 +707,7 @@
         let isFounder = String(user.id) === FOUNDER_TG_ID;
         let canGvStudio = isFounder;
         let studioDataCache = null;
+        let selectedEditWeekNum = 1;
         let globalGroupsCache = [];
         let staffCache = [];
         let gvHostsMap = {};
@@ -839,10 +919,7 @@
             if (!wk) return '';
             const concept = String(wk.concept || '').trim();
             const wtype = String(wk.week_type || '').trim();
-            if (wtype.toUpperCase().includes('ÖZEL') && concept && !concept.toLowerCase().startsWith('özel konsept')) {
-                return concept;
-            }
-            if (concept && wtype === 'NORMAL HAFTA') {
+            if (concept && !concept.toLowerCase().startsWith('standart eurovision haftası') && !concept.toLowerCase().startsWith('özel konsept / saygı haftası')) {
                 return concept;
             }
             return wtype || concept || '';
@@ -874,16 +951,16 @@
             document.getElementById('gvStudioSummary').innerText =
                 `Sezon ${s} • Hafta ${w} (${activeWeekLabel}) • Onay Bekleyen: ${studioDataCache.pending_entries?.length || 0} • Onaylı: ${studioDataCache.entries?.length || 0}`;
 
-            const prevEditWeek = document.getElementById('stEditWeekNum').value;
             const opts = Array.from({length: 25}, (_, i) => i + 1).map(num => {
                 const wObj = (studioDataCache.weeks || []).find(x => Number(x.week) === num);
                 const lbl = formatStudioWeekTitle(wObj);
                 return `<option value="${num}">Hafta ${num}${lbl ? ` • ${lbl}` : ''}</option>`;
             }).join('');
             document.getElementById('stWeekSelect').innerHTML = opts;
-            document.getElementById('stEditWeekNum').innerHTML = opts;
             document.getElementById('stWeekSelect').value = String(w);
-            document.getElementById('stEditWeekNum').value = prevEditWeek || String(w);
+            if (!selectedEditWeekNum || selectedEditWeekNum < 1 || selectedEditWeekNum > 25) {
+                selectedEditWeekNum = Number(w);
+            }
 
             document.getElementById('stDurationInput').value = st.song_duration_sec || 120;
             document.getElementById('stGenLimitInput').value = st.max_views_million || 75;
@@ -1256,27 +1333,51 @@
         }
 
         function pickWeekToEdit(weekNum) {
-            const sel = document.getElementById('stEditWeekNum');
-            if (sel) {
-                sel.value = String(weekNum);
-                loadWeekFormFromCache();
-                playStaffSfx('tap');
+            selectedEditWeekNum = Number(weekNum || 1);
+            loadWeekFormFromCache();
+            playStaffSfx('tap');
+        }
+
+        function previewSelectedWeekLive() {
+            const wNum = Number(selectedEditWeekNum || 1);
+            const nameVal = document.getElementById('stEditConcept').value.trim();
+            const typeVal = document.getElementById('stEditWeekType').value;
+            const noteVal = document.getElementById('stEditRuleNote').value.trim();
+            const badge = document.getElementById('stSelectedWeekBadge');
+            const previewBox = document.getElementById('stWeekHostNotePreview');
+            if (badge) {
+                badge.innerText = nameVal ? `H${wNum} • ${nameVal}` : `Hafta ${wNum}`;
+            }
+            if (previewBox) {
+                previewBox.innerHTML =
+                    `<b>🗓️ Hafta ${wNum}: ${nameVal || typeVal}</b> <span style="opacity:0.8;">[${typeVal}]</span><br>` +
+                    `📝 <b>Host Notu:</b> ${noteVal || 'Bu hafta için henüz Host notu girilmedi.'}`;
             }
         }
 
         function loadWeekFormFromCache() {
             if (!studioDataCache) return;
-            const wNum = Number(document.getElementById('stEditWeekNum').value || 1);
+            const wNum = Number(selectedEditWeekNum || 1);
             const wk = (studioDataCache.weeks || []).find(x => Number(x.week) === wNum) || {};
             document.getElementById('stEditWeekType').value = wk.week_type || 'NORMAL HAFTA';
             document.getElementById('stEditConcept').value = wk.concept || '';
             document.getElementById('stEditRuleNote').value = wk.rule_note || '';
             document.getElementById('stEditNoViewLimit').value = String(Boolean(wk.no_view_limit));
 
-            document.getElementById('stWeeksOverviewList').innerHTML = (studioDataCache.weeks || []).map(x => {
-                const displayTitle = formatStudioWeekTitle(x);
-                return `<div class="log-item" onclick="pickWeekToEdit(${x.week})"><b style="color:var(--gold-light);">H${x.week} • ${displayTitle}</b><span>[${x.week_type}] ${x.concept ? `— ${x.concept}` : ''} ${x.no_view_limit ? '• Sınırsız İzlenme' : ''}</span></div>`;
-            }).join('');
+            const gridEl = document.getElementById('stWeekButtonsGrid');
+            if (gridEl) {
+                gridEl.innerHTML = (studioDataCache.weeks || []).map(x => {
+                    const displayTitle = formatStudioWeekTitle(x);
+                    const isSel = Number(x.week) === wNum;
+                    return `
+                        <button type="button" class="week-btn-pill ${isSel ? 'selected' : ''}" onclick="pickWeekToEdit(${x.week})">
+                            <span class="week-btn-num">H${x.week}</span>
+                            <span class="week-btn-sub">${displayTitle}</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+            previewSelectedWeekLive();
         }
 
         async function saveGvStudioState(btn) {
@@ -1333,7 +1434,7 @@
             if (btn) btn.disabled = true;
             try {
                 const season = studioDataCache?.season || 3;
-                const week = Number(document.getElementById('stEditWeekNum').value || 1);
+                const week = Number(selectedEditWeekNum || 1);
                 const conceptVal = document.getElementById('stEditConcept').value.trim();
                 const updates = {
                     week_type: document.getElementById('stEditWeekType').value,
