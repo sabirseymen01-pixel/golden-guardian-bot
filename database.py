@@ -2,6 +2,7 @@ import os
 import datetime
 from typing import Optional
 from pymongo import MongoClient
+from bson.binary import Binary
 
 MONGO_URI = os.environ.get("MONGO_URI", "mongodb://localhost:27017/")
 DB_NAME = os.environ.get("MONGO_DB_NAME", "golden_guardian_db")
@@ -592,6 +593,13 @@ def trigger_grand_finale(season: int, week: int):
         {"season": season, "week": week},
         {"$set": {"voting_open": False, "results_published": True, "grand_finale_triggered": True}}
     )
+    audio_docs = list(gv_audio_col.find({"season": season, "week": week}, {"audio_filename": 1}))
+    gv_audio_col.delete_many({"season": season, "week": week})
+    gv_entries_col.update_many(
+        {"season": season, "week": week},
+        {"$set": {"audio_url": "", "audio_filename": ""}}
+    )
+    return [a.get("audio_filename", "") for a in audio_docs if a.get("audio_filename")]
 
 
 def update_gv_week(season: int, week: int, updates: dict):
@@ -639,7 +647,8 @@ def restart_gv_week(season: int, week: int):
 def save_gv_song_media(
     season: int, week: int, entry_id: int = 0, pending_id: int = 0,
     audio_url: str = "", audio_filename: str = "", doc_name: str = "",
-    clip_start_sec: int = 0, clip_duration_sec: int = 20
+    clip_start_sec: int = 0, clip_duration_sec: int = 20,
+    audio_bytes: Optional[bytes] = None
 ):
     season = int(season)
     week = int(week)
@@ -649,6 +658,7 @@ def save_gv_song_media(
     clean_url = (audio_url or "").strip()
     if not clean_url and clean_file:
         clean_url = f"/api/goldenvision/audio/{clean_file}"
+
     media_doc = {
         "season": season,
         "week": week,
@@ -661,8 +671,18 @@ def save_gv_song_media(
         "clip_duration_sec": dur_s,
         "updated_at": datetime.datetime.now().strftime("%d.%m.%Y %H:%M:%S")
     }
+
+    db_payload = {**media_doc}
+    if audio_bytes:
+        db_payload["audio_bytes"] = Binary(audio_bytes)
+
     if entry_id:
-        gv_audio_col.update_one({"season": season, "week": week, "entry_id": int(entry_id)}, {"$set": media_doc}, upsert=True)
+        set_doc = {**db_payload}
+        if not audio_bytes:
+            existing_aud = gv_audio_col.find_one({"season": season, "week": week, "entry_id": int(entry_id)}, {"audio_bytes": 1})
+            if existing_aud and existing_aud.get("audio_bytes"):
+                set_doc["audio_bytes"] = existing_aud["audio_bytes"]
+        gv_audio_col.update_one({"season": season, "week": week, "entry_id": int(entry_id)}, {"$set": set_doc}, upsert=True)
         gv_entries_col.update_one(
             {"season": season, "week": week, "entry_id": int(entry_id)},
             {"$set": {
@@ -674,6 +694,12 @@ def save_gv_song_media(
             }}
         )
     if pending_id:
+        set_p = {**db_payload}
+        if not audio_bytes:
+            existing_p = gv_audio_col.find_one({"season": season, "week": week, "pending_id": int(pending_id)}, {"audio_bytes": 1})
+            if existing_p and existing_p.get("audio_bytes"):
+                set_p["audio_bytes"] = existing_p["audio_bytes"]
+        gv_audio_col.update_one({"season": season, "week": week, "pending_id": int(pending_id)}, {"$set": set_p}, upsert=True)
         gv_pending_col.update_one(
             {"season": season, "week": week, "pending_id": int(pending_id)},
             {"$set": {
@@ -685,6 +711,16 @@ def save_gv_song_media(
             }}
         )
     return media_doc
+
+
+def get_gv_audio_record(filename: str) -> Optional[dict]:
+    clean_file = (filename or "").strip()
+    if not clean_file:
+        return None
+    try:
+        return gv_audio_col.find_one({"audio_filename": clean_file, "audio_bytes": {"$exists": True}})
+    except Exception:
+        return None
 
 
 def delete_gv_approved_entry(season: int, week: int, entry_id: int):
@@ -723,7 +759,7 @@ def delete_gv_approved_entry(season: int, week: int, entry_id: int):
 def clear_gv_week_songs_and_audio(season: int, week: int):
     season = int(season)
     week = int(week)
-    audio_docs = list(gv_audio_col.find({"season": season, "week": week}, {"_id": 0}))
+    audio_docs = list(gv_audio_col.find({"season": season, "week": week}, {"audio_filename": 1}))
     entry_docs = list(gv_entries_col.find({"season": season, "week": week}, {"audio_filename": 1}))
     deleted_entries = gv_entries_col.delete_many({"season": season, "week": week}).deleted_count
     deleted_audio = gv_audio_col.delete_many({"season": season, "week": week}).deleted_count
