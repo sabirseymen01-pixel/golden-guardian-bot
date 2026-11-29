@@ -177,7 +177,7 @@
     .cycle-text .timer { font-size: 10px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; line-height: 1.05; }
 
     .brand-ports { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .brand-title { text-align: right; max-width: 115px; }
+    .brand-title { text-align: right; max-width: 118px; }
     .brand-title h2 { font-size: 10px; letter-spacing: 0.5px; color: var(--gold); font-weight: 900; line-height: 1.05; white-space: nowrap; }
     .brand-title span { font-size: 7.5px; color: var(--text-muted); font-weight: 700; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
@@ -414,7 +414,7 @@
     .center-single-box {
       position: relative;
       z-index: 7;
-      width: min(92%, 340px);
+      width: min(92%, 346px);
       background: linear-gradient(155deg, rgba(13, 29, 58, 0.95), rgba(7, 15, 33, 0.97));
       border: 1.6px solid var(--gold);
       box-shadow: 0 10px 26px rgba(3, 8, 20, 0.78), inset 0 0 0 1px rgba(253, 230, 138, 0.2);
@@ -794,7 +794,7 @@
       <div class="cycle-icon" id="sun-icon">☀️</div>
       <div class="cycle-text">
         <div class="phase" id="phase-label">ŞAFAK 1 • GECE</div>
-        <div class="timer" id="phase-timer">00:45</div>
+        <div class="timer" id="phase-timer">TUR 1/3</div>
       </div>
       <div class="cycle-icon active-moon" id="moon-icon">🌙</div>
     </div>
@@ -802,7 +802,7 @@
     <div class="brand-ports">
       <div class="brand-title">
         <h2>MINI LEGENDS</h2>
-        <span id="turn-counter">BRESKAVICA • TUR 1</span>
+        <span id="turn-counter">ŞAFAK 1 • TUR 1/3</span>
       </div>
 
       <div class="port-btn lobby-port" id="lobby-port-btn" onclick="openLobbyModal()" title="Lobi Penceresini Aç">
@@ -861,8 +861,8 @@
 
       <div class="island-sky-bar">
         <span id="sky-event-label" style="color:var(--blue-glow); font-weight:800;">🏛️ Lobi Arenası</span>
-        <span id="mode-scenario-label" style="color:var(--gold); font-weight:700;">Mod: Anonim Eşit Taraf</span>
-        <button class="mini-btn" style="flex:none; padding:1.5px 6px;" onclick="advancePhase()">⏭️ Faz İlerle</button>
+        <span id="mode-scenario-label" style="color:var(--gold); font-weight:700;">Konsept: 3 Tur Kısa</span>
+        <button class="mini-btn" style="flex:none; padding:1.5px 6px;" onclick="advancePhase()">⏭️ Tur İlerle</button>
       </div>
 
       <div class="balance-strip" id="balance-strip">
@@ -877,7 +877,7 @@
       <div class="center-single-box" id="center-single-box">
         <div class="center-box-top">
           <span id="center-box-mode-tag">🎯 MERKEZ SAHNE KUTUSU</span>
-          <span class="center-turn-pill" id="center-turn-pill">TUR 1/6</span>
+          <span class="center-turn-pill" id="center-turn-pill">ŞAFAK 1 • TUR 1/3</span>
         </div>
 
         <div id="center-active-view">
@@ -885,7 +885,7 @@
             <div class="center-hero-avatar" id="center-active-avatar"></div>
             <div class="center-hero-meta">
               <div class="center-hero-title" id="center-active-hero-name">Muhafız Galadriel</div>
-              <div class="center-hero-actor" id="center-active-player-handle">@breskavica • Sıra Bekleniyor</div>
+              <div class="center-hero-actor" id="center-active-player-handle">Anonim Sahne • Şafak Vakti Hesabı</div>
             </div>
           </div>
           <div class="center-socket-banner" id="center-socket-banner">
@@ -906,7 +906,7 @@
         <div class="voice-wave"><span></span><span></span><span></span></div>
         <div class="subtitle-text">
           <span class="subtitle-speaker gold-lettering" id="sub-speaker">YÖNLENDİRME:</span>
-          <span class="gold-foil-quote" id="sub-content">Adım 1: LOBBY butonuna tıkla • Adım 2: Tur süresini seç, Katıl ve Hazır ver • Adım 3: START ile başla.</span>
+          <span class="gold-foil-quote" id="sub-content">Adım 1: LOBBY butonuna tıkla • Adım 2: 4 tur konseptinden birini seç, Katıl ve Hazır ver • Adım 3: START ile başla.</span>
         </div>
       </div>
     </section>
@@ -940,11 +940,11 @@
   <footer class="bottom-hud">
     <button class="nav-tab active" onclick="switchTab(this)">🃏 ÇEKİRDEK KART</button>
     <button class="nav-tab" onclick="openModal('roles-modal')">🎭 Legends Hero</button>
-    <button class="nav-tab" onclick="onCollectiveAction()">⏭️ SIRA / HAMLE GEÇ</button>
+    <button class="nav-tab" onclick="onCollectiveAction()">⏭️ SIRA / TUR GEÇ</button>
     <button class="nav-tab" onclick="finishMatchAndShowResults()">🏁 MAÇI BİTİR</button>
     <button class="nav-tab" onclick="openModal('guide-modal')">📖 KILAVUZ</button>
     <button class="nav-tab" onclick="openModal('scoreboard-modal')">🏆 SONUÇ &amp; LEVEL</button>
-    <button class="nav-tab" onclick="openModal('profile-modal')">👤 PROFİL</button>
+    <button class="nav-tab" onclick="openModal('profile-modal')">👤 PROFİL &amp; SES</button>
   </footer>
 
   <!-- LOBBY PENCERESİ -->
@@ -962,7 +962,7 @@
           </div>
           <div>
             <h3 style="font-size:12.5px; color:var(--gold);">MINI LEGENDS — LOBBY</h3>
-            <span style="font-size:8.5px; color:#cbd5e1;">BRESKAVICA • Tur Süresi &amp; Hazırlık</span>
+            <span style="font-size:8.5px; color:#cbd5e1;">BRESKAVICA • 4 Tur Konsepti &amp; Şafak Vakti</span>
           </div>
         </div>
         <button class="close-btn" onclick="closeModal('lobby-modal')">&times;</button>
@@ -978,19 +978,18 @@
             <option value="night">Başlangıç: Gece</option>
             <option value="day">Başlangıç: Şafak</option>
           </select>
-          <select id="lobby-turn-duration-select" style="width:auto;" onchange="onLobbyConfigChange()">
-            <option value="30">Tur Süresi: 30 sn</option>
-            <option value="45" selected>Tur Süresi: 45 sn</option>
-            <option value="60">Tur Süresi: 60 sn</option>
-            <option value="90">Tur Süresi: 90 sn</option>
-            <option value="120">Tur Süresi: 120 sn</option>
+          <select id="lobby-turn-concept-select" style="width:auto;" onchange="onLobbyConfigChange()">
+            <option value="3" selected>Konsept 1: Kısa Tur (3 Tur)</option>
+            <option value="5">Konsept 2: Uzun Tur (5 Tur)</option>
+            <option value="7">Konsept 3: Şafak Seferi (7 Tur)</option>
+            <option value="9">Konsept 4: Kadim Efsane (9 Tur)</option>
           </select>
           <button class="secondary-btn" onclick="joinCurrentUserToLobby()">+ Lobby'ye Katıl</button>
           <button class="secondary-btn" id="lobby-self-ready-btn" onclick="toggleSelfReady()">✅ Hazır Ver</button>
           <button class="action-btn" id="lobby-start-btn" style="display:none;" onclick="startMatchFromLobby()">▶ START</button>
         </div>
 
-        <div id="lobby-ready-summary" style="font-size:10.5px; color:var(--blue-glow); font-weight:800;">Lobby'de Katılımcı: 0 • Hazır: 0/0</div>
+        <div id="lobby-ready-summary" style="font-size:10.5px; color:var(--blue-glow); font-weight:800;">Lobby'de Katılımcı: 0 • Hazır: 0/0 • Konsept: 3 Tur</div>
 
         <div style="font-size:10px; font-weight:800; color:var(--gold);">LOBBY KATILIMCILARI:</div>
         <div class="lobby-players-grid" id="lobby-players-grid"></div>
@@ -1023,21 +1022,21 @@
         <button class="close-btn" onclick="closeModal('guide-modal')">&times;</button>
       </div>
       <div class="modal-body">
-        <h4 style="color:var(--gold);">1. Lobi ve Tur Süresi</h4>
-        <p>Üstteki <strong>LOBBY</strong> butonundan tur süresini (30–120 sn) ayarla, <strong>Katıl</strong> ve <strong>Hazır Ver</strong> ardından <strong>START</strong> ile başla.</p>
-        <h4 style="color:var(--blue-glow);">2. Merkez Kutu &amp; Soket Akışı</h4>
-        <p>Eylem sırası kimdeyse o oyuncunun kahramanı ve bastığı soket yeteneği merkez kutuda görünür. Tur bitince sıra otomatik sonraki oyuncuya geçer.</p>
+        <h4 style="color:var(--gold);">1. 4 Tur Konsepti &amp; Şafak Vakti</h4>
+        <p>Lobide 3, 5, 7 veya 9 turluk konsept seçilir. Her 2 tur 1 Şafak Vakti ilerletir ve oyun süresi tur sayısına göre hesaplanır.</p>
+        <h4 style="color:var(--blue-glow);">2. Oyun İçi Anonimlik &amp; Merkez Kutu</h4>
+        <p>Oyun sırasında kullanıcı adları gizlidir; sıra kimdeyse kahramanı merkez kutuda görünür ve hangi soketi kullandığı açıkça belirtilir.</p>
         <h4 style="color:var(--purple-glow);">3. Oyun Sonu</h4>
-        <p>6. tur tamamlandığında veya <strong>MAÇI BİTİR</strong> dendiğinde merkez kutucukta kazananlar, kaybedenler ve kullanıcı adlı sıralama listelenir.</p>
+        <p>Seçilen tur tamamlandığında veya <strong>MAÇI BİTİR</strong> dendiğinde merkez kutuda kazananlar, kaybedenler ve sıralama kullanıcı adlarıyla açıklanır.</p>
       </div>
     </div>
   </div>
 
-  <!-- PROFİL MODALI -->
+  <!-- PROFİL & SES MODALI -->
   <div class="modal-backdrop" id="profile-modal">
     <div class="modal-box">
       <div class="modal-header">
-        <h3>👤 Oyuncu Profili &amp; Ses Ayarları</h3>
+        <h3>👤 Oyuncu Profili &amp; Edge TTS Ses Ayarları</h3>
         <button class="close-btn" onclick="closeModal('profile-modal')">&times;</button>
       </div>
       <div class="modal-body">
@@ -1051,9 +1050,16 @@
           <option value="Gündüz">Gündüz Tarafı • Savunma &amp; Konsey</option>
           <option value="Gece">Gece Tarafı • Gölge &amp; Kozmik</option>
         </select>
+        <label>Sesli Yönlendirme Karakteri (Edge TTS):</label>
+        <select id="input-voice-mode">
+          <option value="hero">Kahramana Göre (Kadın / Erkek)</option>
+          <option value="random">Oyun İçi Rastgele (Kadın / Erkek)</option>
+          <option value="female">Sadece Kadın Ses</option>
+          <option value="male">Sadece Erkek Ses</option>
+        </select>
         <div style="display:flex; align-items:center; gap:8px;">
           <input type="checkbox" id="toggle-sound" checked style="width:16px; height:16px;" />
-          <label for="toggle-sound">Ses Efektleri &amp; Türkçe Sesli Okuma (TTS) Aktif</label>
+          <label for="toggle-sound">Edge TTS Sesli Yönlendirme Aktif</label>
         </div>
         <button class="action-btn" onclick="saveProfile()">💾 Kaydet</button>
       </div>
@@ -1088,7 +1094,7 @@
       {
         id: 'galadriel', name: 'Muhafız Galadriel', gender: 'female', group: 'Gündüz', emoji: '🛡️', color: '#f5c451', badge: 'ŞAFAK SİPERİ',
         quote: 'Işığım sönmeden bu kalenin tek bir taşına bile dokunamazsınız.',
-        ulti: { name: 'Şafak Siperi (Ulti)', socketId: 'galadriel_ulti', itemName: 'Şafak Aegis Mührü', itemTag: 'SOKET ULTİ • +16 GÜNDÜZ', desc: '2. Şafak sonrası: Gündüz tarafının savunma ve oylama gücünü mühürler.', effectType: 'dawn_aegis', delta: 16 },
+        ulti: { name: 'Şafak Siperi (Ulti)', socketId: 'galadriel_ulti', itemName: 'Şafak Aegis Mührü', itemTag: 'SOKET ULTİ • +16 GÜNDÜZ', desc: 'Şafak ilerledikçe gündüz tarafının savunma gücünü mühürler.', effectType: 'dawn_aegis', delta: 16 },
         passives: [
           { name: 'Kutsal Kalkan', socketId: 'galadriel_p1', itemName: 'Gümüş Rün Kalkanı', itemTag: 'SOKET 1 • +8 GÜNDÜZ', desc: 'Gündüz tarafının savunma gücünü artırır.', delta: 8 },
           { name: 'Adalet Mührü', socketId: 'galadriel_p2', itemName: 'Denge Terazisi İtemi', itemTag: 'SOKET 2 • +7 GÜNDÜZ', desc: 'Taraf dengesini gündüz lehine güçlendirir.', delta: 7 }
@@ -1097,7 +1103,7 @@
       {
         id: 'helen', name: 'Stratejist Helen', gender: 'female', group: 'Gündüz', emoji: '👑', color: '#fbbf24', badge: 'ALTIN KONSEY',
         quote: 'Akıl ve zarafet kılıçtan keskindir, bu masanın kaderini ben çizerim.',
-        ulti: { name: 'Altın Konsey (Ulti)', socketId: 'helen_ulti', itemName: 'Hükümdar Mührü', itemTag: 'SOKET ULTİ • +15 GÜNDÜZ', desc: '2. Şafak sonrası: Toplu hamlelerde oylama etkisini artırır.', effectType: 'council_boost', delta: 15 },
+        ulti: { name: 'Altın Konsey (Ulti)', socketId: 'helen_ulti', itemName: 'Hükümdar Mührü', itemTag: 'SOKET ULTİ • +15 GÜNDÜZ', desc: 'Toplu hamlelerde oylama etkisini artırır.', effectType: 'council_boost', delta: 15 },
         passives: [
           { name: 'Stratejik Deha', socketId: 'helen_p1', itemName: 'Taktik Ferman İtemi', itemTag: 'SOKET 1 • +8 GÜNDÜZ', desc: 'Toplu hamle koordinasyonu sağlar.', delta: 8 },
           { name: 'Diplomatik Hamle', socketId: 'helen_p2', itemName: 'Mütareke Mühürü', itemTag: 'SOKET 2 • +6 GÜNDÜZ', desc: 'Baskıyı azaltıp gündüz puanı kazandırır.', delta: 6 }
@@ -1106,7 +1112,7 @@
       {
         id: 'estes', name: 'Şifacı Estes', gender: 'male', group: 'Gündüz', emoji: '🌿', color: '#34d399', badge: 'AY PINARI',
         quote: 'Ay ışığının şefkati en derin yaraları bile yeniden hayata döndürür.',
-        ulti: { name: 'Yaşam Pınarı (Ulti)', socketId: 'estes_ulti', itemName: 'Zümrüt Pınar İksiri', itemTag: 'SOKET ULTİ • +14 GÜNDÜZ', desc: '2. Şafak sonrası: Zayıflayan tarafı yeniden güçlendirir.', effectType: 'spring_revive', delta: 14 },
+        ulti: { name: 'Yaşam Pınarı (Ulti)', socketId: 'estes_ulti', itemName: 'Zümrüt Pınar İksiri', itemTag: 'SOKET ULTİ • +14 GÜNDÜZ', desc: 'Zayıflayan tarafı yeniden güçlendirir.', effectType: 'spring_revive', delta: 14 },
         passives: [
           { name: 'Işık Şifası', socketId: 'estes_p1', itemName: 'Şifa Yaprağı İtemi', itemTag: 'SOKET 1 • +7 GÜNDÜZ', desc: 'Gündüz dayanıklılığını yeniler.', delta: 7 },
           { name: 'Kutsal Bağ', socketId: 'estes_p2', itemName: 'Uyum Kristali', itemTag: 'SOKET 2 • +6 GÜNDÜZ', desc: 'Taraf uyumunu güçlendirir.', delta: 6 }
@@ -1115,7 +1121,7 @@
       {
         id: 'sabrina', name: 'Tanrıça Sabrina', gender: 'female', group: 'Gece', emoji: '⏳', color: '#c084fc', badge: 'KOZMİK TUTULMA',
         quote: 'Zaman benim emrimde akar, geçmişi siler ve geleceği yeniden yazarım.',
-        ulti: { name: 'Kozmik Tutulma (Ulti)', socketId: 'sabrina_ulti', itemName: 'Kozmik Tutulma Küresi', itemTag: 'SOKET ULTİ • +16 GECE', desc: '2. Şafak sonrası: Gökyüzü olayını tetikler ve gece gücünü artırır.', effectType: 'sabrina_cosmic', delta: -16 },
+        ulti: { name: 'Kozmik Tutulma (Ulti)', socketId: 'sabrina_ulti', itemName: 'Kozmik Tutulma Küresi', itemTag: 'SOKET ULTİ • +16 GECE', desc: 'Gökyüzü olayını tetikler ve gece gücünü artırır.', effectType: 'sabrina_cosmic', delta: -16 },
         passives: [
           { name: 'Zamanı Bükme', socketId: 'sabrina_p1', itemName: 'Astral Akrep İtemi', itemTag: 'SOKET 1 • +8 GECE', desc: 'Gece baskısını artırır.', delta: -8 },
           { name: 'Kader Döngüsü', socketId: 'sabrina_p2', itemName: 'Kader Çarkı', itemTag: 'SOKET 2 • +7 GECE', desc: 'Gece hamle etkisini güçlendirir.', delta: -7 }
@@ -1124,7 +1130,7 @@
       {
         id: 'eudora', name: 'Büyücü Eudora', gender: 'female', group: 'Gece', emoji: '⚡', color: '#38bdf8', badge: 'FIRTINA KAHİNİ',
         quote: 'Gökyüzünün gazabı ve kadim yıldırım parmaklarımın ucunda.',
-        ulti: { name: 'Fırtına Kırılımı (Ulti)', socketId: 'eudora_ulti', itemName: 'Yıldırım Çekirdeği', itemTag: 'SOKET ULTİ • +15 GECE', desc: '2. Şafak sonrası: Karşı tarafın dengesini sarsar.', effectType: 'storm_shift', delta: -15 },
+        ulti: { name: 'Fırtına Kırılımı (Ulti)', socketId: 'eudora_ulti', itemName: 'Yıldırım Çekirdeği', itemTag: 'SOKET ULTİ • +15 GECE', desc: 'Karşı tarafın dengesini sarsar.', effectType: 'storm_shift', delta: -15 },
         passives: [
           { name: 'Arkane Patlaması', socketId: 'eudora_p1', itemName: 'Arkane Kristali', itemTag: 'SOKET 1 • +8 GECE', desc: 'Gece enerjisini yükseltir.', delta: -8 },
           { name: 'Yıldırım Zinciri', socketId: 'eudora_p2', itemName: 'Voltaj İletkeni', itemTag: 'SOKET 2 • +7 GECE', desc: 'Gece saldırı zinciri kurar.', delta: -7 }
@@ -1133,7 +1139,7 @@
       {
         id: 'alkarisi', name: 'Alkarısı', gender: 'female', group: 'Gece', emoji: '👹', color: '#fb7185', badge: 'KIZIL GÖLGE',
         quote: 'Gecenin en derin gölgesinden geldim, nefesinizi kesmeye hazırım.',
-        ulti: { name: 'Kabus Çöküşü (Ulti)', socketId: 'alkarisi_ulti', itemName: 'Kızıl Karabasan İtemi', itemTag: 'SOKET ULTİ • +16 GECE', desc: '2. Şafak sonrası: Gece baskısını en üst seviyeye çıkarır.', effectType: 'nightmare_tide', delta: -16 },
+        ulti: { name: 'Kabus Çöküşü (Ulti)', socketId: 'alkarisi_ulti', itemName: 'Kızıl Karabasan İtemi', itemTag: 'SOKET ULTİ • +16 GECE', desc: 'Gece baskısını en üst seviyeye çıkarır.', effectType: 'nightmare_tide', delta: -16 },
         passives: [
           { name: 'Gece Karabasanı', socketId: 'alkarisi_p1', itemName: 'Gölge Dumanı İtemi', itemTag: 'SOKET 1 • +8 GECE', desc: 'Gece etkisini derinleştirir.', delta: -8 },
           { name: 'Kızıl Fısıltı', socketId: 'alkarisi_p2', itemName: 'Kızıl Tılsım', itemTag: 'SOKET 2 • +7 GECE', desc: 'Gece hamlesine bonus ekler.', delta: -7 }
@@ -1141,8 +1147,14 @@
       }
     ];
 
-    const MAX_TURNS = 6;
-    const STATE_KEY = 'mini_legends_state_v7';
+    const TURN_CONCEPTS = {
+      3: '3 Tur Kısa',
+      5: '5 Tur Uzun',
+      7: '7 Tur Şafak Seferi',
+      9: '9 Tur Kadim Efsane'
+    };
+
+    const STATE_KEY = 'mini_legends_state_v8';
     const CLOUD_KEY = 'mini_legends_cloud_v1';
     const FOUNDER_ID = '8245373459';
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
@@ -1175,6 +1187,11 @@
     const currentUserId = String(tgUser.id);
     const autoTgName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ') || tgUser.username || 'Oyuncu';
     const autoTgHandle = tgUser.username ? `@${tgUser.username.replace(/^@/, '')}` : `@oyuncu_${currentUserId.slice(-4)}`;
+
+    function computeDawnFromTurn(turnNum) {
+      const t = Math.max(1, Number(turnNum || 1));
+      return Math.max(1, Math.floor((t - 1) / 2) + 1);
+    }
 
     function shuffleList(arr) {
       const copy = [...arr];
@@ -1238,13 +1255,12 @@
         gameEnded: false,
         mode: 'anon_equal',
         startPhase: 'night',
-        turnDurationSec: 45,
+        maxTurns: 3,
         isNight: true,
         dawnCount: 1,
         skyEvent: 'blue_moon',
         turn: 1,
         activeTurnIndex: 0,
-        timeLeft: 45,
         gold: 1450,
         mana: 780,
         gem: 4,
@@ -1252,35 +1268,38 @@
         nightPower: 50,
         socketCooldowns: { ulti: 0, p1: 0, p2: 0 },
         lastSocketInfo: 'Henüz soket basılmadı • Sağ paneldeki yetenek soketine basarak hamle yap.',
-        lastSocketActorHandle: '',
-        lastSocketHeroName: '',
-        lastActionSummary: 'Adım 1: LOBBY butonuna tıkla • Adım 2: Tur süresini seç, Katıl ve Hazır ver • Adım 3: START ile başla.',
+        lastActionSummary: 'Adım 1: LOBBY butonuna tıkla • Adım 2: Tur konseptini seç, Katıl ve Hazır ver • Adım 3: START ile başla.',
         lobbyMembers: []
       };
       try {
         const parsed = JSON.parse(localStorage.getItem(STATE_KEY));
+        const maxTurns = Number(parsed?.maxTurns || 3);
+        const turn = Math.max(1, Number(parsed?.turn || 1));
         return parsed
           ? {
               ...fallback,
               ...parsed,
-              turnDurationSec: Number(parsed.turnDurationSec || 45),
+              maxTurns: TURN_CONCEPTS[maxTurns] ? maxTurns : 3,
+              turn,
+              dawnCount: computeDawnFromTurn(turn),
               socketCooldowns: { ulti: 0, p1: 0, p2: 0, ...(parsed.socketCooldowns || {}) },
               profile: {
                 displayName: cloudProfiles[currentUserId].name || autoTgName,
                 handle: cloudProfiles[currentUserId].handle || autoTgHandle,
                 preferredSide: 'Gündüz',
+                voiceMode: 'hero',
                 soundEnabled: true,
                 ...(parsed.profile || {})
               }
             }
           : {
               ...fallback,
-              profile: { displayName: cloudProfiles[currentUserId].name || autoTgName, handle: autoTgHandle, preferredSide: 'Gündüz', soundEnabled: true }
+              profile: { displayName: cloudProfiles[currentUserId].name || autoTgName, handle: autoTgHandle, preferredSide: 'Gündüz', voiceMode: 'hero', soundEnabled: true }
             };
       } catch (e) {
         return {
           ...fallback,
-          profile: { displayName: cloudProfiles[currentUserId].name || autoTgName, handle: autoTgHandle, preferredSide: 'Gündüz', soundEnabled: true }
+          profile: { displayName: cloudProfiles[currentUserId].name || autoTgName, handle: autoTgHandle, preferredSide: 'Gündüz', voiceMode: 'hero', soundEnabled: true }
         };
       }
     }
@@ -1290,6 +1309,93 @@
     let activeRightChar = CHARACTERS.find(c => c.id === 'sabrina');
     let selectedCatalogCharId = 'galadriel';
     let lastRemoteSyncAt = 0;
+
+    let mlEdgeAudio = null;
+    let mlEdgeAudioUrl = null;
+
+    function stopEdgeAudio() {
+      if (mlEdgeAudio) {
+        try {
+          mlEdgeAudio.pause();
+          mlEdgeAudio.currentTime = 0;
+        } catch (e) {}
+      }
+      if (mlEdgeAudioUrl) {
+        try {
+          URL.revokeObjectURL(mlEdgeAudioUrl);
+        } catch (e) {}
+        mlEdgeAudioUrl = null;
+      }
+    }
+
+    function playFallbackTone(tone = 'magic') {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.type = tone === 'ulti' ? 'sawtooth' : 'triangle';
+        osc.frequency.setValueAtTime(tone === 'ulti' ? 320 : 520, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(tone === 'ulti' ? 880 : 760, ctx.currentTime + 0.18);
+        gain.gain.setValueAtTime(0.06, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.2);
+      } catch (e) {}
+    }
+
+    async function speakViaEdgeTts(spokenText, heroGender = 'female', tone = 'magic') {
+      if (!appState.profile.soundEnabled) return;
+      const cleanText = String(spokenText || '').replace(/\s+/g, ' ').trim();
+      if (!cleanText) return;
+
+      const mode = appState.profile.voiceMode || 'hero';
+      let voiceModeParam = 'auto';
+      if (mode === 'random') {
+        voiceModeParam = Math.random() < 0.5 ? 'female' : 'male';
+      } else if (mode === 'female' || mode === 'male') {
+        voiceModeParam = mode;
+      }
+
+      stopEdgeAudio();
+      try {
+        const res = await fetch('/api/ml/tts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            text: cleanText,
+            hero_gender: heroGender === 'male' ? 'male' : 'female',
+            voice_mode: voiceModeParam
+          })
+        });
+        if (!res.ok) {
+          playFallbackTone(tone);
+          return;
+        }
+        const blob = await res.blob();
+        if (!blob || blob.size === 0) {
+          playFallbackTone(tone);
+          return;
+        }
+        mlEdgeAudioUrl = URL.createObjectURL(blob);
+        mlEdgeAudio = new Audio(mlEdgeAudioUrl);
+        mlEdgeAudio.onended = () => stopEdgeAudio();
+        mlEdgeAudio.onerror = () => {
+          stopEdgeAudio();
+          playFallbackTone(tone);
+        };
+        await mlEdgeAudio.play();
+      } catch (e) {
+        playFallbackTone(tone);
+      }
+    }
+
+    function showSubtitleAndSpeak(speaker, text, tone = 'magic', gender = 'female') {
+      document.getElementById('sub-speaker').textContent = `${speaker}:`;
+      document.getElementById('sub-content').textContent = text;
+      speakViaEdgeTts(text, gender, tone);
+    }
 
     function getActivePlayersQueue() {
       const list = (appState.lobbyMembers || []).filter(m => m.status !== 'left');
@@ -1326,8 +1432,7 @@
       let nIdx = 0;
       shuffledPlayers.forEach((p, idx) => {
         const side = sideSlots[idx] || (idx % 2 === 0 ? 'Gündüz' : 'Gece');
-        const pool = side === 'Gündüz' ? dayPool : nightPool;
-        const role = side === 'Gündüz' ? pool[dIdx++ % pool.length] : pool[nIdx++ % pool.length];
+        const role = side === 'Gündüz' ? dayPool[dIdx++ % dayPool.length] : nightPool[nIdx++ % nightPool.length];
         p.secretSide = side;
         p.secretRole = role.name;
         p.charId = role.id;
@@ -1336,7 +1441,7 @@
     }
 
     function isUltiUnlocked() {
-      return Number(appState.dawnCount || 1) >= 2 || Number(appState.turn || 1) >= 3;
+      return Number(appState.dawnCount || 1) >= 2;
     }
 
     function shiftSideBalance(delta) {
@@ -1402,46 +1507,8 @@
       activeLayerIndex = activeLayerIndex === 0 ? 1 : 0;
     }
 
-    function playGameTone(type = 'click') {
-      if (!appState.profile.soundEnabled) return;
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.type = type === 'ulti' ? 'sawtooth' : (type === 'magic' ? 'triangle' : 'sine');
-        osc.frequency.setValueAtTime(type === 'ulti' ? 280 : (type === 'magic' ? 420 : 560), ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(type === 'ulti' ? 920 : (type === 'magic' ? 840 : 340), ctx.currentTime + 0.25);
-        gain.gain.setValueAtTime(0.08, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.3);
-      } catch (e) {}
-    }
-
-    function speakTurkishByGender(spokenText, gender = 'female') {
-      if (!appState.profile.soundEnabled || !('speechSynthesis' in window)) return;
-      try {
-        window.speechSynthesis.cancel();
-        const cleanText = String(spokenText || '').replace(/\s+/g, ' ').trim();
-        if (!cleanText) return;
-        const utter = new SpeechSynthesisUtterance(cleanText);
-        utter.lang = 'tr-TR';
-        utter.pitch = gender === 'male' ? 0.85 : 1.12;
-        utter.rate = 0.96;
-        window.speechSynthesis.speak(utter);
-      } catch (e) {}
-    }
-
-    function showSubtitleAndSpeak(speaker, text, tone = 'magic', gender = 'female') {
-      document.getElementById('sub-speaker').textContent = `${speaker}:`;
-      document.getElementById('sub-content').textContent = text;
-      playGameTone(tone);
-      speakTurkishByGender(text, gender);
-    }
-
     function saveLocalAndSync(pushRemote = false) {
+      appState.dawnCount = computeDawnFromTurn(appState.turn);
       localStorage.setItem(STATE_KEY, JSON.stringify(appState));
       updateAllUI();
       if (pushRemote) {
@@ -1460,12 +1527,12 @@
             gameStarted: Boolean(appState.gameStarted),
             mode: appState.mode,
             startPhase: appState.startPhase,
+            maxTurns: Number(appState.maxTurns || 3),
             isNight: Boolean(appState.isNight),
             dawnCount: Number(appState.dawnCount || 1),
             skyEvent: appState.skyEvent,
             turn: Number(appState.turn || 1),
-            timeLeft: Number(appState.timeLeft || appState.turnDurationSec || 45),
-            activeMechStage: appState.activeMechStage,
+            activeMechStage: `Şafak ${appState.dawnCount || 1} • Tur ${appState.turn || 1}/${appState.maxTurns || 3}`,
             lastActionSummary: appState.lastActionSummary,
             lobbyMembers: appState.lobbyMembers,
             playerProgress: myProf
@@ -1482,21 +1549,20 @@
         const remote = await res.json();
         if (!remote || !Array.isArray(remote.lobbyMembers)) return;
 
-        const remoteStarted = Boolean(remote.gameStarted);
         if (remote.profiles) {
           cloudProfiles = { ...cloudProfiles, ...remote.profiles };
           saveCloudProfiles();
         }
 
+        const remoteStarted = Boolean(remote.gameStarted);
         if (!appState.gameStarted && remoteStarted && remote.lobbyMembers.length > 0) {
           appState.gameStarted = true;
           appState.gameEnded = false;
           appState.lobbyMembers = remote.lobbyMembers;
-          appState.turn = Number(remote.turn || 1);
-          appState.dawnCount = Number(remote.dawnCount || 1);
+          appState.turn = Math.max(1, Number(remote.turn || 1));
+          appState.dawnCount = computeDawnFromTurn(appState.turn);
           appState.isNight = typeof remote.isNight === 'boolean' ? remote.isNight : true;
           appState.skyEvent = remote.skyEvent || 'blue_moon';
-          appState.timeLeft = Number(remote.timeLeft || appState.turnDurationSec || 45);
           localStorage.setItem(STATE_KEY, JSON.stringify(appState));
           updateAllUI();
         } else if (!remoteStarted && remote.lobbyMembers.length > 0 && !appState.gameStarted) {
@@ -1548,7 +1614,7 @@
           <div class="logo-socket-art">${renderCharacterSkillLogoSVG(hero.ulti.socketId, true, hero.color)}</div>
           <div class="skill-meta">
             <h5>ULTI • ${escapeHtml(hero.ulti.itemName)}</h5>
-            <p>${!unlocked ? '2. Şafak / 3. Turda açılır' : (ultiCd > 0 ? `Beklemede (${ultiCd} tur)` : escapeHtml(hero.ulti.itemTag))}</p>
+            <p>${!unlocked ? '2. Şafak vakti açılır' : (ultiCd > 0 ? `Beklemede (${ultiCd} tur)` : escapeHtml(hero.ulti.itemTag))}</p>
           </div>
         </div>
         <div class="skill-item ${p1Cd > 0 ? 'on-cooldown' : ''}" onclick="triggerRightPanelSocket('p1')">
@@ -1575,14 +1641,15 @@
 
       if (advanceRound || nextIdx === 0) {
         const nextTurn = Number(appState.turn || 1) + 1;
-        if (nextTurn > MAX_TURNS) {
+        const maxT = Number(appState.maxTurns || 3);
+        if (nextTurn > maxT) {
           finishMatchAndShowResults();
           return;
         }
         appState.turn = nextTurn;
+        appState.dawnCount = computeDawnFromTurn(nextTurn);
         appState.isNight = !appState.isNight;
         if (!appState.isNight) {
-          appState.dawnCount = Number(appState.dawnCount || 1) + 1;
           appState.skyEvent = 'dawn';
         } else {
           appState.skyEvent = appState.mode === 'sky_eclipse' && nextTurn % 2 === 0 ? 'lunar_eclipse' : 'blue_moon';
@@ -1596,37 +1663,35 @@
         };
       }
 
-      appState.timeLeft = Number(appState.turnDurationSec || 45);
       const activeP = getCurrentTurnPlayer();
       const activeHero = CHARACTERS.find(c => c.id === activeP.charId) || activeRightChar;
       activeRightChar = activeHero;
-      appState.lastActionSummary = `Sıra ${activeP.handle || activeP.name} (${activeHero.name}) kahramanında • Tur ${appState.turn}/${MAX_TURNS}.`;
+      appState.lastActionSummary = `Şafak ${appState.dawnCount}, Tur ${appState.turn}/${appState.maxTurns}. Sıra ${activeHero.name} kahramanında.`;
     }
 
     function triggerRightPanelSocket(portKey) {
       if (appState.gameEnded) {
-        showSubtitleAndSpeak('OYUN SONU', 'Maç tamamlandı; merkez kutudaki sonuç ve sıralama tablosunu inceleyebilirsin.', 'click');
+        showSubtitleAndSpeak('OYUN SONU', 'Oyun tamamlandı. Kazananlar, kaybedenler ve sıralama merkez kutuda açıklandı.', 'magic', 'female');
         return;
       }
       if (!appState.gameStarted) {
-        showSubtitleAndSpeak('YÖNLENDİRME', 'Önce LOBBY penceresinden tur süresini seçip Katıl, Hazır Ver ve START ile başla.', 'click');
+        showSubtitleAndSpeak('YÖNLENDİRME', 'Önce lobi penceresinden tur konseptini seç, katıl, hazır ver ve başlat.', 'magic', 'female');
         return;
       }
 
       const cds = appState.socketCooldowns || { ulti: 0, p1: 0, p2: 0 };
       if (Number(cds[portKey] || 0) > 0) {
-        showSubtitleAndSpeak('SOKET BEKLEMEDE', `${cds[portKey]} tur bekleme süresi var; diğer soketi seç veya sırayı ilerlet.`, 'click');
+        showSubtitleAndSpeak('SOKET BEKLEMEDE', `Bu soket ${cds[portKey]} tur beklemede. Başka bir soket seç veya turu ilerlet.`, 'magic', 'female');
         return;
       }
 
       if (portKey === 'ulti' && !isUltiUnlocked()) {
-        showSubtitleAndSpeak('ULTİ KİLİTLİ', `Ulti soketi 2. Şafak veya 3. Turda açılır (Şu an Şafak ${appState.dawnCount}/2, Tur ${appState.turn}).`, 'click');
+        showSubtitleAndSpeak('ULTİ KİLİTLİ', `Ulti soketi ikinci şafak vaktinde açılır. Şu an şafak ${appState.dawnCount}.`, 'magic', 'female');
         return;
       }
 
       const actor = getCurrentTurnPlayer();
       const actorId = actor.id || currentUserId;
-      const actorHandle = actor.handle || `@${actor.name || 'oyuncu'}`;
       const hero = CHARACTERS.find(c => c.id === actor.charId) || activeRightChar;
       activeRightChar = hero;
 
@@ -1654,24 +1719,23 @@
 
       shiftSideBalance(chosenSkill.delta || (hero.group === 'Gündüz' ? 8 : -8));
       appState.gold += portKey === 'ulti' ? 30 : 12;
-      appState.lastSocketHeroName = hero.name;
-      appState.lastSocketActorHandle = actorHandle;
-      appState.lastSocketInfo = `${actorHandle} • ${hero.name} -> "${chosenSkill.itemName}" soketini tetikledi!`;
-      appState.activeMechStage = `${hero.name} • ${chosenSkill.itemName}`;
-      appState.lastActionSummary = appState.lastSocketInfo;
+
+      const anonSentence = `${hero.name}, ${chosenSkill.itemName} soket yeteneğini kullandı.`;
+      appState.lastSocketInfo = anonSentence;
+      appState.lastActionSummary = anonSentence;
 
       grantXpToPlayer(actorId, portKey === 'ulti' ? 35 : 20, portKey === 'ulti', portKey === 'ulti' ? 35 : 20);
       advanceTurnQueue(false);
       saveLocalAndSync(true);
-      showSubtitleAndSpeak(hero.name, `${actorHandle}, ${chosenSkill.itemName} soket yeteneğini kullandı.`, portKey === 'ulti' ? 'ulti' : 'magic', hero.gender);
+      showSubtitleAndSpeak(hero.name, anonSentence, portKey === 'ulti' ? 'ulti' : 'magic', hero.gender);
     }
 
     function finishMatchAndShowResults() {
       appState.gameEnded = true;
       appState.gameStarted = false;
-      appState.lastActionSummary = 'Oyun sona erdi! Kazananlar, kaybedenler ve kullanıcı adlı sıralama merkez kutuda açıklandı.';
+      appState.lastActionSummary = 'Oyun bitti. Kazananlar, kaybedenler ve sıralama listesi kullanıcı adlarıyla açıklandı.';
       saveLocalAndSync(true);
-      showSubtitleAndSpeak('SONUÇLAR', 'Oyun bitti! Kazananlar, kaybedenler ve sıralama merkez kutuda listelendi.', 'ulti');
+      showSubtitleAndSpeak('OYUN SONU', 'Oyun sona erdi. Kazananlar, kaybedenler ve sıralama listesi açıklandı.', 'ulti', 'female');
     }
 
     function resetToLobby() {
@@ -1684,10 +1748,7 @@
       appState.nightPower = 50;
       appState.socketCooldowns = { ulti: 0, p1: 0, p2: 0 };
       appState.lastSocketInfo = 'Henüz soket basılmadı • Sağ paneldeki yetenek soketine basarak hamle yap.';
-      appState.lastSocketActorHandle = '';
-      appState.lastSocketHeroName = '';
-      appState.timeLeft = Number(appState.turnDurationSec || 45);
-      appState.lastActionSummary = 'Yeni maç için LOBBY penceresinden Hazır ver ve START butonuna bas.';
+      appState.lastActionSummary = 'Yeni maç için lobi penceresinden hazır ver ve başlat.';
       saveLocalAndSync(true);
       openLobbyModal();
     }
@@ -1698,10 +1759,11 @@
       const modeTag = document.getElementById('center-box-mode-tag');
       const turnPill = document.getElementById('center-turn-pill');
 
-      turnPill.textContent = `TUR ${appState.turn || 1}/${MAX_TURNS}`;
+      const dawn = computeDawnFromTurn(appState.turn);
+      turnPill.textContent = `ŞAFAK ${dawn} • TUR ${appState.turn || 1}/${appState.maxTurns || 3}`;
 
       if (appState.gameEnded) {
-        modeTag.textContent = '🏁 MAÇ SONUÇ & SIRALAMA KUTUSU';
+        modeTag.textContent = '🏁 OYUN SONU • KAZANANLAR & SIRALAMA';
         activeView.style.display = 'none';
         endView.style.display = 'block';
 
@@ -1711,7 +1773,6 @@
           const totalPts = Number(prof.score || 0) + sidePts;
           return {
             id: p.id,
-            name: p.name || prof.name || 'Oyuncu',
             handle: p.handle || prof.handle || `@oyuncu_${String(p.id).slice(-4)}`,
             role: p.secretRole || 'Kahraman',
             side: p.secretSide || 'Gündüz',
@@ -1723,9 +1784,9 @@
         const winners = players.slice(0, cutoff);
         const losers = players.slice(cutoff);
 
-        const winHandleStr = winners.map(w => `${escapeHtml(w.handle)} (${escapeHtml(w.role)})`).join(', ');
+        const winHandleStr = winners.map(w => `${escapeHtml(w.handle)}`).join(', ');
         const loseHandleStr = losers.length > 0
-          ? losers.map(l => `${escapeHtml(l.handle)} (${escapeHtml(l.role)})`).join(', ')
+          ? losers.map(l => `${escapeHtml(l.handle)}`).join(', ')
           : 'Yok';
 
         document.getElementById('center-endgame-headline').innerHTML =
@@ -1750,16 +1811,15 @@
       document.getElementById('center-active-avatar').innerHTML = renderHeroArtwork(activeHero, 'thumb');
       document.getElementById('center-active-hero-name').textContent = activeHero.name;
       document.getElementById('center-active-player-handle').textContent = appState.gameStarted
-        ? `Sıra: ${turnPlayer.handle || '@oyuncu'} (${turnPlayer.name || 'Oyuncu'})`
-        : `Beklemede • ${appState.profile.handle || autoTgHandle}`;
+        ? `Sıradaki Kahraman: ${activeHero.name} • Şafak ${dawn}`
+        : `Konsept: ${TURN_CONCEPTS[appState.maxTurns] || '3 Tur Kısa'} • Şafak ${dawn}`;
 
       document.getElementById('center-socket-banner').textContent = appState.gameStarted
-        ? `Soket: ${appState.lastSocketInfo}`
-        : `Tur Süresi: ${appState.turnDurationSec || 45} sn • LOBBY üzerinden Katıl, Hazır Ver ve START'a bas.`;
+        ? appState.lastSocketInfo
+        : `Lobi üzerinden tur konseptini seç, katıl, hazır ver ve başlat.`;
     }
 
     function openLobbyModal() {
-      playGameTone('click');
       renderLobbyModalContent();
       document.getElementById('lobby-modal').classList.add('open');
       pullStateFromBackend();
@@ -1768,11 +1828,13 @@
     function onLobbyConfigChange() {
       appState.mode = document.getElementById('lobby-mode-select').value;
       appState.startPhase = document.getElementById('lobby-phase-select').value;
-      appState.turnDurationSec = Number(document.getElementById('lobby-turn-duration-select').value || 45);
+      const chosenTurns = Number(document.getElementById('lobby-turn-concept-select').value || 3);
+      appState.maxTurns = TURN_CONCEPTS[chosenTurns] ? chosenTurns : 3;
       appState.isNight = appState.startPhase === 'night';
       appState.skyEvent = appState.isNight ? 'blue_moon' : 'dawn';
-      appState.timeLeft = appState.turnDurationSec;
-      appState.lastActionSummary = `Tur süresi ${appState.turnDurationSec} sn olarak ayarlandı • Katıl, Hazır Ver ve START'a bas.`;
+      appState.turn = 1;
+      appState.dawnCount = 1;
+      appState.lastActionSummary = `Tur konsepti ${TURN_CONCEPTS[appState.maxTurns]} olarak ayarlandı. Katıl, hazır ver ve başlat.`;
       saveLocalAndSync(true);
     }
 
@@ -1887,7 +1949,6 @@
       appState.dayPower = 50;
       appState.nightPower = 50;
       appState.socketCooldowns = { ulti: 0, p1: 0, p2: 0 };
-      appState.timeLeft = Number(appState.turnDurationSec || 45);
       appState.isNight = appState.startPhase === 'night';
       appState.skyEvent = appState.isNight ? 'blue_moon' : 'dawn';
       appState.lastSocketInfo = 'Henüz soket basılmadı • Sağ paneldeki yetenek soketine basarak hamle yap.';
@@ -1900,23 +1961,23 @@
       if (me) {
         activeLeftChar = CHARACTERS.find(c => c.id === me.charId) || CHARACTERS[0];
       }
-      appState.lastActionSummary = `Maç başladı (Tur Süresi: ${appState.turnDurationSec} sn) • İlk sıra: ${firstP.handle || '@oyuncu'} (${firstHero.name}).`;
+      appState.lastActionSummary = `Oyun başladı. ${TURN_CONCEPTS[appState.maxTurns] || '3 Tur Kısa'}, şafak 1, tur 1. Sıra ${firstHero.name} kahramanında.`;
 
       saveLocalAndSync(true);
       closeModal('lobby-modal');
-      showSubtitleAndSpeak('MAÇ BAŞLADI', appState.lastActionSummary, 'ulti', firstHero.gender);
+      showSubtitleAndSpeak(firstHero.name, appState.lastActionSummary, 'ulti', firstHero.gender);
     }
 
     function renderLobbyModalContent() {
       document.getElementById('lobby-mode-select').value = appState.mode || 'anon_equal';
       document.getElementById('lobby-phase-select').value = appState.startPhase || 'night';
-      document.getElementById('lobby-turn-duration-select').value = String(appState.turnDurationSec || 45);
+      document.getElementById('lobby-turn-concept-select').value = String(appState.maxTurns || 3);
 
       const active = appState.lobbyMembers.filter(m => m.status !== 'left');
       const readyCount = active.filter(m => m.ready).length;
       const allReady = active.length > 0 && readyCount === active.length;
 
-      document.getElementById('lobby-ready-summary').textContent = `Lobby'de Katılımcı: ${active.length} • Hazır: ${readyCount}/${active.length} • Tur Süresi: ${appState.turnDurationSec || 45} sn`;
+      document.getElementById('lobby-ready-summary').textContent = `Katılımcı: ${active.length} • Hazır: ${readyCount}/${active.length} • Konsept: ${TURN_CONCEPTS[appState.maxTurns] || '3 Tur Kısa'}`;
       document.getElementById('lobby-start-btn').style.display = allReady ? 'inline-flex' : 'none';
       document.getElementById('lobby-port-btn').classList.toggle('lobby-ready-pulse', allReady);
 
@@ -1931,11 +1992,10 @@
       document.getElementById('lobby-players-grid').innerHTML = appState.lobbyMembers.map(m => {
         const left = m.status === 'left';
         const prof = cloudProfiles[m.id] || { level: 1 };
-        const handleStr = m.handle || `@oyuncu_${String(m.id).slice(-4)}`;
         return `
           <div class="lobby-player-chip ${m.ready && !left ? 'ready' : ''}">
             <span>${left ? '🚪 Çıktı' : (m.ready ? '✅ Hazır' : '⏳ Bekliyor')}</span>
-            <strong>${escapeHtml(handleStr)}</strong>
+            <strong>${escapeHtml(m.name || 'Oyuncu')}</strong>
             <span style="color:var(--gold);">Lvl ${Number(prof.level || 1)}</span>
             ${!left ? `<button class="mini-btn" style="flex:none; padding:1px 6px;" onclick="toggleLobbyMemberReady('${escapeHtml(m.id)}')">Hazır</button>` : ''}
             <button class="mini-btn" style="flex:none; padding:1px 6px;" onclick="toggleLobbyMemberLeave('${escapeHtml(m.id)}')">${left ? 'Katıl' : 'Çıkar'}</button>
@@ -1946,7 +2006,7 @@
 
     function advancePhase() {
       if (appState.gameEnded) {
-        showSubtitleAndSpeak('OYUN SONU', 'Maç tamamlandı; yeni maç için merkez kutudaki Lobiye Dön butonuna bas.', 'click');
+        showSubtitleAndSpeak('OYUN SONU', 'Oyun tamamlandı. Yeni maç için lobiye dönebilirsin.', 'magic', 'female');
         return;
       }
       if (!appState.gameStarted) {
@@ -1957,42 +2017,28 @@
       }
       advanceTurnQueue(true);
       saveLocalAndSync(true);
-      showSubtitleAndSpeak('FAZ / TUR İLERLEDİ', appState.lastActionSummary, 'magic');
+      const activeHero = CHARACTERS.find(c => c.id === getCurrentTurnPlayer().charId) || activeRightChar;
+      showSubtitleAndSpeak(activeHero.name, appState.lastActionSummary, 'magic', activeHero.gender);
     }
 
     function onCollectiveAction() {
       if (appState.gameEnded) {
-        showSubtitleAndSpeak('OYUN SONU', 'Maç sona erdi; sonuçlar merkez kutuda gösteriliyor.', 'click');
+        showSubtitleAndSpeak('OYUN SONU', 'Oyun sona erdi. Sonuçlar merkez kutuda gösteriliyor.', 'magic', 'female');
         return;
       }
       if (!appState.gameStarted) {
-        showSubtitleAndSpeak('YÖNLENDİRME', 'Önce LOBBY penceresinden Katıl, Hazır Ver ve START ile maça başla.', 'click');
+        showSubtitleAndSpeak('YÖNLENDİRME', 'Önce lobi penceresinden katıl, hazır ver ve başlat.', 'magic', 'female');
         return;
       }
       advanceTurnQueue(false);
       saveLocalAndSync(true);
-      showSubtitleAndSpeak('SIRA GEÇTİ', appState.lastActionSummary, 'magic');
+      const activeHero = CHARACTERS.find(c => c.id === getCurrentTurnPlayer().charId) || activeRightChar;
+      showSubtitleAndSpeak(activeHero.name, appState.lastActionSummary, 'magic', activeHero.gender);
     }
-
-    setInterval(() => {
-      if (appState.gameStarted && !appState.gameEnded) {
-        if (Number(appState.timeLeft || 0) > 0) {
-          appState.timeLeft = Number(appState.timeLeft) - 1;
-          localStorage.setItem(STATE_KEY, JSON.stringify(appState));
-        } else {
-          advanceTurnQueue(true);
-          saveLocalAndSync(true);
-        }
-      }
-      const totalSec = Math.max(0, Number(appState.timeLeft ?? appState.turnDurationSec ?? 45));
-      const mins = String(Math.floor(totalSec / 60)).padStart(2, '0');
-      const secs = String(totalSec % 60).padStart(2, '0');
-      document.getElementById('phase-timer').textContent = `${mins}:${secs}`;
-    }, 1000);
 
     setInterval(() => pullStateFromBackend(), 4500);
 
-    function renderCatalogSpotlight(charObj, pulse = false) {
+    function renderCatalogSpotlight(charObj) {
       const unlocked = isUltiUnlocked();
       const spotArt = document.getElementById('spotlight-art');
       const spotDetails = document.getElementById('spotlight-details');
@@ -2032,14 +2078,14 @@
         renderRightPanelAndSockets();
       }
       renderAllRolesGrid();
-      renderCatalogSpotlight(charObj, true);
+      renderCatalogSpotlight(charObj);
       showSubtitleAndSpeak(charObj.name, charObj.quote, 'magic', charObj.gender);
     }
 
     function renderAllRolesGrid() {
       const unlocked = isUltiUnlocked();
       const activeChar = CHARACTERS.find(c => c.id === selectedCatalogCharId) || CHARACTERS[0];
-      renderCatalogSpotlight(activeChar, false);
+      renderCatalogSpotlight(activeChar);
 
       document.getElementById('all-roles-grid').innerHTML = CHARACTERS.map(c => {
         const isSelected = c.id === selectedCatalogCharId;
@@ -2082,7 +2128,6 @@
       renderLeftHero();
       renderRightPanelAndSockets();
       renderCenterSingleBox();
-      playGameTone('click');
     }
 
     function isAuthorizedYt() {
@@ -2091,9 +2136,8 @@
     }
 
     function handleYtAccess() {
-      playGameTone('click');
       if (!isAuthorizedYt()) {
-        showSubtitleAndSpeak('YETKİ GEREKLİ', 'Yönet YT ekranına yalnızca yetkili kurucu hesabı girebilir.', 'click');
+        showSubtitleAndSpeak('YETKİ GEREKLİ', 'Yönet paneline yalnızca yetkili kurucu hesabı girebilir.', 'magic', 'female');
         return;
       }
       window.location.href = './yt_panel.html';
@@ -2102,12 +2146,14 @@
     function saveProfile() {
       const n = document.getElementById('input-display-name').value.trim();
       const side = document.getElementById('input-faction').value;
+      const vMode = document.getElementById('input-voice-mode').value;
       const snd = document.getElementById('toggle-sound').checked;
       if (n) {
         appState.profile.displayName = n;
         if (cloudProfiles[currentUserId]) cloudProfiles[currentUserId].name = n;
       }
       appState.profile.preferredSide = side;
+      appState.profile.voiceMode = vMode;
       appState.profile.soundEnabled = snd;
       saveCloudProfiles();
       saveLocalAndSync(true);
@@ -2118,18 +2164,21 @@
       const myCloud = cloudProfiles[currentUserId] || { level: 1, xp: 0, score: 0 };
       const meLobby = appState.lobbyMembers.find(m => m.id === currentUserId);
       const mySide = (meLobby && meLobby.secretSide) || appState.profile.preferredSide || 'Gündüz';
+      const dawn = computeDawnFromTurn(appState.turn);
+      const maxT = Number(appState.maxTurns || 3);
 
       document.getElementById('hud-name').textContent = appState.profile.displayName;
       document.getElementById('hud-avatar').textContent = appState.profile.displayName.charAt(0).toUpperCase();
       document.getElementById('hud-rank').textContent = `Lvl ${myCloud.level || 1} • ${mySide}`;
-      document.getElementById('turn-counter').textContent = `${appState.profile.handle || autoTgHandle} • TUR ${appState.turn || 1}/${MAX_TURNS}`;
+      document.getElementById('turn-counter').textContent = `ŞAFAK ${dawn} • TUR ${appState.turn || 1}/${maxT}`;
 
       document.getElementById('res-gold').textContent = appState.gold;
       document.getElementById('res-mana').textContent = appState.mana;
       document.getElementById('res-gem').textContent = appState.gem;
 
-      const ultiTag = isUltiUnlocked() ? 'ULTİ AÇIK' : `ŞAFAK ${appState.dawnCount || 1}/2`;
+      const ultiTag = isUltiUnlocked() ? 'ULTİ AÇIK' : `ŞAFAK ${dawn}/2`;
       document.getElementById('phase-label').textContent = `${appState.isNight ? 'GECE' : 'GÜNDÜZ'} • ${ultiTag}`;
+      document.getElementById('phase-timer').textContent = `TUR ${appState.turn || 1}/${maxT}`;
       document.getElementById('moon-icon').classList.toggle('active-moon', appState.isNight);
       document.getElementById('sun-icon').classList.toggle('active-sun', !appState.isNight);
 
@@ -2143,28 +2192,19 @@
         document.getElementById('balance-fill-day').style.width = `${dp}%`;
       }
 
-      const modeNames = {
-        anon_equal: 'Mod: Anonim Eşit Taraf',
-        sky_eclipse: 'Mod: Kozmik Tutulma & Ulti',
-        siege_tactic: 'Mod: Çekirdek Kart Kuşatması'
-      };
-      document.getElementById('mode-scenario-label').textContent = `${modeNames[appState.mode] || modeNames.anon_equal} • ${appState.turnDurationSec || 45}sn`;
+      document.getElementById('mode-scenario-label').textContent = `Konsept: ${TURN_CONCEPTS[maxT] || '3 Tur Kısa'}`;
       document.getElementById('sub-content').textContent = appState.lastActionSummary || '';
-
-      const totalSec = Math.max(0, Number(appState.timeLeft ?? appState.turnDurationSec ?? 45));
-      const mins = String(Math.floor(totalSec / 60)).padStart(2, '0');
-      const secs = String(totalSec % 60).padStart(2, '0');
-      document.getElementById('phase-timer').textContent = `${mins}:${secs}`;
 
       const activeLobby = appState.lobbyMembers.filter(m => m.status !== 'left');
       const allReadyLobby = activeLobby.length > 0 && activeLobby.every(m => m.ready);
       document.getElementById('lobby-port-btn').classList.toggle('lobby-ready-pulse', allReadyLobby);
 
       document.getElementById('yt-port-btn').classList.toggle('yt-locked', !isAuthorizedYt());
-      document.getElementById('tg-detected-info').textContent = `${appState.profile.displayName} (${appState.profile.handle || autoTgHandle})`;
+      document.getElementById('tg-detected-info').textContent = appState.profile.displayName;
       document.getElementById('profile-level-badge').textContent = `Level ${myCloud.level || 1} (${myCloud.xp || 0}/${(myCloud.level || 1) * 100} XP)`;
       document.getElementById('input-display-name').value = appState.profile.displayName;
       document.getElementById('input-faction').value = mySide;
+      document.getElementById('input-voice-mode').value = appState.profile.voiceMode || 'hero';
       document.getElementById('toggle-sound').checked = appState.profile.soundEnabled;
 
       const sortedPlayers = Object.values(cloudProfiles).sort((a, b) => (Number(b.score || 0) - Number(a.score || 0)) || (Number(b.level || 1) - Number(a.level || 1)));
@@ -2193,7 +2233,6 @@
 
     function openModal(id) {
       applyTelegramInsets();
-      playGameTone('click');
       if (id === 'lobby-modal') renderLobbyModalContent();
       if (id === 'roles-modal') renderAllRolesGrid();
       if (id === 'scoreboard-modal') updateAllUI();
@@ -2208,7 +2247,6 @@
       applyTelegramInsets();
       document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
       el.classList.add('active');
-      playGameTone('click');
     }
 
     updateAllUI();
