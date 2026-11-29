@@ -549,6 +549,7 @@
         }
         .week-mini-box:active { transform: scale(0.96); }
         .week-mini-box.is-current { border: 2px solid #fff1b8; background: rgba(145, 14, 39, 0.92); }
+        .week-mini-box.is-selected { border-color: #ffd166; box-shadow: 0 0 10px rgba(255, 209, 102, 0.35); }
         .week-mini-num { font-size: 8.5px; font-weight: 900; color: #fff1b8; }
         .week-mini-type { font-size: 6.2px; color: #ffd6de; margin-top: 2px; font-weight: 700; line-height: 1.25; }
 
@@ -863,7 +864,7 @@
             <div class="gv-panel" id="panel-sezon">
                 <div class="palace-card">
                     <div class="palace-card-title">🗓️ 25 Haftalık Sezon Haritası</div>
-                    <div class="palace-muted" id="gvSelectedWeekDetail" style="margin-bottom:8px;">Hafta adına dokunarak konsept ve kural detayını görebilirsin.</div>
+                    <div class="palace-muted" id="gvSelectedWeekDetail" style="margin-bottom:8px;">Hafta adına dokunarak Host notunu ve detayını görebilirsin.</div>
                     <div class="weeks-25-grid" id="gv25WeeksGrid"></div>
                 </div>
             </div>
@@ -949,6 +950,7 @@
         let currentMemberPage = 0;
         let allMemberApps = [];
         let festivalAutoShown = false;
+        let selectedCalendarWeekNum = null;
 
         const MINI_LEGENDS_ICON_HTML = `
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
@@ -1354,7 +1356,7 @@
                                     <div class="track-sub-line">${escapeHtml(ev.artist)} • ${hasAudio ? `Tam Şarkı Hazır (${clipInfo})` : 'MP3 Bekleniyor'}</div>
                                 </div>
                             </div>
-                            <div class="track-play-pill">${isCur ? '⏸ ÇALIYOR' : (hasAudio ? '▶ TAM ÇAL' : '—')}</div>
+                            <div class="track-play-pill">${isCur ? '⏸ ÇALIYOR' : (hasAudio ? '▶ ÇAL' : '—')}</div>
                         </div>
                     `;
                 }).join('');
@@ -1395,23 +1397,28 @@
         function getWeekDisplayLabel(w) {
             const concept = String(w.concept || '').trim();
             const wtype = String(w.week_type || '').trim();
-            if (wtype.toUpperCase().includes('ÖZEL') && concept && !concept.toLowerCase().startsWith('özel konsept')) {
-                return concept;
-            }
-            if (concept && wtype === 'NORMAL HAFTA') {
+            if (concept && !concept.toLowerCase().startsWith('standart eurovision haftası') && !concept.toLowerCase().startsWith('özel konsept / saygı haftası')) {
                 return concept;
             }
             return wtype || concept || 'HAFTA';
         }
 
-        function selectWeekPreview(weekNum) {
-            if (!gvOverviewData || !Array.isArray(gvOverviewData.weeks)) return;
-            const wk = gvOverviewData.weeks.find(x => Number(x.week) === Number(weekNum));
+        function renderSelectedWeekNoteBox() {
             const box = document.getElementById('gvSelectedWeekDetail');
-            if (wk && box) {
-                box.innerText = `Hafta ${wk.week} • ${getWeekDisplayLabel(wk)} (${wk.week_type || ''}) — ${wk.rule_note || ''}`;
-                playMlSfx('tap');
+            if (!box || !gvOverviewData || !Array.isArray(gvOverviewData.weeks)) return;
+            const targetNum = selectedCalendarWeekNum || Number(gvOverviewData.current_week || 1);
+            const wk = gvOverviewData.weeks.find(x => Number(x.week) === Number(targetNum));
+            if (wk) {
+                const label = getWeekDisplayLabel(wk);
+                box.innerHTML = `<b>Hafta ${wk.week} • ${escapeHtml(label)}</b> [${escapeHtml(wk.week_type || '')}]<br>📝 <b>Host Notu:</b> ${escapeHtml(wk.rule_note || 'Bu hafta için Host notu girilmedi.')}`;
             }
+        }
+
+        function selectWeekPreview(weekNum) {
+            selectedCalendarWeekNum = Number(weekNum || 1);
+            renderSelectedWeekNoteBox();
+            if (gvOverviewData) renderGoldenVision(gvOverviewData);
+            playMlSfx('tap');
         }
 
         let gvOverviewData = null;
@@ -1561,10 +1568,14 @@
 
             renderScoreMatrixAndRanking(data.ranking || [], data.comments || []);
 
+            if (!selectedCalendarWeekNum) selectedCalendarWeekNum = Number(week);
             document.getElementById('gv25WeeksGrid').innerHTML = (data.weeks || []).map(w => {
                 const label = getWeekDisplayLabel(w);
-                return `<div class="week-mini-box ${Number(w.week) === Number(week) ? 'is-current' : ''}" onclick="selectWeekPreview(${w.week})"><div class="week-mini-num">H${w.week}</div><div class="week-mini-type">${escapeHtml(label)}</div></div>`;
+                const isCur = Number(w.week) === Number(week);
+                const isSel = Number(w.week) === Number(selectedCalendarWeekNum);
+                return `<div class="week-mini-box ${isCur ? 'is-current' : ''} ${isSel ? 'is-selected' : ''}" onclick="selectWeekPreview(${w.week})"><div class="week-mini-num">H${w.week}</div><div class="week-mini-type">${escapeHtml(label)}</div></div>`;
             }).join('');
+            renderSelectedWeekNoteBox();
 
             if (st.grand_finale_triggered && !festivalAutoShown && (data.ranking || []).length > 0) {
                 festivalAutoShown = true;
