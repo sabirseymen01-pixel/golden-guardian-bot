@@ -431,6 +431,21 @@
             color: #240208;
         }
 
+        .open-comments-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 6px;
+        }
+        .open-comment-item {
+            background: rgba(24, 2, 7, 0.86);
+            border: 1px solid rgba(255, 209, 102, 0.35);
+            border-radius: 9px;
+            padding: 7px 9px;
+            font-size: 8px;
+            line-height: 1.38;
+        }
+
         .spotify-dock-player {
             background: linear-gradient(145deg, rgba(28, 4, 10, 0.96), rgba(14, 2, 5, 0.99));
             border-top: 2px solid var(--foil-gold);
@@ -523,10 +538,19 @@
         }
 
         .weeks-25-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-        .week-mini-box { background: rgba(58, 5, 15, 0.88); border: 1px solid rgba(255, 209, 102, 0.42); border-radius: 10px; padding: 7px 4px; text-align: center; }
+        .week-mini-box {
+            background: rgba(58, 5, 15, 0.88);
+            border: 1px solid rgba(255, 209, 102, 0.42);
+            border-radius: 10px;
+            padding: 7px 4px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.1s ease, border-color 0.15s ease;
+        }
+        .week-mini-box:active { transform: scale(0.96); }
         .week-mini-box.is-current { border: 2px solid #fff1b8; background: rgba(145, 14, 39, 0.92); }
-        .week-mini-num { font-size: 8.5px; font-weight: 900; color: #fff1b0; }
-        .week-mini-type { font-size: 6px; color: #f3c6cf; margin-top: 2px; }
+        .week-mini-num { font-size: 8.5px; font-weight: 900; color: #fff1b8; }
+        .week-mini-type { font-size: 6.2px; color: #ffd6de; margin-top: 2px; font-weight: 700; line-height: 1.25; }
 
         .festival-reveal-overlay {
             position: fixed;
@@ -790,12 +814,12 @@
                 </div>
 
                 <div class="palace-card">
-                    <div class="palace-card-title">💬 Sahne Yorumları</div>
-                    <div class="palace-muted" id="gvCommentsLockNote" style="margin-bottom:6px;">Yorum durumu kontrol ediliyor...</div>
-                    <div id="gvCommentsList" style="display:flex; flex-direction:column; gap:5px; max-height:130px; overflow-y:auto; margin-bottom:8px;"></div>
-                    <div style="display:flex; gap:6px;">
-                        <select class="gv-select" id="gvCommentTargetSelect" style="margin-bottom:0; max-width:120px;"></select>
-                        <input class="gv-input" id="gvCommentInput" placeholder="Yorum yaz..." style="margin-bottom:0;">
+                    <div class="palace-card-title">💬 Açık Sahne Yorumları</div>
+                    <div class="palace-muted" id="gvCommentsLockNote" style="margin-bottom:6px;">Şarkıları dinleyip bayrak/ülke seçerek açık yorum yapabilirsin.</div>
+                    <div id="gvCommentsList" style="display:flex; flex-direction:column; gap:5px; max-height:140px; overflow-y:auto; margin-bottom:8px;"></div>
+                    <div style="display:flex; gap:6px; align-items:center;">
+                        <select class="gv-select" id="gvCommentTargetSelect" style="margin-bottom:0; max-width:140px;" onchange="onCommentCountrySelect()"></select>
+                        <input class="gv-input" id="gvCommentInput" placeholder="Bayrak/ülke & şarkı yorumu yaz..." style="margin-bottom:0;">
                         <button class="palace-gold-btn" style="width:auto; padding:8px 12px;" onclick="sendGvComment(this)">Gönder</button>
                     </div>
                 </div>
@@ -803,10 +827,14 @@
 
             <div class="gv-panel" id="panel-sarkilar">
                 <div class="palace-card">
-                    <div class="palace-card-title">🎧 GOLDENVISION ŞARKI LİSTESİ</div>
-                    <div class="palace-muted">Onaylanan şarkı satırına dokunarak uygulama içinden dinleyebilirsin.</div>
+                    <div class="palace-card-title">🎧 GOLDENVISION ŞARKI LİSTESİ (TAM SÜRÜM)</div>
+                    <div class="palace-muted">Onaylanan şarkı satırına dokunarak şarkının tam halini dinleyebilir ve altta yayınlanan açık yorumları görebilirsin.</div>
                 </div>
                 <div id="gvPlaylistContainer" style="display:flex; flex-direction:column; gap:8px;"></div>
+                <div class="palace-card">
+                    <div class="palace-card-title">💬 AÇIK YORUMLAR (TÜM YARIŞMACILARA AÇIK)</div>
+                    <div class="open-comments-feed" id="gvOpenCommentsFeed"></div>
+                </div>
             </div>
 
             <div class="gv-panel" id="panel-oylama">
@@ -835,6 +863,7 @@
             <div class="gv-panel" id="panel-sezon">
                 <div class="palace-card">
                     <div class="palace-card-title">🗓️ 25 Haftalık Sezon Haritası</div>
+                    <div class="palace-muted" id="gvSelectedWeekDetail" style="margin-bottom:8px;">Hafta adına dokunarak konsept ve kural detayını görebilirsin.</div>
                     <div class="weeks-25-grid" id="gv25WeeksGrid"></div>
                 </div>
             </div>
@@ -1181,7 +1210,7 @@
             if (hideDock) {
                 activeTrackIndex = -1;
                 document.getElementById('spotifyDockPlayer').classList.remove('open');
-                if (gvOverviewData) renderPlaylistPanel(gvOverviewData.entries || []);
+                if (gvOverviewData) renderPlaylistPanel(gvOverviewData.entries || [], gvOverviewData.comments || []);
             }
         }
 
@@ -1199,7 +1228,9 @@
             activeTrackIndex = idx;
             document.getElementById('spotifyDockPlayer').classList.add('open');
             document.getElementById('spNowTitle').innerText = `${track.flag || '🏳️'} ${track.country} — ${track.song}`;
-            document.getElementById('spNowSub').innerText = `${track.artist}${options.isClip ? ` • Final Kesit (${options.clipDurationSec || 20}sn)` : ''}`;
+            document.getElementById('spNowSub').innerText = options.isClip
+                ? `${track.artist} • Final Kesit (${options.clipDurationSec || 20}sn)`
+                : `${track.artist} • Tam Şarkı`;
             document.getElementById('spPlayPauseBtn').innerText = "⏸";
 
             const startSec = options.isClip ? Math.max(0, Number(track.clip_start_sec || 0)) : 0;
@@ -1212,7 +1243,7 @@
 
             const startPlayback = () => {
                 try {
-                    if (startSec > 0 && startSec < (centralAudio.duration || Infinity)) {
+                    if (options.isClip && startSec > 0 && startSec < (centralAudio.duration || Infinity)) {
                         centralAudio.currentTime = startSec;
                     } else if (!options.isClip) {
                         centralAudio.currentTime = 0;
@@ -1242,7 +1273,7 @@
                 centralAudio.addEventListener('loadedmetadata', onLoaded);
             }
 
-            renderPlaylistPanel(gvOverviewData?.entries || []);
+            renderPlaylistPanel(gvOverviewData?.entries || [], gvOverviewData?.comments || []);
         }
 
         function togglePlayPauseTrack() {
@@ -1279,7 +1310,7 @@
             clearClipTimer();
             document.getElementById('spPlayPauseBtn').innerText = "▶";
             document.getElementById('spNowSub').innerText = "Ses dosyası açılamadı veya desteklenmiyor.";
-            if (gvOverviewData) renderPlaylistPanel(gvOverviewData.entries || []);
+            if (gvOverviewData) renderPlaylistPanel(gvOverviewData.entries || [], gvOverviewData.comments || []);
         });
 
         centralAudio.addEventListener('timeupdate', () => {
@@ -1301,32 +1332,86 @@
             document.getElementById('spProgressFill').style.width = "0%";
         });
 
-        function renderPlaylistPanel(entries) {
+        function renderPlaylistPanel(entries, comments = []) {
             const container = document.getElementById('gvPlaylistContainer');
+            const openFeed = document.getElementById('gvOpenCommentsFeed');
             if (!container) return;
+
             activeTrackList = entries || [];
             if (!activeTrackList.length) {
                 container.innerHTML = `<div class="palace-card"><div class="palace-muted">Henüz onaylanmış şarkı bulunmuyor.</div></div>`;
-                return;
+            } else {
+                container.innerHTML = activeTrackList.map((ev, idx) => {
+                    const isCur = idx === activeTrackIndex && !centralAudio.paused;
+                    const hasAudio = Boolean(ev.audio_url);
+                    const clipInfo = `Final Kesit: ${ev.clip_duration_sec || 20}sn`;
+                    return `
+                        <div class="track-list-row ${idx === activeTrackIndex ? 'is-playing' : ''}" onclick="playSongByIndex(${idx})">
+                            <div class="track-left-info">
+                                <div class="track-flag-badge">${escapeHtml(ev.flag || '🏳️')}</div>
+                                <div class="track-meta-col">
+                                    <div class="track-main-title">${escapeHtml(ev.country)} — ${escapeHtml(ev.song)}</div>
+                                    <div class="track-sub-line">${escapeHtml(ev.artist)} • ${hasAudio ? `Tam Şarkı Hazır (${clipInfo})` : 'MP3 Bekleniyor'}</div>
+                                </div>
+                            </div>
+                            <div class="track-play-pill">${isCur ? '⏸ ÇALIYOR' : (hasAudio ? '▶ TAM ÇAL' : '—')}</div>
+                        </div>
+                    `;
+                }).join('');
             }
 
-            container.innerHTML = activeTrackList.map((ev, idx) => {
-                const isCur = idx === activeTrackIndex && !centralAudio.paused;
-                const hasAudio = Boolean(ev.audio_url);
-                const clipInfo = `Kesit: ${ev.clip_start_sec || 0}sn • ${ev.clip_duration_sec || 20}sn`;
-                return `
-                    <div class="track-list-row ${idx === activeTrackIndex ? 'is-playing' : ''}" onclick="playSongByIndex(${idx})">
-                        <div class="track-left-info">
-                            <div class="track-flag-badge">${escapeHtml(ev.flag || '🏳️')}</div>
-                            <div class="track-meta-col">
-                                <div class="track-main-title">${escapeHtml(ev.country)} — ${escapeHtml(ev.song)}</div>
-                                <div class="track-sub-line">${escapeHtml(ev.artist)} • ${hasAudio ? `MP3 Hazır (${clipInfo})` : 'MP3 Bekleniyor'}</div>
+            if (openFeed) {
+                const entryMap = {};
+                (entries || []).forEach(e => { entryMap[Number(e.entry_id)] = e; });
+                const list = comments || [];
+                if (!list.length) {
+                    openFeed.innerHTML = `<div class="palace-muted">Henüz yayınlanan açık yorum bulunmuyor. Sahne sekmesinden bayrak/ülke seçip yorum bırakabilirsin.</div>`;
+                } else {
+                    openFeed.innerHTML = list.map(c => {
+                        const target = entryMap[Number(c.entry_id)];
+                        const countryBadge = target ? `${escapeHtml(target.flag || '🏳️')} <b>${escapeHtml(target.country)}</b>` : `🏳️ <b>Genel</b>`;
+                        return `
+                            <div class="open-comment-item">
+                                <div>${countryBadge} • <b style="color:#ffd166;">@${escapeHtml(c.username)}</b> <span style="color:#d8a4b2;">(${escapeHtml(c.timestamp || '')})</span></div>
+                                <div style="margin-top:3px; color:#fff;">${escapeHtml(c.text)}</div>
                             </div>
-                        </div>
-                        <div class="track-play-pill">${isCur ? '⏸ ÇALIYOR' : (hasAudio ? '▶ ÇAL' : '—')}</div>
-                    </div>
-                `;
-            }).join('');
+                        `;
+                    }).join('');
+                }
+            }
+        }
+
+        function onCommentCountrySelect() {
+            const sel = document.getElementById('gvCommentTargetSelect');
+            const inp = document.getElementById('gvCommentInput');
+            if (!sel || !inp || !gvOverviewData) return;
+            const eid = Number(sel.value || 0);
+            const target = (gvOverviewData.entries || []).find(e => Number(e.entry_id) === eid);
+            if (target && !inp.value.trim()) {
+                inp.placeholder = `${target.flag || '🏳️'} ${target.country} şarkısı hakkında yorum yaz...`;
+            }
+        }
+
+        function getWeekDisplayLabel(w) {
+            const concept = String(w.concept || '').trim();
+            const wtype = String(w.week_type || '').trim();
+            if (wtype.toUpperCase().includes('ÖZEL') && concept && !concept.toLowerCase().startsWith('özel konsept')) {
+                return concept;
+            }
+            if (concept && wtype === 'NORMAL HAFTA') {
+                return concept;
+            }
+            return wtype || concept || 'HAFTA';
+        }
+
+        function selectWeekPreview(weekNum) {
+            if (!gvOverviewData || !Array.isArray(gvOverviewData.weeks)) return;
+            const wk = gvOverviewData.weeks.find(x => Number(x.week) === Number(weekNum));
+            const box = document.getElementById('gvSelectedWeekDetail');
+            if (wk && box) {
+                box.innerText = `Hafta ${wk.week} • ${getWeekDisplayLabel(wk)} (${wk.week_type || ''}) — ${wk.rule_note || ''}`;
+                playMlSfx('tap');
+            }
         }
 
         let gvOverviewData = null;
@@ -1393,9 +1478,10 @@
             const wk = data.active_week || {};
             const st = data.state || {};
 
+            const activeLabel = getWeekDisplayLabel(wk);
             document.getElementById('gvHeaderTitle').innerText = `👑 GOLDENVISION • SEZON ${season}`;
-            document.getElementById('gvHeaderWeek').innerText = `Hafta ${week} • ${wk.week_type || 'NORMAL HAFTA'}`;
-            document.getElementById('gvConceptTitle').innerText = `${wk.week_type || 'HAFTA'} — ${wk.concept || ''}`;
+            document.getElementById('gvHeaderWeek').innerText = `Hafta ${week} • ${activeLabel}`;
+            document.getElementById('gvConceptTitle').innerText = `${activeLabel} — ${wk.concept || ''}`;
 
             const limitText = wk.no_view_limit
                 ? "Konsept Haftası: İzlenme sınırı yok"
@@ -1426,13 +1512,30 @@
             }
 
             const commentsOpen = Boolean(st.comments_open);
-            document.getElementById('gvCommentsLockNote').innerText = commentsOpen ? "🟢 Yorumlar açık." : "🔒 Yorumlar kapalı.";
-            document.getElementById('gvCommentTargetSelect').innerHTML = (data.entries || []).map(e => `<option value="${e.entry_id}">${escapeHtml(e.flag)} ${escapeHtml(e.country)}</option>`).join('') || `<option value="0">Genel</option>`;
-            document.getElementById('gvCommentsList').innerHTML = (data.comments || []).map(c =>
-                `<div style="background:rgba(24,2,7,0.8); padding:6px 8px; border-radius:8px; font-size:8px;"><b style="color:#ffd166;">@${escapeHtml(c.username)}</b>: ${escapeHtml(c.text)}</div>`
-            ).join('') || `<div class="palace-muted">Henüz yorum yok.</div>`;
+            document.getElementById('gvCommentsLockNote').innerText = commentsOpen
+                ? "🟢 Açık Yorum Haftası Aktif: Bayrak/ülke seçip fikrini yazabilirsin; yorumlar Şarkılar ekranında görünür."
+                : "🔒 Yorumlar kapalı (Host açık yorum haftasını açtığında yorum gönderebilirsin; mevcut yorumlar açık).";
 
-            renderPlaylistPanel(data.entries || []);
+            const selEl = document.getElementById('gvCommentTargetSelect');
+            const prevSelVal = selEl.value;
+            selEl.innerHTML = (data.entries || []).map(e =>
+                `<option value="${e.entry_id}">${escapeHtml(e.flag || '🏳️')} ${escapeHtml(e.country)}</option>`
+            ).join('') || `<option value="0">🏳️ Genel</option>`;
+            if (prevSelVal && Array.from(selEl.options).some(o => o.value === prevSelVal)) {
+                selEl.value = prevSelVal;
+            }
+            onCommentCountrySelect();
+
+            const entryLookup = {};
+            (data.entries || []).forEach(e => { entryLookup[Number(e.entry_id)] = e; });
+
+            document.getElementById('gvCommentsList').innerHTML = (data.comments || []).map(c => {
+                const t = entryLookup[Number(c.entry_id)];
+                const cFlag = t ? `${escapeHtml(t.flag || '🏳️')} ${escapeHtml(t.country)}` : '🏳️ Genel';
+                return `<div style="background:rgba(24,2,7,0.8); padding:6px 8px; border-radius:8px; font-size:8px;">${cFlag} • <b style="color:#ffd166;">@${escapeHtml(c.username)}</b>: ${escapeHtml(c.text)}</div>`;
+            }).join('') || `<div class="palace-muted">Henüz yorum yok.</div>`;
+
+            renderPlaylistPanel(data.entries || [], data.comments || []);
 
             const votingContainer = document.getElementById('gvVotingListContainer');
             const entries = data.entries || [];
@@ -1458,9 +1561,10 @@
 
             renderScoreMatrixAndRanking(data.ranking || [], data.comments || []);
 
-            document.getElementById('gv25WeeksGrid').innerHTML = (data.weeks || []).map(w =>
-                `<div class="week-mini-box ${Number(w.week) === Number(week) ? 'is-current' : ''}"><div class="week-mini-num">H${w.week}</div><div class="week-mini-type">${escapeHtml(w.week_type)}</div></div>`
-            ).join('');
+            document.getElementById('gv25WeeksGrid').innerHTML = (data.weeks || []).map(w => {
+                const label = getWeekDisplayLabel(w);
+                return `<div class="week-mini-box ${Number(w.week) === Number(week) ? 'is-current' : ''}" onclick="selectWeekPreview(${w.week})"><div class="week-mini-num">H${w.week}</div><div class="week-mini-type">${escapeHtml(label)}</div></div>`;
+            }).join('');
 
             if (st.grand_finale_triggered && !festivalAutoShown && (data.ranking || []).length > 0) {
                 festivalAutoShown = true;
@@ -1534,19 +1638,25 @@
         async function sendGvComment(btn) {
             if (btn) btn.disabled = true;
             try {
+                const eid = Number(document.getElementById('gvCommentTargetSelect').value || 0);
+                let rawText = document.getElementById('gvCommentInput').value.trim();
+                const target = (gvOverviewData?.entries || []).find(e => Number(e.entry_id) === eid);
+                if (target && rawText && !rawText.toLowerCase().includes(String(target.country || '').toLowerCase()) && !rawText.includes(target.flag || '')) {
+                    rawText = `${target.flag || '🏳️'} ${target.country}: ${rawText}`;
+                }
                 const res = await fetch('/api/goldenvision/comment', {
                     method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         user_id: memberUser.id,
                         username: memberUser.username || memberUser.first_name || 'Üye',
-                        entry_id: Number(document.getElementById('gvCommentTargetSelect').value || 0),
-                        text: document.getElementById('gvCommentInput').value.trim()
+                        entry_id: eid,
+                        text: rawText
                     })
                 });
                 const d = await res.json();
                 if (!d.success) { playMlSfx('error'); return alert(d.error || 'Yorum gönderilemedi.'); }
                 document.getElementById('gvCommentInput').value = '';
-                showGlitterToast("✔ DB Kaydedildi: Yorum Eklendi!");
+                showGlitterToast("✔ DB Kaydedildi: Açık Yorum Eklendi!");
                 await refreshGoldenVision();
             } finally {
                 if (btn) btn.disabled = false;
@@ -1702,8 +1812,8 @@
             document.getElementById('revUserHandle').innerText = handleText;
             document.getElementById('revCountryLine').innerText = `${item.country} • "${item.song}" (${item.artist})`;
             document.getElementById('revClipBadge').innerText = item.audio_url
-                ? `🎵 Nakarat / Hareketli Kesit: ${startSec}sn → +${durSec}sn`
-                : `🎵 Kesit Süresi: ${durSec}sn (MP3 Yok)`;
+                ? `🎵 Final Kesiti: ${startSec}sn → +${durSec}sn`
+                : `🎵 Final Kesit Süresi: ${durSec}sn (MP3 Yok)`;
             document.getElementById('revScore').innerText = `${item.total} PUAN`;
             document.getElementById('revCounter').innerText = `Bayrak ${festivalIndex + 1} / ${totalCount}`;
             document.getElementById('festivalNextBtn').innerText = (festivalIndex + 1 < totalCount) ? "Sıradaki Bayrağı Aç ›" : "Şöleni Bitir & Tebrik ›";
