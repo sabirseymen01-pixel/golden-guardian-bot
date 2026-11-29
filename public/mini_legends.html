@@ -31,7 +31,7 @@
       --tg-bottom-pad: 14px;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -46,14 +46,7 @@
         radial-gradient(circle at 18% 22%, rgba(245, 196, 81, 0.16) 0%, transparent 32%),
         radial-gradient(circle at 82% 28%, rgba(56, 189, 248, 0.14) 0%, transparent 36%),
         radial-gradient(circle at 50% 65%, rgba(245, 196, 81, 0.11) 0%, transparent 45%),
-        radial-gradient(1.3px 1.3px at 12% 18%, rgba(253, 230, 138, 0.85) 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 28% 74%, rgba(245, 196, 81, 0.75) 50%, transparent 100%),
-        radial-gradient(1.1px 1.1px at 44% 14%, rgba(255, 255, 255, 0.8) 50%, transparent 100%),
-        radial-gradient(1.6px 1.6px at 63% 26%, rgba(253, 230, 138, 0.9) 50%, transparent 100%),
-        radial-gradient(1.2px 1.2px at 77% 68%, rgba(245, 196, 81, 0.72) 50%, transparent 100%),
-        radial-gradient(1.4px 1.4px at 91% 42%, rgba(255, 243, 176, 0.85) 50%, transparent 100%),
         linear-gradient(160deg, #0d1d3a 0%, #071226 52%, #050c1a 100%);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 140px 140px, 180px 180px, 120px 120px, 210px 210px, 165px 165px, 190px 190px, 100% 100%;
       color: var(--text-main);
       width: 100vw;
       height: 100dvh;
@@ -122,17 +115,12 @@
       gap: 6px;
       background: linear-gradient(145deg, rgba(16, 33, 66, 0.95), rgba(8, 17, 36, 0.97));
       border: 1.2px solid var(--border-gold);
-      box-shadow: inset 0 0 0 1px rgba(253, 230, 138, 0.14), 0 4px 12px rgba(0, 0, 0, 0.45);
       border-radius: 22px;
       padding: 2px 9px 2px 3px;
       cursor: pointer;
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s, box-shadow 0.18s;
       flex-shrink: 0;
       max-width: 158px;
     }
-    .player-card:hover { border-color: var(--gold-bright); box-shadow: 0 0 14px rgba(245, 196, 81, 0.28); }
-    .player-card:active { transform: scale(0.96); }
-
     .avatar-ring {
       width: 26px;
       height: 26px;
@@ -151,14 +139,7 @@
     .player-info h4 { font-size: 10px; color: #fff; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .player-info span { font-size: 8px; color: var(--gold); font-weight: 700; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .resources {
-      display: flex;
-      gap: 4px;
-      margin-left: 4px;
-      font-size: 9.5px;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
+    .resources { display: flex; gap: 4px; margin-left: 4px; font-size: 9.5px; font-weight: 700; flex-shrink: 0; }
     .res-badge {
       display: flex;
       align-items: center;
@@ -176,7 +157,6 @@
       gap: 6px;
       background: linear-gradient(145deg, rgba(16, 33, 66, 0.95), rgba(8, 17, 36, 0.97));
       border: 1.2px solid var(--border-gold);
-      box-shadow: inset 0 0 0 1px rgba(253, 230, 138, 0.12), 0 4px 12px rgba(0, 0, 0, 0.45);
       padding: 2px 8px;
       border-radius: 14px;
       flex-shrink: 0;
@@ -189,20 +169,14 @@
       align-items: center;
       justify-content: center;
       font-size: 11px;
-      transition: all 0.3s;
     }
     .cycle-icon.active-sun { background: rgba(245, 196, 81, 0.25); box-shadow: 0 0 10px var(--gold); }
     .cycle-icon.active-moon { background: rgba(56, 189, 248, 0.25); box-shadow: 0 0 10px var(--blue-glow); }
     .cycle-text { text-align: center; }
-    .cycle-text .phase { font-size: 8.5px; font-weight: 800; letter-spacing: 0.35px; color: var(--gold); white-space: nowrap; }
+    .cycle-text .phase { font-size: 8.5px; font-weight: 800; color: var(--gold); white-space: nowrap; }
     .cycle-text .timer { font-size: 10px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; line-height: 1.05; }
 
-    .brand-ports {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .brand-ports { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .brand-title { text-align: right; max-width: 115px; }
     .brand-title h2 { font-size: 10px; letter-spacing: 0.5px; color: var(--gold); font-weight: 900; line-height: 1.05; white-space: nowrap; }
     .brand-title span { font-size: 7.5px; color: var(--text-muted); font-weight: 700; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -214,48 +188,23 @@
       border-radius: 10px;
       background: linear-gradient(145deg, #173061, #0a162e);
       border: 1.5px solid var(--gold);
-      box-shadow: inset 0 1px 0 rgba(255, 246, 196, 0.32), 0 4px 10px rgba(0, 0, 0, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       overflow: hidden;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
       flex-shrink: 0;
     }
-    .port-btn::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(115deg, transparent 25%, rgba(255, 246, 196, 0.35) 50%, transparent 75%);
-      transform: translateX(-140%);
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
-    }
-    .port-btn:hover {
-      transform: translateY(-1.5px) scale(1.04);
-      border-color: var(--gold-bright);
-      box-shadow: inset 0 1px 0 rgba(255, 246, 196, 0.45), 0 0 14px rgba(245, 196, 81, 0.42);
-    }
-    .port-btn:hover::after {
-      transform: translateX(140%);
-    }
-    .port-btn:active {
-      transform: scale(0.92);
-      box-shadow: inset 0 2px 8px rgba(245, 196, 81, 0.35);
-    }
-
     .port-btn.lobby-port {
       width: 34px;
       height: 31px;
       border-radius: 11px;
       border-color: #fde68a;
       background: linear-gradient(145deg, #12395c, #0b1c3b);
-      box-shadow: inset 0 1px 0 rgba(253, 230, 138, 0.45), 0 0 12px rgba(52, 211, 153, 0.28);
     }
     .port-btn.lobby-port.lobby-ready-pulse {
       border-color: var(--green-glow);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 0 16px rgba(52, 211, 153, 0.55);
+      box-shadow: 0 0 16px rgba(52, 211, 153, 0.55);
     }
     .lobby-badge {
       position: absolute;
@@ -268,7 +217,6 @@
       padding: 0 3px;
       border-radius: 4px;
       border: 1px solid #fff6c4;
-      letter-spacing: 0.2px;
     }
     .port-btn.yt-port { border-color: var(--purple-glow); }
     .port-btn.yt-locked { opacity: 0.52; border-color: #475569; }
@@ -285,7 +233,7 @@
       border: 1px solid #fff;
     }
 
-    /* ANA ARENA */
+    /* ANA ARENA: SOL KAHRAMAN | MERKEZ TEK KUTU | SAĞ KAHRAMAN */
     .main-arena {
       flex: 1;
       display: grid;
@@ -297,8 +245,7 @@
       min-height: 0;
     }
 
-    /* SOL DİKEY KAHRAMAN */
-    .left-hero-stage {
+    .left-hero-stage, .char-panel {
       background: linear-gradient(175deg, rgba(17, 35, 70, 0.96) 0%, rgba(8, 17, 36, 0.99) 100%);
       border: 1.5px solid var(--border-gold);
       border-radius: 14px;
@@ -314,27 +261,9 @@
       overflow: hidden;
     }
 
-    .char-header {
-      border-bottom: 1px solid rgba(245, 196, 81, 0.28);
-      padding-bottom: 3px;
-    }
-    .char-role-tag {
-      font-size: 7.5px;
-      font-weight: 900;
-      letter-spacing: 0.5px;
-      color: var(--gold);
-      text-transform: uppercase;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .char-name-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 1px;
-      gap: 3px;
-    }
+    .char-header { border-bottom: 1px solid rgba(245, 196, 81, 0.28); padding-bottom: 3px; }
+    .char-role-tag { font-size: 7.5px; font-weight: 900; letter-spacing: 0.5px; color: var(--gold); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .char-name-row { display: flex; justify-content: space-between; align-items: center; margin-top: 1px; gap: 3px; }
     .char-name-row h3 { font-size: 10.5px; color: #fff; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .status-pill {
       font-size: 7px;
@@ -358,34 +287,15 @@
       border-radius: 11px;
       border: 1.5px solid rgba(245, 196, 81, 0.4);
       background: radial-gradient(circle at 50% 28%, rgba(245, 196, 81, 0.16), rgba(8, 18, 38, 0.96) 82%);
-      box-shadow: inset 0 0 0 1px rgba(253, 230, 138, 0.12);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 3px;
       overflow: hidden;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .vertical-cartoon-card.match-active {
-      box-shadow: 0 0 16px rgba(245, 196, 81, 0.3), inset 0 0 0 1px rgba(253, 230, 138, 0.22);
-    }
-    .hero-artwork-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      border-radius: 8px;
-      display: block;
-    }
-    .hero-thumb-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      border-radius: 7px;
-      display: block;
-    }
+    .hero-artwork-img { width: 100%; height: 100%; object-fit: cover; object-position: top center; border-radius: 8px; display: block; }
+    .hero-thumb-img { width: 100%; height: 100%; object-fit: cover; object-position: top center; border-radius: 7px; display: block; }
 
     .char-quote-preview {
       font-size: 7.8px;
@@ -399,11 +309,7 @@
       overflow: hidden;
     }
 
-    .char-select-bar {
-      display: flex;
-      gap: 4px;
-      flex-shrink: 0;
-    }
+    .char-select-bar { display: flex; gap: 4px; flex-shrink: 0; }
     .mini-btn {
       flex: 1;
       padding: 3.5px 5px;
@@ -412,16 +318,13 @@
       border-radius: 7px;
       border: 1px solid var(--border-gold);
       background: linear-gradient(145deg, rgba(245, 196, 81, 0.16), rgba(13, 29, 58, 0.85));
-      box-shadow: inset 0 1px 0 rgba(255, 246, 196, 0.2);
       color: var(--gold-bright);
       cursor: pointer;
-      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.16s, color 0.16s;
       white-space: nowrap;
     }
     .mini-btn:hover { background: var(--gold); color: #071226; }
-    .mini-btn:active { transform: scale(0.95); }
 
-    /* MERKEZ ÇEKİRDEK & SABİT/KONTROLLÜ SAHNE + ANONİM YETENEK İTEMLERİ */
+    /* MERKEZ SAHNE & TEK MERKEZ KUTU */
     .realm-map {
       position: relative;
       display: flex;
@@ -436,7 +339,6 @@
       border-radius: 14px;
       border: 1.5px solid rgba(245, 196, 81, 0.48);
       background: radial-gradient(circle at 50% 34%, rgba(28, 62, 128, 0.34) 0%, rgba(6, 14, 31, 0.97) 85%);
-      box-shadow: inset 0 0 0 1px rgba(253, 230, 138, 0.16), inset 0 0 30px rgba(4, 10, 24, 0.72);
       overflow: hidden;
     }
 
@@ -452,30 +354,14 @@
       pointer-events: none;
       z-index: 0;
     }
-    .scene-backdrop-layer.active {
-      opacity: 1;
-    }
+    .scene-backdrop-layer.active { opacity: 1; }
 
     .scene-vignette-overlay {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 50%, rgba(7, 16, 36, 0.04) 35%, rgba(5, 11, 24, 0.52) 100%);
+      background: radial-gradient(circle at 50% 50%, rgba(7, 16, 36, 0.06) 35%, rgba(5, 11, 24, 0.56) 100%);
       pointer-events: none;
       z-index: 1;
-      transition: opacity 0.5s ease;
-    }
-    .realm-map.lobby-mode .scene-vignette-overlay {
-      opacity: 0.08;
-    }
-
-    #hd-core-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      z-index: 2;
-      pointer-events: none;
     }
 
     .island-sky-bar {
@@ -490,13 +376,10 @@
       border-radius: 9px;
       background: rgba(8, 18, 38, 0.9);
       border: 1px solid rgba(245, 196, 81, 0.38);
-      box-shadow: inset 0 0 0 1px rgba(253, 230, 138, 0.1);
       font-size: 8px;
       z-index: 6;
-      pointer-events: auto;
     }
 
-    /* TARAF DENGE ÇUBUĞU (OYUN BAŞLAYINCA GÖRÜNÜR) */
     .balance-strip {
       position: relative;
       display: none;
@@ -511,9 +394,7 @@
       font-size: 7.8px;
       z-index: 6;
     }
-    .balance-strip.visible {
-      display: flex;
-    }
+    .balance-strip.visible { display: flex; }
     .balance-track {
       flex: 1;
       height: 6px;
@@ -529,73 +410,80 @@
       transition: width 0.35s ease;
     }
 
-    /* ANONİM YETENEK İTEM VİTRİNİ */
-    .anon-item-showcase {
+    /* TEK MERKEZ KUTU (AKTİF KAHRAMAN + SOKET + OYUN SONU) */
+    .center-single-box {
       position: relative;
-      display: none;
-      align-items: center;
-      gap: 8px;
-      padding: 4px 10px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, rgba(13, 29, 58, 0.94), rgba(245, 196, 81, 0.18));
-      border: 1.2px solid rgba(253, 230, 138, 0.65);
-      box-shadow: 0 6px 18px rgba(4, 10, 24, 0.72), inset 0 0 0 1px rgba(245, 196, 81, 0.22);
-      max-width: 94%;
       z-index: 7;
-      pointer-events: none;
-    }
-    .anon-item-showcase.visible {
-      display: flex;
-    }
-    .anon-item-badge-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      overflow: hidden;
-      border: 1.5px solid var(--gold-bright);
-      background: #081329;
-    }
-    .anon-item-badge-icon svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    .anon-item-meta {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }
-    .anon-item-title {
-      font-size: 8.8px;
-      letter-spacing: 0.25px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .anon-item-sub {
-      font-size: 7.5px;
-      color: #e2e8f0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* SAĞ PANEL */
-    .char-panel {
-      background: linear-gradient(175deg, rgba(17, 35, 70, 0.96) 0%, rgba(8, 17, 36, 0.99) 100%);
-      border: 1.5px solid var(--border-gold);
+      width: min(92%, 340px);
+      background: linear-gradient(155deg, rgba(13, 29, 58, 0.95), rgba(7, 15, 33, 0.97));
+      border: 1.6px solid var(--gold);
+      box-shadow: 0 10px 26px rgba(3, 8, 20, 0.78), inset 0 0 0 1px rgba(253, 230, 138, 0.2);
       border-radius: 14px;
-      padding: 6px;
+      padding: 8px 11px;
       display: flex;
       flex-direction: column;
+      gap: 5px;
+      text-align: center;
+    }
+    .center-box-top {
+      display: flex;
+      align-items: center;
       justify-content: space-between;
-      z-index: 10;
-      box-shadow: 0 10px 24px rgba(3, 8, 20, 0.72), inset 0 0 0 1px rgba(253, 230, 138, 0.16);
-      min-width: 0;
-      min-height: 0;
+      gap: 6px;
+      font-size: 7.8px;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+    .center-turn-pill {
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      background: rgba(245, 196, 81, 0.16);
+      border: 1px solid rgba(245, 196, 81, 0.45);
+      color: var(--gold-bright);
+      font-size: 7.5px;
+      font-weight: 900;
+    }
+    .center-active-hero-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-align: left;
+    }
+    .center-hero-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1.5px solid var(--gold-bright);
+      background: rgba(8, 18, 38, 0.95);
       overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .center-hero-meta { min-width: 0; flex: 1; }
+    .center-hero-title { font-size: 10.5px; font-weight: 900; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .center-hero-actor { font-size: 8.2px; color: var(--blue-glow); font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .center-socket-banner {
+      background: rgba(245, 196, 81, 0.12);
+      border: 1px solid rgba(245, 196, 81, 0.42);
+      border-radius: 9px;
+      padding: 5px 8px;
+      font-size: 8.3px;
+      line-height: 1.3;
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+    .center-endgame-list {
+      max-height: 118px;
+      overflow-y: auto;
+      text-align: left;
+      background: rgba(5, 11, 24, 0.85);
+      border: 1px solid rgba(245, 196, 81, 0.35);
+      border-radius: 9px;
+      padding: 6px 8px;
+      font-size: 8px;
+      line-height: 1.4;
     }
 
     .char-portrait-banner {
@@ -630,92 +518,42 @@
       overflow-y: auto;
       min-height: 0;
     }
-    .skill-list.inactive-state {
-      opacity: 0.78;
-    }
     .skill-item {
       display: flex;
       align-items: center;
       gap: 6px;
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.055), rgba(11, 24, 51, 0.75));
       border: 1px solid rgba(245, 196, 81, 0.28);
-      box-shadow: inset 0 1px 0 rgba(253, 230, 138, 0.1);
       padding: 3.5px 6px;
       border-radius: 9px;
       cursor: pointer;
-      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s, background 0.16s, opacity 0.16s;
     }
-    .skill-item:hover {
-      border-color: var(--gold-bright);
-      background: rgba(245, 196, 81, 0.16);
-    }
-    .skill-item:active {
-      transform: scale(0.97);
-    }
-    .skill-item.on-cooldown {
-      opacity: 0.55;
-      border-style: dotted;
-    }
+    .skill-item:hover { border-color: var(--gold-bright); background: rgba(245, 196, 81, 0.16); }
+    .skill-item.on-cooldown { opacity: 0.52; border-style: dotted; }
     .skill-item.ulti-skill-row {
       background: linear-gradient(90deg, rgba(245, 196, 81, 0.22), rgba(192, 132, 252, 0.16));
       border: 1.5px solid var(--gold);
-      box-shadow: 0 0 12px color-mix(in srgb, var(--socket-accent) 35%, transparent);
     }
-    .skill-item.ulti-locked {
-      border-style: dashed;
-      opacity: 0.72;
-    }
+    .skill-item.ulti-locked { border-style: dashed; opacity: 0.72; }
 
-    .logo-socket-art {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      overflow: hidden;
-      box-shadow: 0 0 9px color-mix(in srgb, var(--socket-accent) 45%, transparent);
-    }
-    .skill-item.ulti-skill-row .logo-socket-art {
-      width: 36px;
-      height: 36px;
-      box-shadow: 0 0 15px color-mix(in srgb, var(--socket-accent) 75%, rgba(245, 196, 81, 0.45));
-    }
-    .logo-socket-art svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .catalog-socket-art {
-      width: 28px;
-      height: 28px;
+    .logo-socket-art, .catalog-socket-art {
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       overflow: hidden;
-      box-shadow: 0 0 8px rgba(245, 196, 81, 0.32);
     }
-    .shaped-power-row.ulti-power .catalog-socket-art {
-      width: 34px;
-      height: 34px;
-      box-shadow: 0 0 14px rgba(253, 230, 138, 0.55);
-    }
-    .catalog-socket-art svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    .skill-item.ulti-skill-row .logo-socket-art { width: 32px; height: 32px; }
+    .logo-socket-art svg, .catalog-socket-art svg { width: 100%; height: 100%; display: block; }
 
     .skill-meta { flex: 1; min-width: 0; }
     .skill-meta h5 { font-size: 9px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .skill-item.ulti-skill-row .skill-meta h5 { font-size: 9.8px; color: var(--gold-bright); font-weight: 900; }
+    .skill-item.ulti-skill-row .skill-meta h5 { font-size: 9.6px; color: var(--gold-bright); font-weight: 900; }
     .skill-meta p { font-size: 7.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* HERKESİN GÖREBİLECEĞİ ALTIN HARFLİ OTO-YÖNLENDİRME ALTYAZI BANDI */
     .subtitle-banner {
       position: relative;
       width: 97%;
@@ -723,7 +561,6 @@
       min-height: 24px;
       background: linear-gradient(90deg, rgba(7, 16, 36, 0.96), rgba(14, 30, 62, 0.97), rgba(7, 16, 36, 0.96));
       border: 1.25px solid var(--gold);
-      box-shadow: inset 0 0 0 1px rgba(253, 230, 138, 0.18), 0 4px 14px rgba(3, 8, 20, 0.68);
       border-radius: 10px;
       padding: 4px 10px;
       display: flex;
@@ -731,40 +568,14 @@
       gap: 7px;
       z-index: 30;
     }
-    .voice-wave {
-      display: flex;
-      gap: 2px;
-      align-items: center;
-      height: 10px;
-      flex-shrink: 0;
-    }
-    .voice-wave span {
-      width: 2.5px;
-      height: 100%;
-      background: var(--gold-bright);
-      border-radius: 2px;
-      animation: wave 0.85s infinite ease-in-out;
-    }
+    .voice-wave { display: flex; gap: 2px; align-items: center; height: 10px; flex-shrink: 0; }
+    .voice-wave span { width: 2.5px; height: 100%; background: var(--gold-bright); border-radius: 2px; animation: wave 0.85s infinite ease-in-out; }
     .voice-wave span:nth-child(2) { animation-delay: 0.2s; }
     .voice-wave span:nth-child(3) { animation-delay: 0.4s; }
-    @keyframes wave {
-      0%, 100% { height: 3px; }
-      50% { height: 10px; }
-    }
-    .subtitle-text {
-      font-size: 9px;
-      line-height: 1.28;
-      white-space: normal;
-      word-break: break-word;
-      min-width: 0;
-      flex: 1;
-    }
-    .subtitle-speaker {
-      margin-right: 4px;
-      letter-spacing: 0.2px;
-    }
+    @keyframes wave { 0%, 100% { height: 3px; } 50% { height: 10px; } }
+    .subtitle-text { font-size: 9px; line-height: 1.28; word-break: break-word; min-width: 0; flex: 1; }
+    .subtitle-speaker { margin-right: 4px; }
 
-    /* ALT NAVİGASYON BAR */
     .bottom-hud {
       min-height: 36px;
       display: flex;
@@ -790,7 +601,6 @@
       font-size: 9px;
       font-weight: 700;
       cursor: pointer;
-      transition: 0.16s;
       white-space: nowrap;
       flex-shrink: 0;
     }
@@ -800,7 +610,6 @@
       color: var(--gold-bright);
     }
 
-    /* MODALLAR */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -816,7 +625,6 @@
     .modal-box {
       background: linear-gradient(170deg, #0f2245 0%, #081329 100%);
       border: 1.5px solid var(--gold);
-      box-shadow: inset 0 0 0 1px rgba(253, 230, 138, 0.16), 0 16px 36px rgba(2, 6, 16, 0.82);
       border-radius: 14px;
       width: 96%;
       max-width: 980px;
@@ -825,16 +633,7 @@
       flex-direction: column;
       overflow: hidden;
     }
-    .modal-backdrop.catalog-fullscreen {
-      padding: max(42px, calc(var(--safe-top) + var(--tg-top-pad) + 10px)) calc(var(--safe-right) + var(--tg-right-pad) + 2px) max(8px, calc(var(--safe-bottom) + var(--tg-bottom-pad))) calc(var(--safe-left) + 8px);
-    }
-    .modal-backdrop.catalog-fullscreen .modal-box {
-      width: 100%;
-      max-width: 100%;
-      height: 100%;
-      max-height: 100%;
-      border-radius: 12px;
-    }
+    .modal-backdrop.catalog-fullscreen .modal-box { width: 100%; max-width: 100%; height: 100%; max-height: 100%; border-radius: 12px; }
     .modal-header {
       padding: 8px 14px;
       background: linear-gradient(90deg, rgba(245, 196, 81, 0.16), rgba(56, 189, 248, 0.08));
@@ -855,25 +654,13 @@
       height: 26px;
       font-size: 16px;
       cursor: pointer;
-      line-height: 1;
       flex-shrink: 0;
-      transition: transform 0.15s ease, background 0.15s ease;
     }
     .close-btn:hover { background: var(--gold); color: #071226; }
-    .close-btn:active { transform: scale(0.92); }
-
-    .modal-body {
-      padding: 12px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 11.5px;
-      min-height: 0;
-    }
+    .modal-body { padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; font-size: 11.5px; min-height: 0; }
 
     .brand-lockup { display: flex; align-items: center; gap: 8px; }
-    .logo-stack { display: flex; flex-direction: column; align-items: center; gap: 1.5px; flex-shrink: 0; }
+    .logo-stack { display: flex; flex-direction: column; align-items: center; gap: 1.5px; }
     .golden-gay-emblem {
       width: 30px;
       height: 30px;
@@ -884,7 +671,7 @@
       align-items: center;
       justify-content: center;
     }
-    .powered-sub { font-size: 7px; font-weight: 800; color: var(--gold); line-height: 1; white-space: nowrap; }
+    .powered-sub { font-size: 7px; font-weight: 800; color: var(--gold); line-height: 1; }
 
     .lobby-controls-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
     .lobby-players-grid { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -897,14 +684,9 @@
       background: rgba(16, 33, 66, 0.72);
       border: 1px solid rgba(245, 196, 81, 0.22);
       font-size: 10.5px;
-      transition: border-color 0.2s ease, background 0.2s ease;
     }
-    .lobby-player-chip.ready {
-      border-color: var(--green-glow);
-      background: rgba(52, 211, 153, 0.16);
-    }
+    .lobby-player-chip.ready { border-color: var(--green-glow); background: rgba(52, 211, 153, 0.16); }
 
-    /* BÜYÜYEN ODAK KARTI */
     .catalog-spotlight {
       display: grid;
       grid-template-columns: minmax(118px, 148px) 1fr;
@@ -913,14 +695,8 @@
       border-radius: 14px;
       background: linear-gradient(135deg, rgba(245, 196, 81, 0.16), rgba(11, 24, 51, 0.98) 55%, rgba(23, 38, 76, 0.96));
       border: 1.5px solid var(--gold);
-      box-shadow: 0 0 20px rgba(245, 196, 81, 0.24), inset 0 0 14px rgba(245, 196, 81, 0.12);
       align-items: center;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
       flex-shrink: 0;
-    }
-    .catalog-spotlight.zoom-pulse {
-      transform: scale(1.01);
-      box-shadow: 0 0 28px rgba(253, 230, 138, 0.4), inset 0 0 18px rgba(245, 196, 81, 0.16);
     }
     .spotlight-art-frame {
       width: 100%;
@@ -928,236 +704,61 @@
       max-height: 175px;
       border-radius: 10px;
       border: 1.5px solid var(--gold-bright);
-      background: radial-gradient(circle at 50% 35%, rgba(245, 196, 81, 0.14), #081329 88%);
+      background: #081329;
       padding: 3px;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.65);
     }
-    .spotlight-art-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      object-position: center;
-      border-radius: 7px;
-      display: block;
-    }
-    .spotlight-details {
-      display: flex;
-      flex-direction: column;
-      gap: 4.5px;
-      min-width: 0;
-    }
-    .spotlight-meme-box {
-      padding: 5px 8px;
-      border-radius: 8px;
-      background: rgba(245, 196, 81, 0.1);
-      border: 1px solid rgba(245, 196, 81, 0.45);
-      font-style: italic;
-      font-size: 10px;
-      line-height: 1.28;
-    }
-    @media (max-width: 600px) {
-      .catalog-spotlight {
-        grid-template-columns: 104px 1fr;
-        gap: 8px;
-        padding: 7px;
-      }
-      .spotlight-art-frame {
-        max-height: 145px;
-      }
-    }
+    .spotlight-art-frame img { width: 100%; height: 100%; object-fit: contain; border-radius: 7px; }
+    .spotlight-details { display: flex; flex-direction: column; gap: 4.5px; min-width: 0; }
+    .spotlight-meme-box { padding: 5px 8px; border-radius: 8px; background: rgba(245, 196, 81, 0.1); border: 1px solid rgba(245, 196, 81, 0.45); font-style: italic; font-size: 10px; }
 
-    /* LEGENDS HERO KATALOĞU */
-    .grid-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
-      gap: 9px;
-      align-items: stretch;
-      padding-bottom: 4px;
-    }
-    @media (max-width: 640px) {
-      .grid-cards {
-        display: flex;
-        flex-direction: row;
-        overflow-x: auto;
-        scroll-snap-type: x proximity;
-        gap: 8px;
-      }
-      .grid-cards .catalog-card {
-        flex: 0 0 168px;
-        scroll-snap-align: start;
-      }
-    }
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 9px; padding-bottom: 4px; }
     .catalog-card {
       background: linear-gradient(175deg, rgba(18, 37, 74, 0.98) 0%, rgba(8, 17, 36, 0.99) 100%);
       border: 1.5px solid rgba(245, 196, 81, 0.52);
-      box-shadow: inset 0 0 0 1px rgba(253, 230, 138, 0.12), 0 6px 14px rgba(3, 8, 20, 0.6);
       border-radius: 12px;
       padding: 6.5px;
       cursor: pointer;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s, box-shadow 0.22s;
       display: flex;
       flex-direction: column;
       gap: 5px;
       min-width: 0;
     }
-    .catalog-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold-bright);
-      box-shadow: 0 0 14px rgba(245, 196, 81, 0.3);
-    }
-    .catalog-card.selected-hero {
-      border: 2px solid var(--gold-bright);
-      box-shadow: 0 0 18px rgba(253, 230, 138, 0.42);
-    }
-    .catalog-art-stage {
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      max-height: 158px;
-      border-radius: 9px;
-      border: 1.2px solid rgba(245, 196, 81, 0.45);
-      background: radial-gradient(circle at 50% 35%, rgba(245, 196, 81, 0.12), #071226 88%);
-      padding: 3px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      position: relative;
-      flex-shrink: 0;
-    }
-    .catalog-art-img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      object-position: center;
-      border-radius: 6px;
-      display: block;
-      transition: transform 0.25s ease;
-    }
-    .catalog-card:hover .catalog-art-img,
-    .catalog-card.selected-hero .catalog-art-img {
-      transform: scale(1.03);
-    }
-    .catalog-card h4 {
-      font-size: 10.5px;
-      letter-spacing: 0.15px;
-      line-height: 1.2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .catalog-meme-quote {
-      font-style: italic;
-      font-size: 8.8px;
-      line-height: 1.24;
-      background: rgba(245, 196, 81, 0.09);
-      border-left: 2px solid var(--gold);
-      padding: 3.5px 6px;
-      border-radius: 0 6px 6px 0;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .shaped-power-row {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 8.5px;
-      line-height: 1.2;
-      padding: 3px 5px;
-      border-radius: 7px;
-      background: rgba(245, 196, 81, 0.06);
-      border: 1px solid rgba(245, 196, 81, 0.22);
-      min-width: 0;
-    }
-    .shaped-power-row span:last-child {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .shaped-power-row .catalog-socket-art {
-      width: 22px;
-      height: 22px;
-    }
-    .shaped-power-row.ulti-power {
-      background: linear-gradient(90deg, rgba(245, 196, 81, 0.18), rgba(192, 132, 252, 0.14));
-      border-color: rgba(253, 230, 138, 0.52);
-      font-weight: 700;
-    }
-    .shaped-power-row.ulti-power .catalog-socket-art {
-      width: 25px;
-      height: 25px;
-    }
+    .catalog-card.selected-hero { border: 2px solid var(--gold-bright); }
+    .catalog-art-stage { width: 100%; aspect-ratio: 3 / 4; max-height: 158px; border-radius: 9px; border: 1.2px solid rgba(245, 196, 81, 0.45); background: #071226; padding: 3px; overflow: hidden; }
+    .catalog-art-img { width: 100%; height: 100%; object-fit: contain; border-radius: 6px; }
+    .catalog-card h4 { font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .catalog-meme-quote { font-style: italic; font-size: 8.8px; background: rgba(245, 196, 81, 0.09); border-left: 2px solid var(--gold); padding: 3.5px 6px; border-radius: 0 6px 6px 0; }
+    .shaped-power-row { display: flex; align-items: center; gap: 5px; font-size: 8.5px; padding: 3px 5px; border-radius: 7px; background: rgba(245, 196, 81, 0.06); border: 1px solid rgba(245, 196, 81, 0.22); }
+    .shaped-power-row .catalog-socket-art { width: 22px; height: 22px; }
+    .shaped-power-row.ulti-power { background: linear-gradient(90deg, rgba(245, 196, 81, 0.18), rgba(192, 132, 252, 0.14)); border-color: rgba(253, 230, 138, 0.52); font-weight: 700; }
 
-    input, select {
-      background: #071226;
-      border: 1px solid var(--border-gold);
-      color: #fff;
-      padding: 6px 9px;
-      border-radius: 8px;
-      font-size: 11px;
-    }
-
-    /* KAYGAN & DOKUNMA HİSSİYATLI BUTONLAR */
+    input, select { background: #071226; border: 1px solid var(--border-gold); color: #fff; padding: 6px 9px; border-radius: 8px; font-size: 11px; }
     .action-btn {
-      position: relative;
-      overflow: hidden;
       background: linear-gradient(135deg, #fff3b0 0%, #f5c451 48%, #d99b26 100%);
       color: #071226;
       font-weight: 900;
       border: 1px solid #fff6c4;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 4px 12px rgba(245, 196, 81, 0.28);
       padding: 6px 12px;
       border-radius: 9px;
       cursor: pointer;
       font-size: 10.5px;
       white-space: nowrap;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
     }
-    .action-btn::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.45) 50%, transparent 80%);
-      transform: translateX(-140%);
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
-    }
-    .action-btn:hover { transform: translateY(-1px); filter: brightness(1.05); box-shadow: 0 6px 16px rgba(245, 196, 81, 0.42); }
-    .action-btn:hover::after { transform: translateX(140%); }
-    .action-btn:active { transform: scale(0.95); box-shadow: inset 0 2px 6px rgba(7, 18, 38, 0.35); }
-
     .secondary-btn {
-      position: relative;
-      overflow: hidden;
       background: linear-gradient(145deg, rgba(56, 189, 248, 0.22), rgba(15, 34, 69, 0.92));
       color: #e0f2fe;
       font-weight: 800;
       border: 1px solid rgba(56, 189, 248, 0.55);
-      box-shadow: inset 0 1px 0 rgba(224, 242, 254, 0.25), 0 4px 10px rgba(3, 8, 20, 0.4);
       padding: 6px 11px;
       border-radius: 9px;
       cursor: pointer;
       font-size: 10.5px;
       white-space: nowrap;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background 0.2s ease;
     }
-    .secondary-btn::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(115deg, transparent 20%, rgba(224, 242, 254, 0.28) 50%, transparent 80%);
-      transform: translateX(-140%);
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
-    }
-    .secondary-btn:hover { transform: translateY(-1px); border-color: var(--gold-bright); }
-    .secondary-btn:hover::after { transform: translateX(140%); }
-    .secondary-btn:active { transform: scale(0.95); }
 
     table { width: 100%; border-collapse: collapse; font-size: 11px; }
     th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid rgba(245, 196, 81, 0.14); }
@@ -1175,7 +776,7 @@
   <!-- ÜST HUD -->
   <header class="top-hud">
     <div style="display:flex; align-items:center; min-width:0;">
-      <div class="player-card" onclick="openModal('profile-modal')" title="Profil & Ses Ayarları">
+      <div class="player-card" onclick="openModal('profile-modal')" title="Profil &amp; Ses Ayarları">
         <div class="avatar-ring" id="hud-avatar">B</div>
         <div class="player-info">
           <h4 id="hud-name">BRESKAVICA</h4>
@@ -1193,7 +794,7 @@
       <div class="cycle-icon" id="sun-icon">☀️</div>
       <div class="cycle-text">
         <div class="phase" id="phase-label">ŞAFAK 1 • GECE</div>
-        <div class="timer" id="phase-timer">02:45</div>
+        <div class="timer" id="phase-timer">00:45</div>
       </div>
       <div class="cycle-icon active-moon" id="moon-icon">🌙</div>
     </div>
@@ -1230,9 +831,9 @@
     </div>
   </header>
 
-  <!-- ANA ARENA -->
+  <!-- ANA ARENA: SOL KAHRAMAN | MERKEZ TEK KUTU | SAĞ KAHRAMAN -->
   <main class="main-arena">
-    <!-- SOL DİKEY KAHRAMAN KARİKATÜRÜ -->
+    <!-- SOL KAHRAMAN -->
     <section class="left-hero-stage" id="left-hero-stage">
       <div class="char-header">
         <div class="char-role-tag" id="left-tag">GÜNDÜZ • ŞAFAK SİPERİ</div>
@@ -1244,7 +845,7 @@
 
       <div class="vertical-cartoon-card" id="left-vertical-cartoon"></div>
 
-      <div class="char-quote-preview" id="left-quote">"Işığım sönmeden bu kalenin tek bir taşına bile dokunamazsınız!"</div>
+      <div class="char-quote-preview" id="left-quote">"Işığım sönmeden bu kalenin tek bir taşına bile dokunamazsınız."</div>
 
       <div class="char-select-bar">
         <button class="mini-btn" onclick="onArenaSkillOrVoice('left')">🔊 Mim Ses</button>
@@ -1252,20 +853,18 @@
       </div>
     </section>
 
-    <!-- MERKEZ ÇEKİRDEK & SABİT/KONTROLLÜ SAHNE + ANONİM YETENEK İTEMLERİ -->
-    <section class="realm-map lobby-mode" id="realm-map">
+    <!-- MERKEZ SAHNE & TEK MERKEZ KUTU -->
+    <section class="realm-map" id="realm-map">
       <img id="scene-layer-a" class="scene-backdrop-layer active" src="/scenes/lobby_arena_scene.jpg" alt="Arena Sahnesi" />
       <img id="scene-layer-b" class="scene-backdrop-layer" src="/scenes/lobby_arena_scene.jpg" alt="Arena Sahnesi Geçiş" />
       <div class="scene-vignette-overlay"></div>
-      <canvas id="hd-core-canvas"></canvas>
 
       <div class="island-sky-bar">
         <span id="sky-event-label" style="color:var(--blue-glow); font-weight:800;">🏛️ Lobi Arenası</span>
         <span id="mode-scenario-label" style="color:var(--gold); font-weight:700;">Mod: Anonim Eşit Taraf</span>
-        <button class="mini-btn" style="flex:none; padding:1.5px 6px;" onclick="onSkyEventClick()">🃏 Faz / Sahne</button>
+        <button class="mini-btn" style="flex:none; padding:1.5px 6px;" onclick="advancePhase()">⏭️ Faz İlerle</button>
       </div>
 
-      <!-- TARAF DENGE ÇUBUĞU -->
       <div class="balance-strip" id="balance-strip">
         <span style="color:var(--gold-bright); font-weight:800;" id="day-power-label">☀️ 50</span>
         <div class="balance-track">
@@ -1274,26 +873,45 @@
         <span style="color:var(--purple-glow); font-weight:800;" id="night-power-label">🌙 50</span>
       </div>
 
-      <!-- HERKESİN GÖREBİLECEĞİ ANONİM YETENEK İTEM VİTRİNİ -->
-      <div class="anon-item-showcase" id="anon-item-showcase">
-        <div class="anon-item-badge-icon" id="anon-item-icon"></div>
-        <div class="anon-item-meta">
-          <div class="anon-item-title gold-lettering" id="anon-item-title">ANONİM YETENEK İTEMİ</div>
-          <div class="anon-item-sub" id="anon-item-sub">Sahip gizli • Yetenek itemi arenada aktif</div>
+      <!-- TEK MERKEZ KUTU: SIRA KİMDEYSE KAHRAMANI & SOKETİ BURADA; OYUN BİTİNCE SONUÇLAR BURADA -->
+      <div class="center-single-box" id="center-single-box">
+        <div class="center-box-top">
+          <span id="center-box-mode-tag">🎯 MERKEZ SAHNE KUTUSU</span>
+          <span class="center-turn-pill" id="center-turn-pill">TUR 1/6</span>
+        </div>
+
+        <div id="center-active-view">
+          <div class="center-active-hero-row">
+            <div class="center-hero-avatar" id="center-active-avatar"></div>
+            <div class="center-hero-meta">
+              <div class="center-hero-title" id="center-active-hero-name">Muhafız Galadriel</div>
+              <div class="center-hero-actor" id="center-active-player-handle">@breskavica • Sıra Bekleniyor</div>
+            </div>
+          </div>
+          <div class="center-socket-banner" id="center-socket-banner">
+            Soket: Henüz soket basılmadı • Sağ paneldeki yetenek soketine basarak hamle yap.
+          </div>
+        </div>
+
+        <div id="center-endgame-view" style="display:none;">
+          <div class="center-socket-banner" id="center-endgame-headline" style="margin-bottom:5px;">
+            🏆 OYUN SONA ERDİ
+          </div>
+          <div class="center-endgame-list" id="center-endgame-list"></div>
+          <button class="action-btn" style="width:100%; margin-top:6px; padding:5px 8px; font-size:9px;" onclick="resetToLobby()">🔄 Yeni Maç İçin Lobiye Dön</button>
         </div>
       </div>
 
-      <!-- HERKESİN GÖREBİLECEĞİ ALTIN HARFLİ GENEL & KİŞİSEL OTO-YÖNLENDİRME BANDI -->
       <div class="subtitle-banner" id="subtitle-banner">
         <div class="voice-wave"><span></span><span></span><span></span></div>
         <div class="subtitle-text">
           <span class="subtitle-speaker gold-lettering" id="sub-speaker">YÖNLENDİRME:</span>
-          <span class="gold-foil-quote" id="sub-content">Adım 1: Üstteki LOBBY butonuna tıkla • Adım 2: Katıl ve Hazır ver • Adım 3: START ile oyunu başlat.</span>
+          <span class="gold-foil-quote" id="sub-content">Adım 1: LOBBY butonuna tıkla • Adım 2: Tur süresini seç, Katıl ve Hazır ver • Adım 3: START ile başla.</span>
         </div>
       </div>
     </section>
 
-    <!-- SAĞ PANEL (KARAKTERE VE YETENEĞE ÖZEL LOGOSAL SOKETLER: EN ÜSTTE BÜYÜK ULTI, ALTTA 2 YETENEK) -->
+    <!-- SAĞ KAHRAMAN & SOKETLER -->
     <section class="char-panel" id="right-char-panel">
       <div>
         <div class="char-header">
@@ -1305,11 +923,11 @@
         </div>
         <div class="char-portrait-banner">
           <div class="char-cartoon-box" id="right-cartoon"></div>
-          <div class="char-quote-preview" id="right-quote">"Zaman benim emrimde akar; geçmişi siler, geleceği yeniden yazarım!"</div>
+          <div class="char-quote-preview" id="right-quote">"Zaman benim emrimde akar; geçmişi siler, geleceği yeniden yazarım."</div>
         </div>
       </div>
 
-      <div class="skill-list inactive-state" id="right-skills"></div>
+      <div class="skill-list" id="right-skills"></div>
 
       <div class="char-select-bar">
         <button class="mini-btn" onclick="onArenaSkillOrVoice('right')">🔊 Mim Ses</button>
@@ -1322,10 +940,11 @@
   <footer class="bottom-hud">
     <button class="nav-tab active" onclick="switchTab(this)">🃏 ÇEKİRDEK KART</button>
     <button class="nav-tab" onclick="openModal('roles-modal')">🎭 Legends Hero</button>
-    <button class="nav-tab" onclick="onCollectiveAction()">🗳️ OYLAMA / HAMLE</button>
-    <button class="nav-tab" onclick="openModal('guide-modal')">📖 OYUN KILAVUZU</button>
+    <button class="nav-tab" onclick="onCollectiveAction()">⏭️ SIRA / HAMLE GEÇ</button>
+    <button class="nav-tab" onclick="finishMatchAndShowResults()">🏁 MAÇI BİTİR</button>
+    <button class="nav-tab" onclick="openModal('guide-modal')">📖 KILAVUZ</button>
     <button class="nav-tab" onclick="openModal('scoreboard-modal')">🏆 SONUÇ &amp; LEVEL</button>
-    <button class="nav-tab" onclick="openModal('profile-modal')">👤 PROFİL &amp; SES</button>
+    <button class="nav-tab" onclick="openModal('profile-modal')">👤 PROFİL</button>
   </footer>
 
   <!-- LOBBY PENCERESİ -->
@@ -1343,7 +962,7 @@
           </div>
           <div>
             <h3 style="font-size:12.5px; color:var(--gold);">MINI LEGENDS — LOBBY</h3>
-            <span style="font-size:8.5px; color:#cbd5e1;">BRESKAVICA • Herkes Level 1 Başlar</span>
+            <span style="font-size:8.5px; color:#cbd5e1;">BRESKAVICA • Tur Süresi &amp; Hazırlık</span>
           </div>
         </div>
         <button class="close-btn" onclick="closeModal('lobby-modal')">&times;</button>
@@ -1359,6 +978,13 @@
             <option value="night">Başlangıç: Gece</option>
             <option value="day">Başlangıç: Şafak</option>
           </select>
+          <select id="lobby-turn-duration-select" style="width:auto;" onchange="onLobbyConfigChange()">
+            <option value="30">Tur Süresi: 30 sn</option>
+            <option value="45" selected>Tur Süresi: 45 sn</option>
+            <option value="60">Tur Süresi: 60 sn</option>
+            <option value="90">Tur Süresi: 90 sn</option>
+            <option value="120">Tur Süresi: 120 sn</option>
+          </select>
           <button class="secondary-btn" onclick="joinCurrentUserToLobby()">+ Lobby'ye Katıl</button>
           <button class="secondary-btn" id="lobby-self-ready-btn" onclick="toggleSelfReady()">✅ Hazır Ver</button>
           <button class="action-btn" id="lobby-start-btn" style="display:none;" onclick="startMatchFromLobby()">▶ START</button>
@@ -1366,7 +992,7 @@
 
         <div id="lobby-ready-summary" style="font-size:10.5px; color:var(--blue-glow); font-weight:800;">Lobby'de Katılımcı: 0 • Hazır: 0/0</div>
 
-        <div style="font-size:10px; font-weight:800; color:var(--gold);">LOBBY KATILIMCILARI (LOBBY'YE KATILANLAR):</div>
+        <div style="font-size:10px; font-weight:800; color:var(--gold);">LOBBY KATILIMCILARI:</div>
         <div class="lobby-players-grid" id="lobby-players-grid"></div>
       </div>
     </div>
@@ -1393,16 +1019,16 @@
   <div class="modal-backdrop" id="guide-modal">
     <div class="modal-box">
       <div class="modal-header">
-        <h3>📖 Oyun Kılavuzu • Modlar, Anonim İtemler &amp; Oto-Yönlendirme</h3>
+        <h3>📖 Oyun Kılavuzu</h3>
         <button class="close-btn" onclick="closeModal('guide-modal')">&times;</button>
       </div>
       <div class="modal-body">
-        <h4 style="color:var(--gold);">1. Oyuna Başlama</h4>
-        <p>Üstteki <strong>LOBBY</strong> butonundan odaya katıl, <strong>Hazır Ver</strong> ve herkes hazır olduğunda <strong>START</strong> ile maçı başlat.</p>
-        <h4 style="color:var(--blue-glow);">2. Yetenek Soketleri &amp; Anonim İtemler</h4>
-        <p>Sağ paneldeki soketlere basıldığında kahramanın kimliği gizli kalır; yeteneğin itemi merkez vitrine yansır ve Gündüz/Gece güç dengesini değiştirir. <strong>Ulti</strong> 2. Şafak sonrası açılır.</p>
-        <h4 style="color:var(--purple-glow);">3. Oylama / Hamle &amp; Faz Akışı</h4>
-        <p>Alt bardaki <strong>OYLAMA / HAMLE</strong> butonuyla tur hamleni işleyebilir, süre dolduğunda yeni faza geçerek bekleme sürelerini sıfırlayabilirsin.</p>
+        <h4 style="color:var(--gold);">1. Lobi ve Tur Süresi</h4>
+        <p>Üstteki <strong>LOBBY</strong> butonundan tur süresini (30–120 sn) ayarla, <strong>Katıl</strong> ve <strong>Hazır Ver</strong> ardından <strong>START</strong> ile başla.</p>
+        <h4 style="color:var(--blue-glow);">2. Merkez Kutu &amp; Soket Akışı</h4>
+        <p>Eylem sırası kimdeyse o oyuncunun kahramanı ve bastığı soket yeteneği merkez kutuda görünür. Tur bitince sıra otomatik sonraki oyuncuya geçer.</p>
+        <h4 style="color:var(--purple-glow);">3. Oyun Sonu</h4>
+        <p>6. tur tamamlandığında veya <strong>MAÇI BİTİR</strong> dendiğinde merkez kutucukta kazananlar, kaybedenler ve kullanıcı adlı sıralama listelenir.</p>
       </div>
     </div>
   </div>
@@ -1411,7 +1037,7 @@
   <div class="modal-backdrop" id="profile-modal">
     <div class="modal-box">
       <div class="modal-header">
-        <h3>👤 Kalıcı Oyuncu Profili &amp; Kişisel Yönlendirme</h3>
+        <h3>👤 Oyuncu Profili &amp; Ses Ayarları</h3>
         <button class="close-btn" onclick="closeModal('profile-modal')">&times;</button>
       </div>
       <div class="modal-body">
@@ -1420,7 +1046,7 @@
         </div>
         <label>Görünecek Oyuncu Adı:</label>
         <input type="text" id="input-display-name" />
-        <label>Kişisel Yönlendirme Odak / Taraf Tercihi:</label>
+        <label>Kişisel Taraf Tercihi:</label>
         <select id="input-faction">
           <option value="Gündüz">Gündüz Tarafı • Savunma &amp; Konsey</option>
           <option value="Gece">Gece Tarafı • Gölge &amp; Kozmik</option>
@@ -1429,7 +1055,7 @@
           <input type="checkbox" id="toggle-sound" checked style="width:16px; height:16px;" />
           <label for="toggle-sound">Ses Efektleri &amp; Türkçe Sesli Okuma (TTS) Aktif</label>
         </div>
-        <button class="action-btn" onclick="saveProfile()">💾 Sunucuya &amp; Buluta Kaydet</button>
+        <button class="action-btn" onclick="saveProfile()">💾 Kaydet</button>
       </div>
     </div>
   </div>
@@ -1447,8 +1073,8 @@
             <tr>
               <th>Oyuncu</th>
               <th>Level &amp; XP</th>
-              <th>Taraf &amp; Rol</th>
-              <th>Durum</th>
+              <th>Puan &amp; Taraf</th>
+              <th>Sonuç</th>
             </tr>
           </thead>
           <tbody id="scoreboard-tbody"></tbody>
@@ -1462,278 +1088,72 @@
       {
         id: 'galadriel', name: 'Muhafız Galadriel', gender: 'female', group: 'Gündüz', emoji: '🛡️', color: '#f5c451', badge: 'ŞAFAK SİPERİ',
         quote: 'Işığım sönmeden bu kalenin tek bir taşına bile dokunamazsınız.',
-        ulti: { name: 'Şafak Siperi (Ulti)', socketId: 'galadriel_ulti', itemName: 'Şafak Aegis Mührü', itemTag: 'ANONİM İTEM • +16 GÜNDÜZ', desc: '2. Şafak sonrası: Gündüz tarafının savunma ve oylama gücünü mühürler.', effectType: 'dawn_aegis', delta: 16 },
+        ulti: { name: 'Şafak Siperi (Ulti)', socketId: 'galadriel_ulti', itemName: 'Şafak Aegis Mührü', itemTag: 'SOKET ULTİ • +16 GÜNDÜZ', desc: '2. Şafak sonrası: Gündüz tarafının savunma ve oylama gücünü mühürler.', effectType: 'dawn_aegis', delta: 16 },
         passives: [
-          { name: 'Kutsal Kalkan', socketId: 'galadriel_p1', itemName: 'Gümüş Rün Kalkanı', itemTag: 'ANONİM İTEM • +8 GÜNDÜZ', desc: 'Seçilen müttefiki gece ilk darbeden korur.', delta: 8 },
-          { name: 'Adalet Mührü', socketId: 'galadriel_p2', itemName: 'Denge Terazisi İtemi', itemTag: 'ANONİM İTEM • +7 GÜNDÜZ', desc: 'Gündüz oylamasında taraf dengesini güçlendirir.', delta: 7 }
+          { name: 'Kutsal Kalkan', socketId: 'galadriel_p1', itemName: 'Gümüş Rün Kalkanı', itemTag: 'SOKET 1 • +8 GÜNDÜZ', desc: 'Gündüz tarafının savunma gücünü artırır.', delta: 8 },
+          { name: 'Adalet Mührü', socketId: 'galadriel_p2', itemName: 'Denge Terazisi İtemi', itemTag: 'SOKET 2 • +7 GÜNDÜZ', desc: 'Taraf dengesini gündüz lehine güçlendirir.', delta: 7 }
         ]
       },
       {
         id: 'helen', name: 'Stratejist Helen', gender: 'female', group: 'Gündüz', emoji: '👑', color: '#fbbf24', badge: 'ALTIN KONSEY',
         quote: 'Akıl ve zarafet kılıçtan keskindir, bu masanın kaderini ben çizerim.',
-        ulti: { name: 'Altın Konsey (Ulti)', socketId: 'helen_ulti', itemName: 'Hükümdar Mührü', itemTag: 'ANONİM İTEM • +15 GÜNDÜZ', desc: '2. Şafak sonrası: Toplu hareketlerde oylama etkisini artırır.', effectType: 'council_boost', delta: 15 },
+        ulti: { name: 'Altın Konsey (Ulti)', socketId: 'helen_ulti', itemName: 'Hükümdar Mührü', itemTag: 'SOKET ULTİ • +15 GÜNDÜZ', desc: '2. Şafak sonrası: Toplu hamlelerde oylama etkisini artırır.', effectType: 'council_boost', delta: 15 },
         passives: [
-          { name: 'Stratejik Deha', socketId: 'helen_p1', itemName: 'Taktik Ferman İtemi', itemTag: 'ANONİM İTEM • +8 GÜNDÜZ', desc: 'Toplu oylama ve hamle koordinasyonu sağlar.', delta: 8 },
-          { name: 'Diplomatik Hamle', socketId: 'helen_p2', itemName: 'Mütareke Mühürü', itemTag: 'ANONİM İTEM • +6 GÜNDÜZ', desc: 'Bir oyuncunun elenme baskısını askıya alır.', delta: 6 }
+          { name: 'Stratejik Deha', socketId: 'helen_p1', itemName: 'Taktik Ferman İtemi', itemTag: 'SOKET 1 • +8 GÜNDÜZ', desc: 'Toplu hamle koordinasyonu sağlar.', delta: 8 },
+          { name: 'Diplomatik Hamle', socketId: 'helen_p2', itemName: 'Mütareke Mühürü', itemTag: 'SOKET 2 • +6 GÜNDÜZ', desc: 'Baskıyı azaltıp gündüz puanı kazandırır.', delta: 6 }
         ]
       },
       {
         id: 'estes', name: 'Şifacı Estes', gender: 'male', group: 'Gündüz', emoji: '🌿', color: '#34d399', badge: 'AY PINARI',
         quote: 'Ay ışığının şefkati en derin yaraları bile yeniden hayata döndürür.',
-        ulti: { name: 'Yaşam Pınarı (Ulti)', socketId: 'estes_ulti', itemName: 'Zümrüt Pınar İksiri', itemTag: 'ANONİM İTEM • +14 GÜNDÜZ', desc: '2. Şafak sonrası: Zayıflayan müttefiki yeniden güçlendirir.', effectType: 'spring_revive', delta: 14 },
+        ulti: { name: 'Yaşam Pınarı (Ulti)', socketId: 'estes_ulti', itemName: 'Zümrüt Pınar İksiri', itemTag: 'SOKET ULTİ • +14 GÜNDÜZ', desc: '2. Şafak sonrası: Zayıflayan tarafı yeniden güçlendirir.', effectType: 'spring_revive', delta: 14 },
         passives: [
-          { name: 'Işık Şifası', socketId: 'estes_p1', itemName: 'Şifa Yaprağı İtemi', itemTag: 'ANONİM İTEM • +7 GÜNDÜZ', desc: 'Saldırıya uğrayan hedefi iyileştirir.', delta: 7 },
-          { name: 'Kutsal Bağ', socketId: 'estes_p2', itemName: 'Uyum Kristali', itemTag: 'ANONİM İTEM • +6 GÜNDÜZ', desc: 'İki oyuncunun dayanıklılığını dengeler.', delta: 6 }
-        ]
-      },
-      {
-        id: 'light_warden', name: 'Işık Muhafızı', gender: 'male', group: 'Gündüz', emoji: '☀️', color: '#fde047', badge: 'GÜNEŞ IŞIĞI',
-        quote: 'Şafak söktüğünde hiçbir gölge ayakta kalamaz.',
-        ulti: { name: 'Güneş Patlaması (Ulti)', socketId: 'light_warden_ulti', itemName: 'Güneş Çekirdeği', itemTag: 'ANONİM İTEM • +16 GÜNDÜZ', desc: '2. Şafak sonrası: Gece etkisini dağıtıp gündüz üstünlüğü kurar.', effectType: 'solar_flare', delta: 16 },
-        passives: [
-          { name: 'Şafak Kalkanı', socketId: 'light_warden_p1', itemName: 'Gündüz Prizması', itemTag: 'ANONİM İTEM • +8 GÜNDÜZ', desc: 'Gündüz oylamasına karşı korur.', delta: 8 },
-          { name: 'Hakikat Işığı', socketId: 'light_warden_p2', itemName: 'Aydınlık Merceği', itemTag: 'ANONİM İTEM • +7 GÜNDÜZ', desc: 'Şüpheli hamleyi aydınlatır.', delta: 7 }
-        ]
-      },
-      {
-        id: 'time_bender', name: 'Zaman Büken', gender: 'male', group: 'Gündüz', emoji: '🌀', color: '#2dd4bf', badge: 'KRONOS MÜHRÜ',
-        quote: 'Saatler benim için işlemez, anı durdurur ve hamleyi değiştiririm.',
-        ulti: { name: 'Kronos Mührü (Ulti)', socketId: 'time_bender_ulti', itemName: 'Kronos Kum Saati', itemTag: 'ANONİM İTEM • +14 GÜNDÜZ', desc: '2. Şafak sonrası: Turdaki hamle zamanlamasını dondurur.', effectType: 'chronos_seal', delta: 14 },
-        passives: [
-          { name: 'Akış Kontrolü', socketId: 'time_bender_p1', itemName: 'Sarkaç İtemi', itemTag: 'ANONİM İTEM • +7 GÜNDÜZ', desc: 'Tartışma süresini düzenler.', delta: 7 },
-          { name: 'Yankı Hamlesi', socketId: 'time_bender_p2', itemName: 'Zaman Yankısı', itemTag: 'ANONİM İTEM • +6 GÜNDÜZ', desc: 'Önceki turun hamlesini tekrarlar.', delta: 6 }
-        ]
-      },
-      {
-        id: 'spirit_guide', name: 'Ruhlar Rehberi', gender: 'female', group: 'Gündüz', emoji: '👻', color: '#a78bfa', badge: 'RUHANİ AYİN',
-        quote: 'Ölüler sessiz değildir, fısıltıları bize gerçeği gösterir.',
-        ulti: { name: 'Diriliş Ayini (Ulti)', socketId: 'spirit_guide_ulti', itemName: 'Ruhani Fener İtemi', itemTag: 'ANONİM İTEM • +15 GÜNDÜZ', desc: '2. Şafak sonrası: Düşen bir stratejiyi veya müttefiki geri çağırır.', effectType: 'spirit_resurrect', delta: 15 },
-        passives: [
-          { name: 'Ruh İletişimi', socketId: 'spirit_guide_p1', itemName: 'Fısıltı Muska', itemTag: 'ANONİM İTEM • +7 GÜNDÜZ', desc: 'Elenen oyunculardan ipucu alır.', delta: 7 },
-          { name: 'Ruhani Kalkan', socketId: 'spirit_guide_p2', itemName: 'Eter Örtüsü', itemTag: 'ANONİM İTEM • +6 GÜNDÜZ', desc: 'Ruhsal koruma sağlar.', delta: 6 }
+          { name: 'Işık Şifası', socketId: 'estes_p1', itemName: 'Şifa Yaprağı İtemi', itemTag: 'SOKET 1 • +7 GÜNDÜZ', desc: 'Gündüz dayanıklılığını yeniler.', delta: 7 },
+          { name: 'Kutsal Bağ', socketId: 'estes_p2', itemName: 'Uyum Kristali', itemTag: 'SOKET 2 • +6 GÜNDÜZ', desc: 'Taraf uyumunu güçlendirir.', delta: 6 }
         ]
       },
       {
         id: 'sabrina', name: 'Tanrıça Sabrina', gender: 'female', group: 'Gece', emoji: '⏳', color: '#c084fc', badge: 'KOZMİK TUTULMA',
         quote: 'Zaman benim emrimde akar, geçmişi siler ve geleceği yeniden yazarım.',
-        ulti: { name: 'Bilinmeyen Kozmik Tutulma (Ulti)', socketId: 'sabrina_ulti', itemName: 'Kozmik Tutulma Küresi', itemTag: 'ANONİM İTEM • +16 GECE', desc: '2. Şafak sonrası: Mavi Dolunay, Ay Tutulması veya Güneş Tutulmasından rastgele birini tetikler.', effectType: 'sabrina_cosmic', delta: -16 },
+        ulti: { name: 'Kozmik Tutulma (Ulti)', socketId: 'sabrina_ulti', itemName: 'Kozmik Tutulma Küresi', itemTag: 'SOKET ULTİ • +16 GECE', desc: '2. Şafak sonrası: Gökyüzü olayını tetikler ve gece gücünü artırır.', effectType: 'sabrina_cosmic', delta: -16 },
         passives: [
-          { name: 'Zamanı Bükme', socketId: 'sabrina_p1', itemName: 'Astral Akrep İtemi', itemTag: 'ANONİM İTEM • +8 GECE', desc: 'Faz süresini ve tur akışını kaydırır.', delta: -8 },
-          { name: 'Kader Döngüsü', socketId: 'sabrina_p2', itemName: 'Kader Çarkı', itemTag: 'ANONİM İTEM • +7 GECE', desc: 'Son hamlenin etkisini ters yönde çevirir.', delta: -7 }
+          { name: 'Zamanı Bükme', socketId: 'sabrina_p1', itemName: 'Astral Akrep İtemi', itemTag: 'SOKET 1 • +8 GECE', desc: 'Gece baskısını artırır.', delta: -8 },
+          { name: 'Kader Döngüsü', socketId: 'sabrina_p2', itemName: 'Kader Çarkı', itemTag: 'SOKET 2 • +7 GECE', desc: 'Gece hamle etkisini güçlendirir.', delta: -7 }
         ]
       },
       {
         id: 'eudora', name: 'Büyücü Eudora', gender: 'female', group: 'Gece', emoji: '⚡', color: '#38bdf8', badge: 'FIRTINA KAHİNİ',
         quote: 'Gökyüzünün gazabı ve kadim yıldırım parmaklarımın ucunda.',
-        ulti: { name: 'Fırtına Kırılımı (Ulti)', socketId: 'eudora_ulti', itemName: 'Yıldırım Çekirdeği', itemTag: 'ANONİM İTEM • +15 GECE', desc: '2. Şafak sonrası: Karşı tarafın yetenek zincirini bozar.', effectType: 'storm_shift', delta: -15 },
+        ulti: { name: 'Fırtına Kırılımı (Ulti)', socketId: 'eudora_ulti', itemName: 'Yıldırım Çekirdeği', itemTag: 'SOKET ULTİ • +15 GECE', desc: '2. Şafak sonrası: Karşı tarafın dengesini sarsar.', effectType: 'storm_shift', delta: -15 },
         passives: [
-          { name: 'Arkane Patlaması', socketId: 'eudora_p1', itemName: 'Arkane Kristali', itemTag: 'ANONİM İTEM • +8 GECE', desc: 'Hedefin büyü enerjisini tüketir.', delta: -8 },
-          { name: 'Yıldırım Zinciri', socketId: 'eudora_p2', itemName: 'Voltaj İletkeni', itemTag: 'ANONİM İTEM • +7 GECE', desc: 'İki bölge arasında enerji akışı kurar.', delta: -7 }
+          { name: 'Arkane Patlaması', socketId: 'eudora_p1', itemName: 'Arkane Kristali', itemTag: 'SOKET 1 • +8 GECE', desc: 'Gece enerjisini yükseltir.', delta: -8 },
+          { name: 'Yıldırım Zinciri', socketId: 'eudora_p2', itemName: 'Voltaj İletkeni', itemTag: 'SOKET 2 • +7 GECE', desc: 'Gece saldırı zinciri kurar.', delta: -7 }
         ]
       },
       {
         id: 'alkarisi', name: 'Alkarısı', gender: 'female', group: 'Gece', emoji: '👹', color: '#fb7185', badge: 'KIZIL GÖLGE',
         quote: 'Gecenin en derin gölgesinden geldim, nefesinizi kesmeye hazırım.',
-        ulti: { name: 'Kabus Çöküşü (Ulti)', socketId: 'alkarisi_ulti', itemName: 'Kızıl Karabasan İtemi', itemTag: 'ANONİM İTEM • +16 GECE', desc: '2. Şafak sonrası: Gece baskısını artırır ve gündüz stratejisini sarsar.', effectType: 'nightmare_tide', delta: -16 },
+        ulti: { name: 'Kabus Çöküşü (Ulti)', socketId: 'alkarisi_ulti', itemName: 'Kızıl Karabasan İtemi', itemTag: 'SOKET ULTİ • +16 GECE', desc: '2. Şafak sonrası: Gece baskısını en üst seviyeye çıkarır.', effectType: 'nightmare_tide', delta: -16 },
         passives: [
-          { name: 'Gece Karabasanı', socketId: 'alkarisi_p1', itemName: 'Gölge Dumanı İtemi', itemTag: 'ANONİM İTEM • +8 GECE', desc: 'Hedefin gece görüşünü ve hamlesini aksatır.', delta: -8 },
-          { name: 'Kızıl Fısıltı', socketId: 'alkarisi_p2', itemName: 'Kızıl Tılsım', itemTag: 'ANONİM İTEM • +7 GECE', desc: 'Gündüz tartışmasında şaşırtıcı ipucu bırakır.', delta: -7 }
-        ]
-      },
-      {
-        id: 'shadow_hunter', name: 'Gölge Avcısı', gender: 'male', group: 'Gece', emoji: '🏹', color: '#94a3b8', badge: 'GÜMÜŞ NİŞAN',
-        quote: 'Karanlıkta saklanan hiçbir av oklarımdan kaçamaz.',
-        ulti: { name: 'Gümüş Yağmuru (Ulti)', socketId: 'shadow_hunter_ulti', itemName: 'Gümüş Ok Sadağı', itemTag: 'ANONİM İTEM • +15 GECE', desc: '2. Şafak sonrası: Savunma kalkanlarını delip gece hedefini kilitler.', effectType: 'silver_volley', delta: -15 },
-        passives: [
-          { name: 'Gölge Oku', socketId: 'shadow_hunter_p1', itemName: 'Sessiz Temren', itemTag: 'ANONİM İTEM • +8 GECE', desc: 'Gece seçilen hedefi nişan alır.', delta: -8 },
-          { name: 'İz Sürücü', socketId: 'shadow_hunter_p2', itemName: 'Gece Pusulası', itemTag: 'ANONİM İTEM • +6 GECE', desc: 'Hedefin gece rotasını takip eder.', delta: -6 }
-        ]
-      },
-      {
-        id: 'executioner', name: 'İnfazcı', gender: 'male', group: 'Gece', emoji: '🪓', color: '#f87171', badge: 'SON HÜKÜM',
-        quote: 'Hüküm verildiğinde baltam asla tereddüt etmez.',
-        ulti: { name: 'Son Hüküm (Ulti)', socketId: 'executioner_ulti', itemName: 'Hüküm Baltası İtemi', itemTag: 'ANONİM İTEM • +16 GECE', desc: '2. Şafak sonrası: Zayıflamış hedefi oy dengesiyle saf dışı bırakır.', effectType: 'final_judgment', delta: -16 },
-        passives: [
-          { name: 'Kesin Hüküm', socketId: 'executioner_p1', itemName: 'İnfaz Mührü', itemTag: 'ANONİM İTEM • +8 GECE', desc: 'Gece hedef belirleme gücünü artırır.', delta: -8 },
-          { name: 'Korku Aurası', socketId: 'executioner_p2', itemName: 'Ağır Zincir İtemi', itemTag: 'ANONİM İTEM • +7 GECE', desc: 'Çevredeki kararsız oyları baskılar.', delta: -7 }
-        ]
-      },
-      {
-        id: 'doomsday', name: 'Kıyamet Süvarisi', gender: 'male', group: 'Gece', emoji: '🐎', color: '#fb923c', badge: 'MAHŞER ALEVİ',
-        quote: 'Nallarımın sesi duyulduğunda tüm dengeler yerle bir olur.',
-        ulti: { name: 'Mahşer Fırtınası (Ulti)', socketId: 'doomsday_ulti', itemName: 'Mahşer Közü İtemi', itemTag: 'ANONİM İTEM • +15 GECE', desc: '2. Şafak sonrası: Turdaki pasif dengeleri sıfırlayıp yeniden kurar.', effectType: 'apocalypse_reset', delta: -15 },
-        passives: [
-          { name: 'Kaos Dalgası', socketId: 'doomsday_p1', itemName: 'Kaos Kıvılcımı', itemTag: 'ANONİM İTEM • +8 GECE', desc: 'Turdaki dengeleri sarsar.', delta: -8 },
-          { name: 'Alev İzi', socketId: 'doomsday_p2', itemName: 'Kor Nalı İtemi', itemTag: 'ANONİM İTEM • +7 GECE', desc: 'Seçilen bölgeyi ateşe verir.', delta: -7 }
-        ]
-      },
-      {
-        id: 'spy', name: 'Casus', gender: 'male', group: 'Gece', emoji: '🕵️', color: '#60a5fa', badge: 'GİZLİ İFŞA',
-        quote: 'Duvarların bile kulağı vardır, ama benim gözüm her sırrı görür.',
-        ulti: { name: 'Büyük İfşa (Ulti)', socketId: 'spy_ulti', itemName: 'Kayıt Mührü İtemi', itemTag: 'ANONİM İTEM • +14 GECE', desc: '2. Şafak sonrası: Gizli hamle kalıbını ortaya çıkarır.', effectType: 'grand_reveal', delta: -14 },
-        passives: [
-          { name: 'Bilgi Sızdırma', socketId: 'spy_p1', itemName: 'Gizli Parşömen', itemTag: 'ANONİM İTEM • +7 GECE', desc: 'Hedefin rol ipucunu toplar.', delta: -7 },
-          { name: 'Kimlik Gizleme', socketId: 'spy_p2', itemName: 'Maske İtemi', itemTag: 'ANONİM İTEM • +6 GECE', desc: 'İncelemelerde kimliğini gizler.', delta: -6 }
-        ]
-      },
-      {
-        id: 'saboteur', name: 'Sabotajcı', gender: 'male', group: 'Gece', emoji: '💣', color: '#facc15', badge: 'KIVILCIM KİLİDİ',
-        quote: 'En kusursuz planlar bile tek bir kıvılcımla küle döner.',
-        ulti: { name: 'Tam Çöküş (Ulti)', socketId: 'saboteur_ulti', itemName: 'Kıvılcım Kapsülü', itemTag: 'ANONİM İTEM • +15 GECE', desc: '2. Şafak sonrası: Karşı tarafın oylama veya yetenek akışını 1 faz kilitler.', effectType: 'sabotage_lock', delta: -15 },
-        passives: [
-          { name: 'Mekanizma Kilidi', socketId: 'saboteur_p1', itemName: 'Kilit Dişlisi', itemTag: 'ANONİM İTEM • +8 GECE', desc: 'Hedefin yeteneğini 1 tur aksatır.', delta: -8 },
-          { name: 'Tuzak Kurma', socketId: 'saboteur_p2', itemName: 'Yaylı Tuzak İtemi', itemTag: 'ANONİM İTEM • +7 GECE', desc: 'Saldıran hedefe tuzak kurar.', delta: -7 }
-        ]
-      },
-      {
-        id: 'vampire', name: 'Kan Emici', gender: 'male', group: 'Gece', emoji: '🧛', color: '#f43f5e', badge: 'KIZIL DOLUNAY',
-        quote: 'Sizin yaşam enerjiniz benim ölümsüzlüğümün yakıtıdır.',
-        ulti: { name: 'Kızıl Dolunay (Ulti)', socketId: 'vampire_ulti', itemName: 'Kızıl Damla Kristali', itemTag: 'ANONİM İTEM • +16 GECE', desc: '2. Şafak sonrası: İki hedeften enerji çekip gece takımını güçlendirir.', effectType: 'crimson_moon', delta: -16 },
-        passives: [
-          { name: 'Yaşam Çekimi', socketId: 'vampire_p1', itemName: 'Kan Kadehi İtemi', itemTag: 'ANONİM İTEM • +8 GECE', desc: 'Hedeften enerji çeker.', delta: -8 },
-          { name: 'Gece Pelerini', socketId: 'vampire_p2', itemName: 'Sis Pelerini', itemTag: 'ANONİM İTEM • +7 GECE', desc: 'Gece saldırılarından sıyrılır.', delta: -7 }
+          { name: 'Gece Karabasanı', socketId: 'alkarisi_p1', itemName: 'Gölge Dumanı İtemi', itemTag: 'SOKET 1 • +8 GECE', desc: 'Gece etkisini derinleştirir.', delta: -8 },
+          { name: 'Kızıl Fısıltı', socketId: 'alkarisi_p2', itemName: 'Kızıl Tılsım', itemTag: 'SOKET 2 • +7 GECE', desc: 'Gece hamlesine bonus ekler.', delta: -7 }
         ]
       }
     ];
 
-    function renderCharacterSkillLogoSVG(socketId, isUlti = false, accentColor = '#f5c451') {
-      const uid = `${socketId}_${isUlti ? 'u' : 'p'}`;
-      const rimGrad = isUlti
-        ? `<linearGradient id="rim_${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff3b0"/><stop offset="48%" stop-color="#f5c451"/><stop offset="100%" stop-color="#b45309"/></linearGradient>`
-        : `<linearGradient id="rim_${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fde68a"/><stop offset="55%" stop-color="#d4af37"/><stop offset="100%" stop-color="#78350f"/></linearGradient>`;
-
-      const coreGrad = isUlti
-        ? `<radialGradient id="bg_${uid}" cx="50%" cy="42%" r="58%"><stop offset="0%" stop-color="${accentColor}" stop-opacity="0.52"/><stop offset="68%" stop-color="#1b0e30"/><stop offset="100%" stop-color="#050711"/></radialGradient>`
-        : `<radialGradient id="bg_${uid}" cx="50%" cy="42%" r="58%"><stop offset="0%" stop-color="${accentColor}" stop-opacity="0.34"/><stop offset="72%" stop-color="#0c152b"/><stop offset="100%" stop-color="#050811"/></radialGradient>`;
-
-      const customGlyphs = {
-        galadriel_p1: `<path d="M32 16L45 22V34C45 42 39 47 32 50C25 47 19 42 19 34V22L32 16Z" fill="#f5c451" fill-opacity="0.26" stroke="#fde68a" stroke-width="2"/><path d="M12 26C16 25 19 28 19 32M52 26C48 25 45 28 45 32" stroke="#fff3b0" stroke-width="2" stroke-linecap="round"/><path d="M32 22V43M25 30H39" stroke="#fff3b0" stroke-width="1.8" stroke-linecap="round"/>`,
-        galadriel_p2: `<path d="M32 16V48M22 48H42M18 24H46" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/><path d="M18 24L13 34H23L18 24ZM46 24L41 34H51L46 24Z" fill="#f5c451" fill-opacity="0.32" stroke="#fff3b0" stroke-width="1.5"/>`,
-        galadriel_ulti: `<circle cx="32" cy="34" r="10.5" fill="#f59e0b" fill-opacity="0.45" stroke="#fff3b0" stroke-width="2.2"/><path d="M14 39C19 22 45 22 50 39" fill="none" stroke="#fde68a" stroke-width="2.6" stroke-linecap="round"/><path d="M32 12V19M18 17L23 22M46 17L41 22" stroke="#fff3b0" stroke-width="2.2" stroke-linecap="round"/>`,
-        helen_p1: `<path d="M24 46H40L37 29L42 23L35 24L32 15L29 24L22 23L27 29L24 46Z" fill="#fbbf24" fill-opacity="0.35" stroke="#fde68a" stroke-width="2" stroke-linejoin="round"/><circle cx="32" cy="14" r="2" fill="#fff3b0"/>`,
-        helen_p2: `<rect x="19" y="18" width="26" height="28" rx="4" fill="#f5c451" fill-opacity="0.22" stroke="#fde68a" stroke-width="2"/><path d="M24 25H40M24 31H36" stroke="#fff3b0" stroke-width="1.8" stroke-linecap="round"/><circle cx="39" cy="39" r="5" fill="#d97706" stroke="#fff3b0" stroke-width="1.5"/>`,
-        helen_ulti: `<path d="M17 25L23 16L32 22L41 16L47 25L44 32H20L17 25Z" fill="#fbbf24" fill-opacity="0.42" stroke="#fff3b0" stroke-width="2"/><path d="M32 32V48M23 41H41" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/>`,
-        estes_p1: `<path d="M32 15V48" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round"/><path d="M32 38C22 38 17 30 19 22C25 22 31 28 32 38ZM32 34C42 34 47 26 45 18C39 18 33 24 32 34Z" fill="#34d399" fill-opacity="0.36" stroke="#a7f3d0" stroke-width="1.8"/>`,
-        estes_p2: `<path d="M20 20L44 44M44 20L20 44" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="32" r="9.5" fill="none" stroke="#fde68a" stroke-width="1.8"/><circle cx="32" cy="32" r="3" fill="#fff3b0"/>`,
-        estes_ulti: `<path d="M20 44H44L41 34H23L20 44Z" fill="#34d399" fill-opacity="0.32" stroke="#a7f3d0" stroke-width="2"/><path d="M32 34V19M32 19C27 15 22 17 21 22M32 19C37 15 42 17 43 22" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round" fill="none"/>`,
-        light_warden_p1: `<path d="M32 16L45 22V34C45 42 39 47 32 50C25 47 19 42 19 34V22L32 16Z" fill="#fde047" fill-opacity="0.28" stroke="#fef08a" stroke-width="2"/><circle cx="32" cy="33" r="6" fill="#facc15" stroke="#fff3b0" stroke-width="1.6"/>`,
-        light_warden_p2: `<path d="M15 32C20 23 26 20 32 20C38 20 44 23 49 32C44 41 38 44 32 44C26 44 20 41 15 32Z" fill="#fef08a" fill-opacity="0.22" stroke="#fde68a" stroke-width="2"/><circle cx="32" cy="32" r="4.5" fill="#fde047"/><path d="M32 13V17M32 47V51" stroke="#fff3b0" stroke-width="1.8" stroke-linecap="round"/>`,
-        light_warden_ulti: `<circle cx="32" cy="32" r="10.5" fill="#facc15" stroke="#fff3b0" stroke-width="2.2"/><path d="M32 12V18M32 46V52M12 32H18M46 32H52M18 18L22 22M42 42L46 46M46 18L42 22M22 42L18 46" stroke="#fde047" stroke-width="2.2" stroke-linecap="round"/>`,
-        time_bender_p1: `<path d="M22 17H42M22 47H42M24 17C24 26 32 29 32 32C32 35 24 38 24 47M40 17C40 26 32 29 32 32C32 35 40 38 40 47" fill="none" stroke="#5eead4" stroke-width="2" stroke-linecap="round"/>`,
-        time_bender_p2: `<circle cx="27" cy="32" r="9" fill="none" stroke="#2dd4bf" stroke-width="2.4"/><circle cx="37" cy="32" r="9" fill="none" stroke="#fde68a" stroke-width="2.4"/>`,
-        time_bender_ulti: `<circle cx="32" cy="32" r="15" fill="none" stroke="#5eead4" stroke-width="2"/><circle cx="32" cy="32" r="8" fill="none" stroke="#fde68a" stroke-width="1.8"/><path d="M32 21V32L40 36" stroke="#fff3b0" stroke-width="2.2" stroke-linecap="round"/>`,
-        spirit_guide_p1: `<path d="M22 44V29C22 22 26.5 18 32 18C37.5 18 42 22 42 29V44L37 40L32 44L27 40L22 44Z" fill="#c4b5fd" fill-opacity="0.32" stroke="#ddd6fe" stroke-width="2" stroke-linejoin="round"/><circle cx="28.5" cy="29" r="1.8" fill="#fff"/><circle cx="35.5" cy="29" r="1.8" fill="#fff"/>`,
-        spirit_guide_p2: `<path d="M21 46V26C21 20 26 16 32 16C38 16 43 20 43 26V46H21Z" fill="#a78bfa" fill-opacity="0.25" stroke="#ddd6fe" stroke-width="2"/><path d="M32 21V41M26 28H38" stroke="#fde68a" stroke-width="1.8" stroke-linecap="round"/>`,
-        spirit_guide_ulti: `<circle cx="32" cy="22" r="5" fill="#ddd6fe" stroke="#a78bfa" stroke-width="1.8"/><path d="M21 45C21 37 26 32 32 32C38 32 43 37 43 45" fill="none" stroke="#fde68a" stroke-width="2.2" stroke-linecap="round"/><circle cx="32" cy="32" r="16" fill="none" stroke="#c4b5fd" stroke-width="1.5" stroke-dasharray="4 3"/>`,
-        sabrina_p1: `<circle cx="32" cy="32" r="14" fill="#c084fc" fill-opacity="0.22" stroke="#e9d5ff" stroke-width="2"/><path d="M32 22V32L39 27" stroke="#fde68a" stroke-width="2.2" stroke-linecap="round"/><circle cx="32" cy="32" r="2.5" fill="#fff"/>`,
-        sabrina_p2: `<circle cx="32" cy="32" r="14" fill="none" stroke="#c084fc" stroke-width="1.8"/><circle cx="32" cy="32" r="7" fill="none" stroke="#fde68a" stroke-width="1.6"/><path d="M32 16V48M16 32H48" stroke="#e9d5ff" stroke-width="1.2" opacity="0.8"/>`,
-        sabrina_ulti: `<circle cx="32" cy="32" r="10.5" fill="#070510" stroke="#fde68a" stroke-width="3.2"/><circle cx="32" cy="32" r="15.5" fill="none" stroke="#c084fc" stroke-width="2.2" opacity="0.9"/>`,
-        eudora_p1: `<path d="M32 15L36 27L48 32L36 37L32 49L28 37L16 32L28 27L32 15Z" fill="#38bdf8" fill-opacity="0.35" stroke="#bae6fd" stroke-width="2" stroke-linejoin="round"/>`,
-        eudora_p2: `<path d="M35 15L22 33H32L29 49L42 31H32L35 15Z" fill="#7dd3fc" fill-opacity="0.4" stroke="#e0f2fe" stroke-width="2" stroke-linejoin="round"/>`,
-        eudora_ulti: `<path d="M20 22C28 18 42 19 44 26C45 31 24 31 22 36C20 41 41 41 42 46" fill="none" stroke="#7dd3fc" stroke-width="2.4" stroke-linecap="round"/><path d="M16 28H48M20 38H44" stroke="#fde68a" stroke-width="1.5" stroke-linecap="round" opacity="0.85"/>`,
-        alkarisi_p1: `<path d="M15 32C20 24 26 21 32 21C38 21 44 24 49 32C44 40 38 43 32 43C26 43 20 40 15 32Z" fill="#fb7185" fill-opacity="0.25" stroke="#fda4af" stroke-width="2"/><circle cx="32" cy="32" r="5" fill="#f43f5e" stroke="#fff" stroke-width="1.4"/>`,
-        alkarisi_p2: `<path d="M22 44C18 38 22 31 30 30C38 29 43 22 39 16" fill="none" stroke="#fda4af" stroke-width="2.4" stroke-linecap="round"/><path d="M26 46C24 40 30 35 37 33C43 31 46 26 44 21" fill="none" stroke="#fb7185" stroke-width="2" stroke-linecap="round"/>`,
-        alkarisi_ulti: `<path d="M18 22L24 29L32 18L40 29L46 22L43 42H21L18 22Z" fill="#f43f5e" fill-opacity="0.38" stroke="#fda4af" stroke-width="2" stroke-linejoin="round"/><circle cx="27" cy="34" r="2" fill="#fff"/><circle cx="37" cy="34" r="2" fill="#fff"/>`,
-        shadow_hunter_p1: `<path d="M18 46L45 19M45 19H33M45 19V31" stroke="#e2e8f0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 42L17 41L23 47L22 42Z" fill="#94a3b8"/>`,
-        shadow_hunter_p2: `<circle cx="32" cy="32" r="12" fill="none" stroke="#cbd5e1" stroke-width="2"/><path d="M32 16V23M32 41V48M16 32H23M41 32H48" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/>`,
-        shadow_hunter_ulti: `<path d="M17 20L35 38M27 17L45 35M17 31L33 47" stroke="#f1f5f9" stroke-width="2.4" stroke-linecap="round"/><path d="M35 38H28M35 38V31M45 35H38M45 35V28" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/>`,
-        executioner_p1: `<path d="M15 32C20 23 26 20 32 20C38 20 44 23 49 32C44 41 38 44 32 44C26 44 20 41 15 32Z" fill="#f87171" fill-opacity="0.28" stroke="#fca5a5" stroke-width="2"/><circle cx="32" cy="32" r="4.5" fill="#ef4444"/><path d="M32 23V41" stroke="#fde68a" stroke-width="1.6"/>`,
-        executioner_p2: `<path d="M20 46L25 22L32 17L39 22L44 46H20Z" fill="#dc2626" fill-opacity="0.35" stroke="#fca5a5" stroke-width="2" stroke-linejoin="round"/>`,
-        executioner_ulti: `<path d="M32 14V49M23 22H41M27 44H37" stroke="#fde68a" stroke-width="2.6" stroke-linecap="round"/><path d="M28 18L32 13L36 18" fill="#f87171" stroke="#fff3b0" stroke-width="1.6"/>`,
-        doomsday_p1: `<path d="M18 39C20 27 29 22 32 15C36 23 45 27 46 39C46 44 40 48 32 48C24 48 18 44 18 39Z" fill="#fb923c" fill-opacity="0.4" stroke="#fed7aa" stroke-width="2"/>`,
-        doomsday_p2: `<path d="M16 42C24 36 29 42 36 34C41 29 44 23 48 20" fill="none" stroke="#fb923c" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="24" r="2.2" fill="#fde68a"/><circle cx="38" cy="40" r="2.2" fill="#fed7aa"/>`,
-        doomsday_ulti: `<path d="M18 42L25 28L35 24L44 18L42 28L47 34L36 35L31 44H18Z" fill="#f97316" fill-opacity="0.42" stroke="#fde68a" stroke-width="2.2" stroke-linejoin="round"/>`,
-        spy_p1: `<rect x="19" y="18" width="26" height="28" rx="3" fill="#60a5fa" fill-opacity="0.28" stroke="#bfdbfe" stroke-width="2"/><path d="M32 18V46M23 25H29M35 25H41M23 31H29M35 31H41" stroke="#fde68a" stroke-width="1.6" stroke-linecap="round"/>`,
-        spy_p2: `<path d="M20 46C20 34 25 24 32 17C39 24 44 34 44 46H20Z" fill="#3b82f6" fill-opacity="0.32" stroke="#bfdbfe" stroke-width="2"/><circle cx="32" cy="31" r="4" fill="#0f172a" stroke="#fde68a" stroke-width="1.5"/>`,
-        spy_ulti: `<path d="M14 32C20 22 26 19 32 19C38 19 44 22 50 32C44 42 38 45 32 45C26 45 20 42 14 32Z" fill="#60a5fa" fill-opacity="0.3" stroke="#fde68a" stroke-width="2.2"/><circle cx="32" cy="32" r="6" fill="#38bdf8" stroke="#fff" stroke-width="1.6"/>`,
-        saboteur_p1: `<circle cx="32" cy="32" r="11" fill="none" stroke="#facc15" stroke-width="2.4" stroke-dasharray="4 3"/><rect x="27" y="29" width="10" height="8" rx="2" fill="#f59e0b" stroke="#fff3b0" stroke-width="1.6"/><path d="M29 29V26C29 24 35 24 35 26V29" fill="none" stroke="#fff3b0" stroke-width="1.6"/>`,
-        saboteur_p2: `<path d="M17 38L25 26L32 33L39 26L47 38" fill="none" stroke="#fde047" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 42H45" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/>`,
-        saboteur_ulti: `<circle cx="32" cy="32" r="13" fill="#f59e0b" fill-opacity="0.3" stroke="#fde68a" stroke-width="2.2" stroke-dasharray="5 3"/><path d="M22 22L42 42M42 22L22 42" stroke="#fff3b0" stroke-width="2.4" stroke-linecap="round"/>`,
-        vampire_p1: `<path d="M26 17H38M29 17V25L21 41C20 44 22 47 25 47H39C42 47 44 44 43 41L35 25V17" fill="#e11d48" fill-opacity="0.38" stroke="#fda4af" stroke-width="2" stroke-linejoin="round"/><path d="M23 38H41" stroke="#fb7185" stroke-width="2"/>`,
-        vampire_p2: `<path d="M32 25C27 21 20 22 14 31C20 31 24 35 25 41C28 38 30 38 32 42C34 38 36 38 39 41C40 35 44 31 50 31C44 22 37 21 32 25Z" fill="#f43f5e" fill-opacity="0.36" stroke="#fda4af" stroke-width="2" stroke-linejoin="round"/>`,
-        vampire_ulti: `<circle cx="32" cy="32" r="13" fill="#e11d48" fill-opacity="0.55" stroke="#fda4af" stroke-width="2.4"/><path d="M24 26C28 24 34 25 38 29M23 35C28 33 35 34 40 38" fill="none" stroke="#ffe4e6" stroke-width="1.6" stroke-linecap="round"/>`
-      };
-
-      const glyph = customGlyphs[socketId] || `<circle cx="32" cy="32" r="11" fill="${accentColor}" fill-opacity="0.35" stroke="#fde68a" stroke-width="2"/>`;
-      const outerHalo = isUlti
-        ? `<circle cx="32" cy="32" r="29.5" fill="none" stroke="${accentColor}" stroke-width="2.2" stroke-dasharray="6 3" opacity="0.9"/>`
-        : '';
-
-      return `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs>${rimGrad}${coreGrad}</defs>${outerHalo}<circle cx="32" cy="32" r="26" fill="url(#bg_${uid})" stroke="url(#rim_${uid})" stroke-width="${isUlti ? '3.5' : '2.8'}"/><circle cx="32" cy="32" r="22.5" fill="none" stroke="#fff3b0" stroke-width="0.9" opacity="0.45"/>${glyph}</svg>`;
-    }
-
-    let selectedCatalogCharId = 'galadriel';
-    let cachedVoices = [];
-
-    function loadSpeechVoices() {
-      if (!('speechSynthesis' in window)) return;
-      try {
-        cachedVoices = window.speechSynthesis.getVoices() || [];
-      } catch (e) {}
-    }
-    loadSpeechVoices();
-    if ('speechSynthesis' in window && typeof window.speechSynthesis.addEventListener === 'function') {
-      window.speechSynthesis.addEventListener('voiceschanged', loadSpeechVoices);
-    }
-
-    function pickTurkishVoiceByGender(gender = 'female') {
-      if (!cachedVoices || cachedVoices.length === 0) loadSpeechVoices();
-      const allVoices = cachedVoices || [];
-      const trVoices = allVoices.filter(v => (v.lang || '').toLowerCase().startsWith('tr'));
-      const pool = trVoices.length > 0 ? trVoices : allVoices;
-      if (pool.length === 0) return null;
-
-      const femaleTokens = ['yelda', 'emel', 'filiz', 'seda', 'zeynep', 'ayse', 'ayşe', 'selin', 'female', 'woman', 'kadın', 'girl'];
-      const maleTokens = ['ahmet', 'cem', 'kerem', 'emre', 'burak', 'kaan', 'murat', 'ali', 'male', 'man', 'erkek', 'boy'];
-      const preferred = gender === 'male' ? maleTokens : femaleTokens;
-      const avoided = gender === 'male' ? femaleTokens : maleTokens;
-
-      const scored = pool.map(v => {
-        const hay = `${v.name || ''} ${v.voiceURI || ''}`.toLowerCase();
-        let score = 0;
-        if ((v.lang || '').toLowerCase() === 'tr-tr') score += 20;
-        else if ((v.lang || '').toLowerCase().startsWith('tr')) score += 10;
-        if (preferred.some(t => hay.includes(t))) score += 30;
-        if (avoided.some(t => hay.includes(t))) score -= 25;
-        return { voice: v, score };
-      });
-
-      scored.sort((a, b) => b.score - a.score);
-      return scored[0].voice;
-    }
-
-    function normalizeTurkishForSpeech(rawText) {
-      return String(rawText || '')
-        .replace(/^"+|"+$/g, '')
-        .replace(/\s*\|\s*/g, ', ')
-        .replace(/\s*•\s*/g, ', ')
-        .replace(/\s+/g, ' ')
-        .trim();
-    }
-
-    function fallbackBadgeHTML(charObj, size = 48) {
-      const col = charObj.color || '#f5c451';
-      return `<div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%, ${col}33, #081329 85%);padding:4px;text-align:center;"><span style="font-size:${Math.max(18, Math.round(size * 0.52))}px;line-height:1;">${charObj.emoji}</span><span style="font-size:7px;font-weight:800;color:${col};margin-top:2px;">${charObj.name}</span></div>`;
-    }
-
-    function handleHeroImgError(imgEl, charId, variant) {
-      const charObj = CHARACTERS.find(c => c.id === charId) || CHARACTERS[0];
-      const parent = imgEl && imgEl.parentElement;
-      if (parent) {
-        parent.innerHTML = fallbackBadgeHTML(charObj, variant === 'full' ? 64 : 36);
-      }
-    }
-
-    function renderHeroArtwork(charObj, variant = 'full') {
-      const src = `/heroes/${charObj.id}.jpg`;
-      const cls = variant === 'full' ? 'hero-artwork-img' : (variant === 'catalog' ? 'catalog-art-img' : 'hero-thumb-img');
-      return `<img src="${src}" alt="${charObj.name}" class="${cls}" onerror="handleHeroImgError(this, '${charObj.id}', '${variant}')" />`;
-    }
-
-    const STATE_KEY = 'mini_legends_state_v6';
+    const MAX_TURNS = 6;
+    const STATE_KEY = 'mini_legends_state_v7';
     const CLOUD_KEY = 'mini_legends_cloud_v1';
     const FOUNDER_ID = '8245373459';
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
 
     function applyTelegramInsets() {
       try {
@@ -1741,21 +1161,6 @@
         tg.ready();
         tg.expand();
         if (typeof tg.requestFullscreen === 'function') tg.requestFullscreen();
-        const topInset = Math.max(
-          (tg.contentSafeAreaInset && tg.contentSafeAreaInset.top) || 0,
-          (tg.safeAreaInset && tg.safeAreaInset.top) || 0
-        );
-        const rightInset = Math.max(
-          (tg.contentSafeAreaInset && tg.contentSafeAreaInset.right) || 0,
-          (tg.safeAreaInset && tg.safeAreaInset.right) || 0
-        );
-        const bottomInset = Math.max(
-          (tg.contentSafeAreaInset && tg.contentSafeAreaInset.bottom) || 0,
-          (tg.safeAreaInset && tg.safeAreaInset.bottom) || 0
-        );
-        document.documentElement.style.setProperty('--tg-top-pad', `${Math.max(34, topInset + 22)}px`);
-        document.documentElement.style.setProperty('--tg-right-pad', `${Math.max(54, rightInset + 38)}px`);
-        document.documentElement.style.setProperty('--tg-bottom-pad', `${Math.max(14, bottomInset + 8)}px`);
       } catch (e) {}
     }
     applyTelegramInsets();
@@ -1769,6 +1174,7 @@
 
     const currentUserId = String(tgUser.id);
     const autoTgName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ') || tgUser.username || 'Oyuncu';
+    const autoTgHandle = tgUser.username ? `@${tgUser.username.replace(/^@/, '')}` : `@oyuncu_${currentUserId.slice(-4)}`;
 
     function shuffleList(arr) {
       const copy = [...arr];
@@ -1781,10 +1187,7 @@
 
     function loadCloudProfiles() {
       const defaults = {
-        [FOUNDER_ID]: { id: FOUNDER_ID, name: 'BRESKAVICA', handle: '@breskavica', level: 1, xp: 0, wins: 0 },
-        '1002': { id: '1002', name: 'Kaan', handle: '@arena_uzmani', level: 1, xp: 0, wins: 0 },
-        '1003': { id: '1003', name: 'Selin', handle: '@mitoloji_avcisi', level: 1, xp: 0, wins: 0 },
-        '1004': { id: '1004', name: 'Mert', handle: '@gece_yolcusu', level: 1, xp: 0, wins: 0 }
+        [FOUNDER_ID]: { id: FOUNDER_ID, name: 'BRESKAVICA', handle: '@breskavica', level: 1, xp: 0, wins: 0, score: 0 }
       };
       try {
         const saved = JSON.parse(localStorage.getItem(CLOUD_KEY));
@@ -1799,10 +1202,11 @@
       cloudProfiles[currentUserId] = {
         id: currentUserId,
         name: currentUserId === FOUNDER_ID ? 'BRESKAVICA' : autoTgName,
-        handle: tgUser.username ? `@${tgUser.username}` : '@oyuncu',
+        handle: autoTgHandle,
         level: 1,
         xp: 0,
-        wins: 0
+        wins: 0,
+        score: 0
       };
     }
 
@@ -1810,55 +1214,20 @@
       localStorage.setItem(CLOUD_KEY, JSON.stringify(cloudProfiles));
     }
 
-    function grantXpToPlayer(userId, amount, wonMatch = false) {
+    function grantXpToPlayer(userId, amount, wonMatch = false, scoreGain = 0) {
       if (!cloudProfiles[userId]) {
-        cloudProfiles[userId] = { id: userId, name: 'Oyuncu', handle: '@oyuncu', level: 1, xp: 0, wins: 0 };
+        cloudProfiles[userId] = { id: userId, name: 'Oyuncu', handle: `@oyuncu_${String(userId).slice(-4)}`, level: 1, xp: 0, wins: 0, score: 0 };
       }
       const p = cloudProfiles[userId];
       p.level = Math.max(1, Number(p.level || 1));
-      p.xp = Number(p.xp || 0) + amount;
+      p.xp = Number(p.xp || 0) + Number(amount || 0);
+      p.score = Number(p.score || 0) + Number(scoreGain || amount || 0);
       if (wonMatch) p.wins = Number(p.wins || 0) + 1;
       while (p.xp >= p.level * 100) {
         p.xp -= p.level * 100;
         p.level += 1;
       }
       saveCloudProfiles();
-      pushProgressToBackend(p, amount, wonMatch);
-    }
-
-    function autoAssignFairRoles(lobbyPlayers) {
-      const active = lobbyPlayers.filter(p => p.status !== 'left');
-      const shuffledPlayers = shuffleList(active);
-      const dayPool = shuffleList(CHARACTERS.filter(c => c.group === 'Gündüz'));
-      const nightPool = shuffleList(CHARACTERS.filter(c => c.group === 'Gece'));
-
-      const total = shuffledPlayers.length;
-      const targetDay = Math.floor(total / 2);
-      const targetNight = Math.ceil(total / 2);
-      const sideSlots = shuffleList([
-        ...Array(targetDay).fill('Gündüz'),
-        ...Array(targetNight).fill('Gece')
-      ]);
-
-      let dIdx = 0;
-      let nIdx = 0;
-      shuffledPlayers.forEach((p, idx) => {
-        const side = sideSlots[idx] || (idx % 2 === 0 ? 'Gündüz' : 'Gece');
-        if (side === 'Gündüz') {
-          const role = dayPool[dIdx % dayPool.length];
-          dIdx++;
-          p.secretSide = 'Gündüz';
-          p.secretRole = role.name;
-          p.charId = role.id;
-        } else {
-          const role = nightPool[nIdx % nightPool.length];
-          nIdx++;
-          p.secretSide = 'Gece';
-          p.secretRole = role.name;
-          p.charId = role.id;
-        }
-        p.alive = true;
-      });
     }
 
     function loadState() {
@@ -1866,22 +1235,26 @@
         founderId: FOUNDER_ID,
         authorizedYts: [],
         gameStarted: false,
+        gameEnded: false,
         mode: 'anon_equal',
         startPhase: 'night',
+        turnDurationSec: 45,
         isNight: true,
         dawnCount: 1,
         skyEvent: 'blue_moon',
         turn: 1,
-        timeLeft: 165,
+        activeTurnIndex: 0,
+        timeLeft: 45,
         gold: 1450,
         mana: 780,
         gem: 4,
         dayPower: 50,
         nightPower: 50,
         socketCooldowns: { ulti: 0, p1: 0, p2: 0 },
-        activeMechStage: '🏛️ Lobi Arenası',
-        lastActionSummary: 'Adım 1: LOBBY butonuna tıkla • Adım 2: Katıl ve Hazır ver • Adım 3: START ile başla.',
-        anonItem: null,
+        lastSocketInfo: 'Henüz soket basılmadı • Sağ paneldeki yetenek soketine basarak hamle yap.',
+        lastSocketActorHandle: '',
+        lastSocketHeroName: '',
+        lastActionSummary: 'Adım 1: LOBBY butonuna tıkla • Adım 2: Tur süresini seç, Katıl ve Hazır ver • Adım 3: START ile başla.',
         lobbyMembers: []
       };
       try {
@@ -1890,9 +1263,11 @@
           ? {
               ...fallback,
               ...parsed,
+              turnDurationSec: Number(parsed.turnDurationSec || 45),
               socketCooldowns: { ulti: 0, p1: 0, p2: 0, ...(parsed.socketCooldowns || {}) },
               profile: {
                 displayName: cloudProfiles[currentUserId].name || autoTgName,
+                handle: cloudProfiles[currentUserId].handle || autoTgHandle,
                 preferredSide: 'Gündüz',
                 soundEnabled: true,
                 ...(parsed.profile || {})
@@ -1900,12 +1275,12 @@
             }
           : {
               ...fallback,
-              profile: { displayName: cloudProfiles[currentUserId].name || autoTgName, preferredSide: 'Gündüz', soundEnabled: true }
+              profile: { displayName: cloudProfiles[currentUserId].name || autoTgName, handle: autoTgHandle, preferredSide: 'Gündüz', soundEnabled: true }
             };
       } catch (e) {
         return {
           ...fallback,
-          profile: { displayName: cloudProfiles[currentUserId].name || autoTgName, preferredSide: 'Gündüz', soundEnabled: true }
+          profile: { displayName: cloudProfiles[currentUserId].name || autoTgName, handle: autoTgHandle, preferredSide: 'Gündüz', soundEnabled: true }
         };
       }
     }
@@ -1913,234 +1288,55 @@
     let appState = loadState();
     let activeLeftChar = CHARACTERS.find(c => c.id === 'galadriel');
     let activeRightChar = CHARACTERS.find(c => c.id === 'sabrina');
+    let selectedCatalogCharId = 'galadriel';
+    let lastRemoteSyncAt = 0;
 
-    // --- SAHNE GÖRSELLERİ (YALNIZCA FAZ VEYA OLAY DEĞİŞİNCE GEÇİŞ YAPAR) ---
-    const SCENE_MAP = {
-      lobby: '/scenes/lobby_arena_scene.jpg',
-      dawn: '/scenes/dawn_scene.jpg',
-      dusk: '/scenes/dusk_scene.jpg',
-      blue_moon: '/scenes/blue_moon_scene.jpg',
-      lunar_eclipse: '/scenes/lunar_eclipse_scene.jpg',
-      solar_eclipse: '/scenes/solar_eclipse_scene.jpg'
-    };
-
-    let currentSceneKey = '';
-    let activeLayerIndex = 0;
-
-    function getPhaseTotalSeconds() {
-      if (appState.mode === 'siege_tactic') return 135;
-      if (appState.mode === 'sky_eclipse') return 150;
-      return 165;
+    function getActivePlayersQueue() {
+      const list = (appState.lobbyMembers || []).filter(m => m.status !== 'left');
+      if (list.length > 0) return list;
+      return [{
+        id: currentUserId,
+        name: appState.profile.displayName || autoTgName,
+        handle: appState.profile.handle || autoTgHandle,
+        ready: true,
+        status: 'joined',
+        secretSide: appState.profile.preferredSide || 'Gündüz',
+        secretRole: activeLeftChar.name,
+        charId: activeLeftChar.id
+      }];
     }
 
-    function resolveTargetSceneKey() {
-      if (!appState.gameStarted) {
-        return 'lobby';
-      }
-      if (!appState.isNight) {
-        return appState.skyEvent === 'dusk' ? 'dusk' : 'dawn';
-      }
-      if (appState.skyEvent === 'lunar_eclipse' || appState.skyEvent === 'solar_eclipse' || appState.skyEvent === 'blue_moon') {
-        return appState.skyEvent;
-      }
-      return 'blue_moon';
+    function getCurrentTurnPlayer() {
+      const queue = getActivePlayersQueue();
+      const idx = Math.abs(Number(appState.activeTurnIndex || 0)) % queue.length;
+      return queue[idx];
     }
 
-    function crossfadeArenaScene() {
-      const realmEl = document.getElementById('realm-map');
-      const layerA = document.getElementById('scene-layer-a');
-      const layerB = document.getElementById('scene-layer-b');
-      if (!layerA || !layerB) return;
+    function autoAssignFairRoles(lobbyPlayers) {
+      const active = lobbyPlayers.filter(p => p.status !== 'left');
+      const shuffledPlayers = shuffleList(active);
+      const dayPool = shuffleList(CHARACTERS.filter(c => c.group === 'Gündüz'));
+      const nightPool = shuffleList(CHARACTERS.filter(c => c.group === 'Gece'));
+      const sideSlots = shuffleList([
+        ...Array(Math.floor(shuffledPlayers.length / 2)).fill('Gündüz'),
+        ...Array(Math.ceil(shuffledPlayers.length / 2)).fill('Gece')
+      ]);
 
-      const sceneKey = resolveTargetSceneKey();
-      if (realmEl) {
-        realmEl.classList.toggle('lobby-mode', sceneKey === 'lobby');
-      }
-
-      if (currentSceneKey === sceneKey) return;
-      currentSceneKey = sceneKey;
-
-      const targetUrl = SCENE_MAP[sceneKey] || SCENE_MAP.lobby;
-      const incoming = activeLayerIndex === 0 ? layerB : layerA;
-      const outgoing = activeLayerIndex === 0 ? layerA : layerB;
-
-      incoming.src = targetUrl;
-      incoming.classList.add('active');
-      outgoing.classList.remove('active');
-      activeLayerIndex = activeLayerIndex === 0 ? 1 : 0;
+      let dIdx = 0;
+      let nIdx = 0;
+      shuffledPlayers.forEach((p, idx) => {
+        const side = sideSlots[idx] || (idx % 2 === 0 ? 'Gündüz' : 'Gece');
+        const pool = side === 'Gündüz' ? dayPool : nightPool;
+        const role = side === 'Gündüz' ? pool[dIdx++ % pool.length] : pool[nIdx++ % pool.length];
+        p.secretSide = side;
+        p.secretRole = role.name;
+        p.charId = role.id;
+        p.handle = p.handle || (p.id === currentUserId ? autoTgHandle : `@oyuncu_${String(p.id).slice(-4)}`);
+      });
     }
 
-    // --- MERKEZ ÇEKİRDEK & ANONİM YETENEK İTEM KARTI (3X DPR) ---
-    const canvasCore = document.getElementById('hd-core-canvas');
-    const ctxCore = canvasCore ? canvasCore.getContext('2d') : null;
-    let cardHighlightTimer = 0;
-    let activeCardColor = '#f5c451';
-    let activeCardIcon = '🛡️';
-    let activeCardTitle = 'ANONİM İTEM';
-    let activeCardSub = 'YETENEK MÜHRÜ';
-
-    function resizeCoreCanvas() {
-      const container = document.getElementById('realm-map');
-      if (!canvasCore || !ctxCore || !container) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 3);
-      const rect = container.getBoundingClientRect();
-      const w = Math.max(1, Math.floor(rect.width));
-      const h = Math.max(1, Math.floor(rect.height));
-      canvasCore.width = Math.floor(w * dpr);
-      canvasCore.height = Math.floor(h * dpr);
-      ctxCore.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    window.addEventListener('resize', resizeCoreCanvas);
-
-    function setCoreSymbolicCard(title, sub, icon, color, isStrong = false) {
-      activeCardTitle = title;
-      activeCardSub = sub;
-      activeCardIcon = icon;
-      activeCardColor = color;
-      cardHighlightTimer = isStrong ? 1.0 : 0.75;
-    }
-
-    function roundRectPath(ctx, x, y, w, h, r) {
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.arcTo(x + w, y, x + w, y + h, r);
-      ctx.arcTo(x + w, y + h, x, y + h, r);
-      ctx.arcTo(x, y + h, x, y, r);
-      ctx.arcTo(x, y, x + w, y, r);
-      ctx.closePath();
-    }
-
-    function drawCoreSymbolicCards(nowSec) {
-      if (!canvasCore || !ctxCore) return;
-      const container = document.getElementById('realm-map');
-      if (!container) return;
-      const rect = container.getBoundingClientRect();
-      const w = rect.width;
-      const h = rect.height;
-      if (w < 10 || h < 10) return;
-
-      ctxCore.clearRect(0, 0, w, h);
-
-      if (!appState.gameStarted) {
-        return;
-      }
-
-      const cx = w * 0.5;
-      const cy = h * 0.53;
-
-      const ev = resolveTargetSceneKey();
-      const skyCards = {
-        blue_moon: { label: 'MAVİ DOLUNAY', icon: '🌙', col: '#38bdf8', top: 'rgba(13, 36, 74, 0.84)', bot: 'rgba(6, 15, 34, 0.90)' },
-        lunar_eclipse: { label: 'AY TUTULMASI', icon: '🌘', col: '#f87171', top: 'rgba(54, 16, 30, 0.84)', bot: 'rgba(9, 10, 24, 0.90)' },
-        solar_eclipse: { label: 'GÜNEŞ TUTULMASI', icon: '☀️', col: '#f5c451', top: 'rgba(58, 38, 10, 0.84)', bot: 'rgba(7, 14, 30, 0.90)' },
-        dawn: { label: 'GÜN DOĞUMU', icon: '🌅', col: '#fb923c', top: 'rgba(56, 29, 16, 0.84)', bot: 'rgba(8, 16, 34, 0.90)' },
-        dusk: { label: 'GÜN BATIMI', icon: '🌇', col: '#c084fc', top: 'rgba(42, 19, 68, 0.84)', bot: 'rgba(7, 13, 28, 0.90)' }
-      };
-      const sc = skyCards[ev] || skyCards.blue_moon;
-
-      const sideW = Math.min(w * 0.22, 84);
-      const sideH = Math.min(h * 0.4, 108);
-      const floatY = Math.sin(nowSec * 2) * 2.5;
-
-      const lx = Math.max(8, cx - sideW * 1.48);
-      const ly = cy - sideH * 0.5 + floatY;
-      ctxCore.save();
-      roundRectPath(ctxCore, lx, ly, sideW, sideH, 10);
-      ctxCore.fillStyle = 'rgba(11, 24, 51, 0.82)';
-      ctxCore.fill();
-      ctxCore.lineWidth = 1.6;
-      ctxCore.strokeStyle = appState.isNight ? '#c084fc' : '#f5c451';
-      ctxCore.stroke();
-      ctxCore.font = '18px "Segoe UI", sans-serif';
-      ctxCore.textAlign = 'center';
-      ctxCore.fillText(appState.isNight ? '🌙' : '☀️', lx + sideW * 0.5, ly + 35);
-      ctxCore.font = '800 8px "Segoe UI", sans-serif';
-      ctxCore.fillStyle = '#fde68a';
-      ctxCore.fillText(appState.isNight ? 'GECE FAZI' : 'ŞAFAK FAZI', lx + sideW * 0.5, ly + 56);
-      ctxCore.font = '700 7.5px "Segoe UI", sans-serif';
-      ctxCore.fillStyle = '#cbd5e1';
-      ctxCore.fillText(`ŞAFAK ${appState.dawnCount || 1}/2`, lx + sideW * 0.5, ly + 72);
-      ctxCore.restore();
-
-      const rx = Math.min(w - sideW - 8, cx + sideW * 0.48);
-      const ry = cy - sideH * 0.5 - floatY;
-      ctxCore.save();
-      roundRectPath(ctxCore, rx, ry, sideW, sideH, 10);
-      ctxCore.fillStyle = 'rgba(11, 24, 51, 0.82)';
-      ctxCore.fill();
-      ctxCore.lineWidth = 1.6;
-      ctxCore.strokeStyle = sc.col;
-      ctxCore.stroke();
-      ctxCore.font = '18px "Segoe UI", sans-serif';
-      ctxCore.textAlign = 'center';
-      ctxCore.fillText(sc.icon, rx + sideW * 0.5, ry + 35);
-      ctxCore.font = '800 8px "Segoe UI", sans-serif';
-      ctxCore.fillStyle = sc.col;
-      ctxCore.fillText(sc.label, rx + sideW * 0.5, ry + 56);
-      ctxCore.font = '700 7.5px "Segoe UI", sans-serif';
-      ctxCore.fillStyle = '#cbd5e1';
-      ctxCore.fillText(`TUR ${appState.turn || 1}`, rx + sideW * 0.5, ry + 72);
-      ctxCore.restore();
-
-      const mainW = Math.min(w * 0.36, 144);
-      const mainH = Math.min(h * 0.5, 142);
-      const mx = cx - mainW * 0.5;
-      const my = cy - mainH * 0.5;
-      const accent = cardHighlightTimer > 0.05 ? activeCardColor : sc.col;
-
-      ctxCore.save();
-      const glowGrad = ctxCore.createRadialGradient(cx, cy, 12, cx, cy, mainW * 0.85);
-      glowGrad.addColorStop(0, `${accent}42`);
-      glowGrad.addColorStop(1, 'rgba(0,0,0,0)');
-      ctxCore.fillStyle = glowGrad;
-      ctxCore.beginPath();
-      ctxCore.arc(cx, cy, mainW * 0.85, 0, Math.PI * 2);
-      ctxCore.fill();
-
-      roundRectPath(ctxCore, mx, my, mainW, mainH, 13);
-      const cardGrad = ctxCore.createLinearGradient(mx, my, mx, my + mainH);
-      cardGrad.addColorStop(0, sc.top);
-      cardGrad.addColorStop(1, sc.bot);
-      ctxCore.fillStyle = cardGrad;
-      ctxCore.fill();
-
-      ctxCore.lineWidth = cardHighlightTimer > 0.05 ? 2.6 : 1.8;
-      ctxCore.strokeStyle = accent;
-      ctxCore.stroke();
-
-      roundRectPath(ctxCore, mx + 5, my + 5, mainW - 10, mainH - 10, 9);
-      ctxCore.lineWidth = 1;
-      ctxCore.strokeStyle = 'rgba(253, 230, 138, 0.38)';
-      ctxCore.stroke();
-
-      ctxCore.font = '800 7.8px "Segoe UI", sans-serif';
-      ctxCore.fillStyle = '#fde68a';
-      ctxCore.textAlign = 'center';
-      ctxCore.fillText((cardHighlightTimer > 0.05 ? activeCardSub : `ANONİM İTEM • TUR ${appState.turn || 1}`).slice(0, 26), cx, my + 18);
-
-      const iconY = my + mainH * 0.5 + Math.sin(nowSec * 2.5) * 2.5;
-      ctxCore.beginPath();
-      ctxCore.arc(cx, iconY, 23 + (cardHighlightTimer > 0.05 ? (1 - cardHighlightTimer) * 10 : 0), 0, Math.PI * 2);
-      ctxCore.strokeStyle = accent;
-      ctxCore.lineWidth = 1.6;
-      ctxCore.stroke();
-
-      ctxCore.font = '23px "Segoe UI", sans-serif';
-      ctxCore.fillText(cardHighlightTimer > 0.05 ? activeCardIcon : sc.icon, cx, iconY + 8);
-
-      ctxCore.font = '800 8.5px "Segoe UI", sans-serif';
-      ctxCore.fillStyle = '#ffffff';
-      ctxCore.fillText((cardHighlightTimer > 0.05 ? activeCardTitle : `${sc.label} İTEMİ`).slice(0, 24), cx, my + mainH - 13);
-      ctxCore.restore();
-
-      if (cardHighlightTimer > 0) {
-        cardHighlightTimer = Math.max(0, cardHighlightTimer - 0.016);
-      }
-    }
-
-    function loopCore(ts) {
-      drawCoreSymbolicCards((ts || 0) * 0.001);
-      requestAnimationFrame(loopCore);
+    function isUltiUnlocked() {
+      return Number(appState.dawnCount || 1) >= 2 || Number(appState.turn || 1) >= 3;
     }
 
     function shiftSideBalance(delta) {
@@ -2150,168 +1346,60 @@
       appState.nightPower = 100 - nextDay;
     }
 
-    // --- KİŞİSEL + GENEL OTO-YÖNLENDİRME METİN ÜRETİCİSİ ---
-    function buildAutoGuidanceText(customOverride = null) {
-      if (customOverride) return customOverride;
+    function renderCharacterSkillLogoSVG(socketId, isUlti = false, accentColor = '#f5c451') {
+      const uid = `${socketId}_${isUlti ? 'u' : 'p'}`;
+      return `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="g_${uid}" cx="50%" cy="40%" r="58%"><stop offset="0%" stop-color="${accentColor}" stop-opacity="0.48"/><stop offset="100%" stop-color="#071226"/></radialGradient></defs><circle cx="32" cy="32" r="27" fill="url(#g_${uid})" stroke="${isUlti ? '#fde68a' : accentColor}" stroke-width="${isUlti ? '3.4' : '2.4'}"/><circle cx="32" cy="32" r="11" fill="${accentColor}" fill-opacity="0.35" stroke="#fff3b0" stroke-width="1.8"/></svg>`;
+    }
 
-      const modeLabels = {
-        anon_equal: 'Anonim Eşit Taraf',
-        sky_eclipse: 'Kozmik Tutulma & Ulti',
-        siege_tactic: 'Çekirdek Kart Kuşatması'
-      };
-      const modeName = modeLabels[appState.mode] || modeLabels.anon_equal;
-      const meLobby = appState.lobbyMembers.find(m => m.id === currentUserId);
-      const mySide = (meLobby && meLobby.secretSide) || appState.profile.preferredSide || 'Gündüz';
-      const unlocked = isUltiUnlocked();
+    function fallbackBadgeHTML(charObj, size = 48) {
+      const col = charObj.color || '#f5c451';
+      return `<div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%, ${col}33, #081329 85%);padding:4px;text-align:center;"><span style="font-size:${Math.max(18, Math.round(size * 0.52))}px;line-height:1;">${escapeHtml(charObj.emoji)}</span><span style="font-size:7px;font-weight:800;color:${col};margin-top:2px;">${escapeHtml(charObj.name)}</span></div>`;
+    }
 
-      if (!appState.gameStarted) {
-        const activeCount = appState.lobbyMembers.filter(m => m.status !== 'left').length;
-        const readyCount = appState.lobbyMembers.filter(m => m.status !== 'left' && m.ready).length;
-        if (activeCount === 0) {
-          return `Genel: ${modeName} lobisi açılmayı bekliyor • Sana Özel: Üstteki LOBBY butonuna basıp katıl.`;
-        }
-        if (readyCount < activeCount) {
-          return `Genel: ${activeCount} oyuncudan ${readyCount} kişi hazır • Sana Özel: Hazır vererek START kilidini aç.`;
-        }
-        return `Genel: Herkes hazır (${readyCount}/${activeCount}) • Sana Özel: START butonuna basıp ${modeName} modunu başlat.`;
+    function handleHeroImgError(imgEl, charId, variant) {
+      const charObj = CHARACTERS.find(c => c.id === charId) || CHARACTERS[0];
+      const parent = imgEl && imgEl.parentElement;
+      if (parent) {
+        parent.innerHTML = fallbackBadgeHTML(charObj, variant === 'full' ? 64 : 36);
       }
-
-      const phaseStr = appState.isNight ? `Gece (Tur ${appState.turn})` : `Şafak ${appState.dawnCount} (Tur ${appState.turn})`;
-      const personalTip = unlocked
-        ? `Ulti itemi aktif! ${mySide} hattın için sağ üstteki büyük Ulti soketine bas.`
-        : `Sağ paneldeki aktif anonim yetenek itemlerinden birine bas veya alt bardan Oylama/Hamle yap (${mySide} Denge: ${appState.dayPower}% / ${appState.nightPower}%).`;
-
-      if (appState.anonItem && appState.anonItem.itemName) {
-        return `[${modeName} • ${phaseStr}] Son İtem: ${appState.anonItem.itemName} • Sana Özel: ${personalTip}`;
-      }
-      return `[${modeName} • ${phaseStr}] Genel Akış Aktif • Sana Özel: ${personalTip}`;
     }
 
-    function renderAnonymousItemBanner() {
-      const box = document.getElementById('anon-item-showcase');
-      const iconEl = document.getElementById('anon-item-icon');
-      const titleEl = document.getElementById('anon-item-title');
-      const subEl = document.getElementById('anon-item-sub');
-      if (!box || !iconEl || !titleEl || !subEl) return;
-
-      if (!appState.gameStarted || !appState.anonItem) {
-        box.classList.remove('visible');
-        return;
-      }
-
-      box.classList.add('visible');
-      iconEl.innerHTML = renderCharacterSkillLogoSVG(appState.anonItem.socketId, Boolean(appState.anonItem.isUlti), appState.anonItem.color || '#f5c451');
-      titleEl.textContent = `ANONİM YETENEK İTEMİ: ${appState.anonItem.itemName}`;
-      subEl.textContent = `${appState.anonItem.itemTag} • Kullanan Kahraman: Anonim`;
+    function renderHeroArtwork(charObj, variant = 'full') {
+      const src = `/heroes/${charObj.id}.jpg`;
+      const cls = variant === 'full' ? 'hero-artwork-img' : (variant === 'catalog' ? 'catalog-art-img' : 'hero-thumb-img');
+      return `<img src="${src}" alt="${escapeHtml(charObj.name)}" class="${cls}" onerror="handleHeroImgError(this, '${charObj.id}', '${variant}')" />`;
     }
 
-    // --- SUNUCU / MONGODB SENKRONİZASYONU ---
-    async function pushProgressToBackend(prof, xpGain = 0, won = false) {
-      try {
-        await fetch('/api/progress', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            user_id: String(prof.id || currentUserId),
-            name: prof.name || appState.profile.displayName,
-            handle: prof.handle || '@oyuncu',
-            level: prof.level || 1,
-            xp: prof.xp || 0,
-            wins: prof.wins || 0,
-            xp_gain: xpGain,
-            won: won
-          })
-        });
-      } catch (e) {}
+    const SCENE_MAP = {
+      lobby: '/scenes/lobby_arena_scene.jpg',
+      dawn: '/scenes/dawn_scene.jpg',
+      dusk: '/scenes/dusk_scene.jpg',
+      blue_moon: '/scenes/blue_moon_scene.jpg',
+      lunar_eclipse: '/scenes/lunar_eclipse_scene.jpg',
+      solar_eclipse: '/scenes/solar_eclipse_scene.jpg'
+    };
+    let currentSceneKey = '';
+    let activeLayerIndex = 0;
+
+    function resolveTargetSceneKey() {
+      if (!appState.gameStarted) return 'lobby';
+      if (!appState.isNight) return appState.skyEvent === 'dusk' ? 'dusk' : 'dawn';
+      return SCENE_MAP[appState.skyEvent] ? appState.skyEvent : 'blue_moon';
     }
 
-    async function syncWithBackend(pushState = false) {
-      try {
-        if (pushState) {
-          const myProf = cloudProfiles[currentUserId] || { id: currentUserId, name: appState.profile.displayName, handle: '@oyuncu', level: 1, xp: 0, wins: 0 };
-          const res = await fetch('/api/lobby/sync', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              gameStarted: appState.gameStarted,
-              mode: appState.mode,
-              startPhase: appState.startPhase,
-              isNight: appState.isNight,
-              dawnCount: appState.dawnCount,
-              skyEvent: appState.skyEvent,
-              turn: appState.turn,
-              timeLeft: appState.timeLeft,
-              activeMechStage: appState.activeMechStage,
-              lastActionSummary: appState.lastActionSummary,
-              anonItem: appState.anonItem,
-              lobbyMembers: appState.lobbyMembers,
-              playerProgress: myProf
-            })
-          });
-          if (res.ok) {
-            const data = await res.json();
-            if (data.state && data.state.profiles) {
-              cloudProfiles = { ...cloudProfiles, ...data.state.profiles };
-              saveCloudProfiles();
-            }
-          }
-        } else {
-          const res = await fetch('/api/lobby', { cache: 'no-store' });
-          if (res.ok) {
-            const remote = await res.json();
-            if (remote && Array.isArray(remote.lobbyMembers)) {
-              const prevStarted = appState.gameStarted;
-              const nextStarted = Boolean(remote.gameStarted);
-              const remoteTurn = Number(remote.turn || appState.turn || 1);
-              const localTurn = Number(appState.turn || 1);
-
-              let syncedTime = appState.timeLeft;
-              if (!prevStarted && nextStarted) {
-                syncedTime = typeof remote.timeLeft === 'number' ? remote.timeLeft : getPhaseTotalSeconds();
-              } else if (remoteTurn > localTurn && typeof remote.timeLeft === 'number') {
-                syncedTime = remote.timeLeft;
-              } else if (!nextStarted && typeof remote.timeLeft === 'number') {
-                syncedTime = remote.timeLeft;
-              }
-
-              appState = {
-                ...appState,
-                gameStarted: nextStarted,
-                mode: remote.mode || appState.mode,
-                startPhase: remote.startPhase || appState.startPhase,
-                isNight: typeof remote.isNight === 'boolean' ? remote.isNight : appState.isNight,
-                dawnCount: remote.dawnCount || appState.dawnCount,
-                skyEvent: remote.skyEvent || appState.skyEvent,
-                turn: Math.max(localTurn, remoteTurn),
-                timeLeft: syncedTime,
-                activeMechStage: remote.activeMechStage || appState.activeMechStage,
-                lastActionSummary: remote.lastActionSummary || appState.lastActionSummary,
-                anonItem: remote.anonItem || appState.anonItem || null,
-                lobbyMembers: remote.lobbyMembers
-              };
-              if (remote.profiles) {
-                cloudProfiles = { ...cloudProfiles, ...remote.profiles };
-                saveCloudProfiles();
-              }
-              localStorage.setItem(STATE_KEY, JSON.stringify(appState));
-              updateAllUI();
-              if (document.getElementById('lobby-modal').classList.contains('open')) {
-                renderLobbyModalContent();
-              }
-            }
-          }
-        }
-      } catch (e) {}
-    }
-
-    function isUltiUnlocked() {
-      return Number(appState.dawnCount || 1) >= 2;
-    }
-
-    function saveState() {
-      localStorage.setItem(STATE_KEY, JSON.stringify(appState));
-      updateAllUI();
-      syncWithBackend(true);
+    function crossfadeArenaScene() {
+      const layerA = document.getElementById('scene-layer-a');
+      const layerB = document.getElementById('scene-layer-b');
+      if (!layerA || !layerB) return;
+      const sceneKey = resolveTargetSceneKey();
+      if (currentSceneKey === sceneKey) return;
+      currentSceneKey = sceneKey;
+      const incoming = activeLayerIndex === 0 ? layerB : layerA;
+      const outgoing = activeLayerIndex === 0 ? layerA : layerB;
+      incoming.src = SCENE_MAP[sceneKey] || SCENE_MAP.lobby;
+      incoming.classList.add('active');
+      outgoing.classList.remove('active');
+      activeLayerIndex = activeLayerIndex === 0 ? 1 : 0;
     }
 
     function playGameTone(type = 'click') {
@@ -2322,89 +1410,103 @@
         const gain = ctx.createGain();
         osc.connect(gain);
         gain.connect(ctx.destination);
-        if (type === 'ulti') {
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(280, ctx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(920, ctx.currentTime + 0.35);
-        } else if (type === 'magic') {
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(420, ctx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(840, ctx.currentTime + 0.22);
-        } else {
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(560, ctx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(340, ctx.currentTime + 0.12);
-        }
+        osc.type = type === 'ulti' ? 'sawtooth' : (type === 'magic' ? 'triangle' : 'sine');
+        osc.frequency.setValueAtTime(type === 'ulti' ? 280 : (type === 'magic' ? 420 : 560), ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(type === 'ulti' ? 920 : (type === 'magic' ? 840 : 340), ctx.currentTime + 0.25);
         gain.gain.setValueAtTime(0.08, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
         osc.start();
-        osc.stop(ctx.currentTime + 0.35);
+        osc.stop(ctx.currentTime + 0.3);
       } catch (e) {}
     }
 
     function speakTurkishByGender(spokenText, gender = 'female') {
       if (!appState.profile.soundEnabled || !('speechSynthesis' in window)) return;
       try {
-        loadSpeechVoices();
         window.speechSynthesis.cancel();
-        const cleanText = normalizeTurkishForSpeech(spokenText);
+        const cleanText = String(spokenText || '').replace(/\s+/g, ' ').trim();
         if (!cleanText) return;
-
         const utter = new SpeechSynthesisUtterance(cleanText);
         utter.lang = 'tr-TR';
-
-        const chosenVoice = pickTurkishVoiceByGender(gender);
-        if (chosenVoice) {
-          utter.voice = chosenVoice;
-        }
-
-        const isTrVoice = chosenVoice && (chosenVoice.lang || '').toLowerCase().startsWith('tr');
-        if (gender === 'male') {
-          utter.pitch = isTrVoice ? 0.88 : 0.80;
-          utter.rate = 0.93;
-        } else {
-          utter.pitch = isTrVoice ? 1.12 : 1.18;
-          utter.rate = 0.96;
-        }
-        utter.volume = 1.0;
-
-        setTimeout(() => {
-          try {
-            window.speechSynthesis.speak(utter);
-          } catch (err) {}
-        }, 30);
+        utter.pitch = gender === 'male' ? 0.85 : 1.12;
+        utter.rate = 0.96;
+        window.speechSynthesis.speak(utter);
       } catch (e) {}
     }
 
-    function showSubtitleAndSpeak(speaker, text, tone = 'magic', gender = null) {
+    function showSubtitleAndSpeak(speaker, text, tone = 'magic', gender = 'female') {
       document.getElementById('sub-speaker').textContent = `${speaker}:`;
       document.getElementById('sub-content').textContent = text;
       playGameTone(tone);
-      const charMatch = CHARACTERS.find(c => c.name === speaker);
-      const resolvedGender = gender || (charMatch && charMatch.gender) || 'female';
-      speakTurkishByGender(text, resolvedGender);
+      speakTurkishByGender(text, gender);
     }
 
-    function applySkyTheme() {
-      const ev = resolveTargetSceneKey();
-      const labels = {
-        lobby: '🏛️ Lobi Arenası',
-        dawn: '🌅 Gün Doğumu',
-        dusk: '🌇 Gün Batımı',
-        blue_moon: '🌙 Mavi Dolunay',
-        lunar_eclipse: '🌘 Ay Tutulması',
-        solar_eclipse: '☀️ Güneş Tutulması'
-      };
-      document.getElementById('sky-event-label').textContent = labels[ev] || labels.lobby;
-      crossfadeArenaScene();
-    }
-
-    function onSkyEventClick() {
-      if (!appState.gameStarted) {
-        showSubtitleAndSpeak('YÖNLENDİRME', buildAutoGuidanceText('Genel: Lobi sahnesi hazır • Sana Özel: LOBBY butonuna tıkla, Katıl ve Hazır ver.'), 'click');
-        return;
+    function saveLocalAndSync(pushRemote = false) {
+      localStorage.setItem(STATE_KEY, JSON.stringify(appState));
+      updateAllUI();
+      if (pushRemote) {
+        pushStateToBackend();
       }
-      advancePhase();
+    }
+
+    async function pushStateToBackend() {
+      try {
+        lastRemoteSyncAt = Date.now();
+        const myProf = cloudProfiles[currentUserId] || { id: currentUserId, name: appState.profile.displayName, handle: appState.profile.handle, level: 1, xp: 0, wins: 0 };
+        await fetch('/api/lobby/sync', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            gameStarted: Boolean(appState.gameStarted),
+            mode: appState.mode,
+            startPhase: appState.startPhase,
+            isNight: Boolean(appState.isNight),
+            dawnCount: Number(appState.dawnCount || 1),
+            skyEvent: appState.skyEvent,
+            turn: Number(appState.turn || 1),
+            timeLeft: Number(appState.timeLeft || appState.turnDurationSec || 45),
+            activeMechStage: appState.activeMechStage,
+            lastActionSummary: appState.lastActionSummary,
+            lobbyMembers: appState.lobbyMembers,
+            playerProgress: myProf
+          })
+        });
+      } catch (e) {}
+    }
+
+    async function pullStateFromBackend() {
+      if (Date.now() - lastRemoteSyncAt < 1800) return;
+      try {
+        const res = await fetch('/api/lobby', { cache: 'no-store' });
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (!remote || !Array.isArray(remote.lobbyMembers)) return;
+
+        const remoteStarted = Boolean(remote.gameStarted);
+        if (remote.profiles) {
+          cloudProfiles = { ...cloudProfiles, ...remote.profiles };
+          saveCloudProfiles();
+        }
+
+        if (!appState.gameStarted && remoteStarted && remote.lobbyMembers.length > 0) {
+          appState.gameStarted = true;
+          appState.gameEnded = false;
+          appState.lobbyMembers = remote.lobbyMembers;
+          appState.turn = Number(remote.turn || 1);
+          appState.dawnCount = Number(remote.dawnCount || 1);
+          appState.isNight = typeof remote.isNight === 'boolean' ? remote.isNight : true;
+          appState.skyEvent = remote.skyEvent || 'blue_moon';
+          appState.timeLeft = Number(remote.timeLeft || appState.turnDurationSec || 45);
+          localStorage.setItem(STATE_KEY, JSON.stringify(appState));
+          updateAllUI();
+        } else if (!remoteStarted && remote.lobbyMembers.length > 0 && !appState.gameStarted) {
+          appState.lobbyMembers = remote.lobbyMembers;
+          localStorage.setItem(STATE_KEY, JSON.stringify(appState));
+          if (document.getElementById('lobby-modal').classList.contains('open')) {
+            renderLobbyModalContent();
+          }
+        }
+      } catch (e) {}
     }
 
     function renderLeftHero() {
@@ -2413,18 +1515,19 @@
         ? (CHARACTERS.find(c => c.id === meMember.charId) || activeLeftChar)
         : activeLeftChar;
 
-      const cardEl = document.getElementById('left-vertical-cartoon');
-      cardEl.classList.toggle('match-active', Boolean(appState.gameStarted));
-
       document.getElementById('left-tag').textContent = `${hero.group.toUpperCase()} • ${hero.badge}`;
       document.getElementById('left-name').textContent = hero.name;
-      document.getElementById('left-status').textContent = appState.gameStarted ? 'SAHADA' : 'BEKLEME';
-      cardEl.innerHTML = renderHeroArtwork(hero, 'full');
+      document.getElementById('left-status').textContent = appState.gameEnded ? 'BİTTİ' : (appState.gameStarted ? 'SAHADA' : 'BEKLEME');
+      document.getElementById('left-vertical-cartoon').innerHTML = renderHeroArtwork(hero, 'full');
       document.getElementById('left-quote').textContent = `"${hero.quote}"`;
     }
 
     function renderRightPanelAndSockets() {
-      const hero = activeRightChar;
+      const turnPlayer = getCurrentTurnPlayer();
+      const hero = (appState.gameStarted && turnPlayer)
+        ? (CHARACTERS.find(c => c.id === turnPlayer.charId) || activeRightChar)
+        : activeRightChar;
+
       const unlocked = isUltiUnlocked();
       const cds = appState.socketCooldowns || { ulti: 0, p1: 0, p2: 0 };
 
@@ -2434,7 +1537,6 @@
       document.getElementById('right-quote').textContent = `"${hero.quote}"`;
 
       const listEl = document.getElementById('right-skills');
-      listEl.classList.toggle('inactive-state', !appState.gameStarted);
       listEl.style.setProperty('--socket-accent', hero.color || '#f5c451');
 
       const ultiCd = Number(cds.ulti || 0);
@@ -2442,206 +1544,243 @@
       const p2Cd = Number(cds.p2 || 0);
 
       listEl.innerHTML = `
-        <div class="skill-item ulti-skill-row ${unlocked ? '' : 'ulti-locked'} ${ultiCd > 0 ? 'on-cooldown' : ''}" onclick="triggerRightPanelSocket('ulti')" title="${hero.ulti.name}">
+        <div class="skill-item ulti-skill-row ${unlocked ? '' : 'ulti-locked'} ${ultiCd > 0 ? 'on-cooldown' : ''}" onclick="triggerRightPanelSocket('ulti')">
           <div class="logo-socket-art">${renderCharacterSkillLogoSVG(hero.ulti.socketId, true, hero.color)}</div>
           <div class="skill-meta">
-            <h5>ULTI • ${hero.ulti.itemName}</h5>
-            <p>${!unlocked ? '2. Şafak sonrası açılır' : (ultiCd > 0 ? `Beklemede (${ultiCd} tur)` : `Hazır • ${hero.ulti.itemTag}`)}</p>
+            <h5>ULTI • ${escapeHtml(hero.ulti.itemName)}</h5>
+            <p>${!unlocked ? '2. Şafak / 3. Turda açılır' : (ultiCd > 0 ? `Beklemede (${ultiCd} tur)` : escapeHtml(hero.ulti.itemTag))}</p>
           </div>
         </div>
-        <div class="skill-item ${p1Cd > 0 ? 'on-cooldown' : ''}" onclick="triggerRightPanelSocket('p1')" title="${hero.passives[0].name}">
+        <div class="skill-item ${p1Cd > 0 ? 'on-cooldown' : ''}" onclick="triggerRightPanelSocket('p1')">
           <div class="logo-socket-art">${renderCharacterSkillLogoSVG(hero.passives[0].socketId, false, hero.color)}</div>
           <div class="skill-meta">
-            <h5>${hero.passives[0].itemName}</h5>
-            <p>${p1Cd > 0 ? `Beklemede (${p1Cd} tur)` : hero.passives[0].itemTag}</p>
+            <h5>${escapeHtml(hero.passives[0].itemName)}</h5>
+            <p>${p1Cd > 0 ? `Beklemede (${p1Cd} tur)` : escapeHtml(hero.passives[0].itemTag)}</p>
           </div>
         </div>
-        <div class="skill-item ${p2Cd > 0 ? 'on-cooldown' : ''}" onclick="triggerRightPanelSocket('p2')" title="${hero.passives[1].name}">
+        <div class="skill-item ${p2Cd > 0 ? 'on-cooldown' : ''}" onclick="triggerRightPanelSocket('p2')">
           <div class="logo-socket-art">${renderCharacterSkillLogoSVG(hero.passives[1].socketId, false, hero.color)}</div>
           <div class="skill-meta">
-            <h5>${hero.passives[1].itemName}</h5>
-            <p>${p2Cd > 0 ? `Beklemede (${p2Cd} tur)` : hero.passives[1].itemTag}</p>
+            <h5>${escapeHtml(hero.passives[1].itemName)}</h5>
+            <p>${p2Cd > 0 ? `Beklemede (${p2Cd} tur)` : escapeHtml(hero.passives[1].itemTag)}</p>
           </div>
         </div>
       `;
     }
 
+    function advanceTurnQueue(advanceRound = false) {
+      const queue = getActivePlayersQueue();
+      const nextIdx = (Number(appState.activeTurnIndex || 0) + 1) % queue.length;
+      appState.activeTurnIndex = nextIdx;
+
+      if (advanceRound || nextIdx === 0) {
+        const nextTurn = Number(appState.turn || 1) + 1;
+        if (nextTurn > MAX_TURNS) {
+          finishMatchAndShowResults();
+          return;
+        }
+        appState.turn = nextTurn;
+        appState.isNight = !appState.isNight;
+        if (!appState.isNight) {
+          appState.dawnCount = Number(appState.dawnCount || 1) + 1;
+          appState.skyEvent = 'dawn';
+        } else {
+          appState.skyEvent = appState.mode === 'sky_eclipse' && nextTurn % 2 === 0 ? 'lunar_eclipse' : 'blue_moon';
+        }
+        appState.mana = Math.min(999, Number(appState.mana || 0) + 25);
+        const cds = appState.socketCooldowns || { ulti: 0, p1: 0, p2: 0 };
+        appState.socketCooldowns = {
+          ulti: Math.max(0, Number(cds.ulti || 0) - 1),
+          p1: Math.max(0, Number(cds.p1 || 0) - 1),
+          p2: Math.max(0, Number(cds.p2 || 0) - 1)
+        };
+      }
+
+      appState.timeLeft = Number(appState.turnDurationSec || 45);
+      const activeP = getCurrentTurnPlayer();
+      const activeHero = CHARACTERS.find(c => c.id === activeP.charId) || activeRightChar;
+      activeRightChar = activeHero;
+      appState.lastActionSummary = `Sıra ${activeP.handle || activeP.name} (${activeHero.name}) kahramanında • Tur ${appState.turn}/${MAX_TURNS}.`;
+    }
+
     function triggerRightPanelSocket(portKey) {
+      if (appState.gameEnded) {
+        showSubtitleAndSpeak('OYUN SONU', 'Maç tamamlandı; merkez kutudaki sonuç ve sıralama tablosunu inceleyebilirsin.', 'click');
+        return;
+      }
       if (!appState.gameStarted) {
-        showSubtitleAndSpeak('YÖNLENDİRME', buildAutoGuidanceText('Genel: Oyun henüz başlamadı • Sana Özel: LOBBY butonuna tıkla, Katıl ve Hazır ver.'), 'click');
+        showSubtitleAndSpeak('YÖNLENDİRME', 'Önce LOBBY penceresinden tur süresini seçip Katıl, Hazır Ver ve START ile başla.', 'click');
         return;
       }
 
       const cds = appState.socketCooldowns || { ulti: 0, p1: 0, p2: 0 };
       if (Number(cds[portKey] || 0) > 0) {
-        showSubtitleAndSpeak('YÖNLENDİRME', `Bu yetenek itemi şu an beklemede (${cds[portKey]} tur). Diğer soketi kullan veya yeni faza geç.`, 'click');
+        showSubtitleAndSpeak('SOKET BEKLEMEDE', `${cds[portKey]} tur bekleme süresi var; diğer soketi seç veya sırayı ilerlet.`, 'click');
         return;
       }
 
-      const charObj = activeRightChar;
-      const manaCost = appState.mode === 'siege_tactic' ? 20 : 15;
+      if (portKey === 'ulti' && !isUltiUnlocked()) {
+        showSubtitleAndSpeak('ULTİ KİLİTLİ', `Ulti soketi 2. Şafak veya 3. Turda açılır (Şu an Şafak ${appState.dawnCount}/2, Tur ${appState.turn}).`, 'click');
+        return;
+      }
+
+      const actor = getCurrentTurnPlayer();
+      const actorId = actor.id || currentUserId;
+      const actorHandle = actor.handle || `@${actor.name || 'oyuncu'}`;
+      const hero = CHARACTERS.find(c => c.id === actor.charId) || activeRightChar;
+      activeRightChar = hero;
+
+      const manaCost = 15;
       if (appState.mana < manaCost) {
-        showSubtitleAndSpeak('YÖNLENDİRME', 'Yeterli mana kalmadı; yeni faza geçerek mana yenileyebilirsin.', 'click');
+        advanceTurnQueue(true);
+        saveLocalAndSync(true);
         return;
       }
       appState.mana -= manaCost;
 
-      if (portKey === 'ulti') {
-        if (!isUltiUnlocked()) {
-          appState.mana += manaCost;
-          showSubtitleAndSpeak('YÖNLENDİRME', `Ulti itemi 2. Şafak sonrası açılır (Şu an Şafak ${appState.dawnCount || 1}/2). Alttaki aktif soketlere basabilirsin.`, 'click');
-          return;
-        }
+      const chosenSkill = portKey === 'ulti'
+        ? hero.ulti
+        : hero.passives[portKey === 'p1' ? 0 : 1];
 
-        cds.ulti = 2;
-        appState.socketCooldowns = cds;
-
-        if (charObj.id === 'sabrina' || charObj.ulti.effectType === 'sabrina_cosmic') {
-          const cosmicPool = ['blue_moon', 'lunar_eclipse', 'solar_eclipse'];
-          const picked = cosmicPool[Math.floor(Math.random() * cosmicPool.length)];
-          appState.skyEvent = picked;
-          appState.isNight = picked !== 'solar_eclipse';
-          const names = {
-            blue_moon: '🌙 Mavi Dolunay',
-            lunar_eclipse: '🌘 Ay Tutulması',
-            solar_eclipse: '☀️ Güneş Tutulması'
-          };
-          shiftSideBalance(charObj.ulti.delta || -16);
-          appState.activeMechStage = `⚡ ${charObj.ulti.itemName}`;
-          appState.anonItem = {
-            socketId: charObj.ulti.socketId,
-            isUlti: true,
-            color: charObj.color,
-            itemName: charObj.ulti.itemName,
-            itemTag: `${charObj.ulti.itemTag} • ${names[picked]}`
-          };
-          appState.lastActionSummary = buildAutoGuidanceText();
-          setCoreSymbolicCard(charObj.ulti.itemName.toUpperCase(), 'ANONİM ULTİ İTEMİ', '🌌', charObj.color, true);
-          grantXpToPlayer(currentUserId, 40, true);
-          saveState();
-          showSubtitleAndSpeak('ANONİM İTEM', `${charObj.ulti.itemName} arenaya yansıdı; ${names[picked]} sahnesi aktif. Kimlik gizli tutuldu.`, 'ulti');
-          return;
-        }
-
-        if (charObj.ulti.effectType === 'solar_flare' || charObj.ulti.effectType === 'dawn_aegis') {
-          appState.isNight = false;
-          appState.skyEvent = 'dawn';
-        } else if (charObj.ulti.effectType === 'nightmare_tide' || charObj.ulti.effectType === 'crimson_moon') {
-          appState.isNight = true;
-          appState.skyEvent = 'blue_moon';
-        }
-
-        shiftSideBalance(charObj.ulti.delta || (charObj.group === 'Gündüz' ? 15 : -15));
-        appState.gold += 35;
-        appState.activeMechStage = `⚡ ${charObj.ulti.itemName}`;
-        appState.anonItem = {
-          socketId: charObj.ulti.socketId,
-          isUlti: true,
-          color: charObj.color,
-          itemName: charObj.ulti.itemName,
-          itemTag: charObj.ulti.itemTag
-        };
-        appState.lastActionSummary = buildAutoGuidanceText();
-        setCoreSymbolicCard(charObj.ulti.itemName.toUpperCase(), 'ANONİM ULTİ İTEMİ', '⚡', charObj.color, true);
-        grantXpToPlayer(currentUserId, 35, true);
-        saveState();
-        showSubtitleAndSpeak('ANONİM İTEM', `${charObj.ulti.itemName} tetiklendi ve +35 Altın sağlandı. Kullanan kahraman anonim kaldı.`, 'ulti');
-        return;
-      }
-
-      const pIndex = portKey === 'p1' ? 0 : 1;
-      const passive = charObj.passives[pIndex];
-      cds[portKey] = 1;
+      cds[portKey] = portKey === 'ulti' ? 2 : 1;
       appState.socketCooldowns = cds;
 
-      shiftSideBalance(passive.delta || (charObj.group === 'Gündüz' ? 8 : -8));
-      appState.gold += appState.mode === 'siege_tactic' ? 18 : 10;
-      appState.activeMechStage = `💎 ${passive.itemName}`;
-      appState.anonItem = {
-        socketId: passive.socketId,
-        isUlti: false,
-        color: charObj.color,
-        itemName: passive.itemName,
-        itemTag: passive.itemTag
-      };
-      appState.lastActionSummary = buildAutoGuidanceText();
-      setCoreSymbolicCard(passive.itemName.toUpperCase(), 'ANONİM YETENEK İTEMİ', '💎', charObj.color, false);
-      grantXpToPlayer(currentUserId, 20, false);
-      saveState();
-      showSubtitleAndSpeak('ANONİM İTEM', `${passive.itemName} herkesin ekranına yansıdı. ${passive.desc}`, 'magic');
-    }
-
-    function onArenaSkillOrVoice(side) {
-      const charObj = side === 'left' ? activeLeftChar : activeRightChar;
-      if (appState.gameStarted) {
-        const sampleItem = charObj.passives[0];
-        appState.anonItem = {
-          socketId: sampleItem.socketId,
-          isUlti: false,
-          color: charObj.color,
-          itemName: sampleItem.itemName,
-          itemTag: sampleItem.itemTag
-        };
-        appState.lastActionSummary = buildAutoGuidanceText();
-        setCoreSymbolicCard(sampleItem.itemName.toUpperCase(), 'ANONİM İTEM', charObj.emoji, charObj.color, false);
-        renderAnonymousItemBanner();
+      if (portKey === 'ulti' && chosenSkill.effectType === 'sabrina_cosmic') {
+        const pool = ['blue_moon', 'lunar_eclipse', 'solar_eclipse'];
+        const picked = pool[Math.floor(Math.random() * pool.length)];
+        appState.skyEvent = picked;
+        appState.isNight = picked !== 'solar_eclipse';
       }
-      showSubtitleAndSpeak(charObj.name, charObj.quote, 'magic', charObj.gender);
+
+      shiftSideBalance(chosenSkill.delta || (hero.group === 'Gündüz' ? 8 : -8));
+      appState.gold += portKey === 'ulti' ? 30 : 12;
+      appState.lastSocketHeroName = hero.name;
+      appState.lastSocketActorHandle = actorHandle;
+      appState.lastSocketInfo = `${actorHandle} • ${hero.name} -> "${chosenSkill.itemName}" soketini tetikledi!`;
+      appState.activeMechStage = `${hero.name} • ${chosenSkill.itemName}`;
+      appState.lastActionSummary = appState.lastSocketInfo;
+
+      grantXpToPlayer(actorId, portKey === 'ulti' ? 35 : 20, portKey === 'ulti', portKey === 'ulti' ? 35 : 20);
+      advanceTurnQueue(false);
+      saveLocalAndSync(true);
+      showSubtitleAndSpeak(hero.name, `${actorHandle}, ${chosenSkill.itemName} soket yeteneğini kullandı.`, portKey === 'ulti' ? 'ulti' : 'magic', hero.gender);
     }
 
-    function onCollectiveAction() {
-      if (!appState.gameStarted) {
-        showSubtitleAndSpeak('YÖNLENDİRME', buildAutoGuidanceText('Genel: Lobi bekleniyor • Sana Özel: LOBBY butonuna tıkla, Katıl ve Hazır ver.'), 'click');
+    function finishMatchAndShowResults() {
+      appState.gameEnded = true;
+      appState.gameStarted = false;
+      appState.lastActionSummary = 'Oyun sona erdi! Kazananlar, kaybedenler ve kullanıcı adlı sıralama merkez kutuda açıklandı.';
+      saveLocalAndSync(true);
+      showSubtitleAndSpeak('SONUÇLAR', 'Oyun bitti! Kazananlar, kaybedenler ve sıralama merkez kutuda listelendi.', 'ulti');
+    }
+
+    function resetToLobby() {
+      appState.gameEnded = false;
+      appState.gameStarted = false;
+      appState.turn = 1;
+      appState.activeTurnIndex = 0;
+      appState.dawnCount = 1;
+      appState.dayPower = 50;
+      appState.nightPower = 50;
+      appState.socketCooldowns = { ulti: 0, p1: 0, p2: 0 };
+      appState.lastSocketInfo = 'Henüz soket basılmadı • Sağ paneldeki yetenek soketine basarak hamle yap.';
+      appState.lastSocketActorHandle = '';
+      appState.lastSocketHeroName = '';
+      appState.timeLeft = Number(appState.turnDurationSec || 45);
+      appState.lastActionSummary = 'Yeni maç için LOBBY penceresinden Hazır ver ve START butonuna bas.';
+      saveLocalAndSync(true);
+      openLobbyModal();
+    }
+
+    function renderCenterSingleBox() {
+      const activeView = document.getElementById('center-active-view');
+      const endView = document.getElementById('center-endgame-view');
+      const modeTag = document.getElementById('center-box-mode-tag');
+      const turnPill = document.getElementById('center-turn-pill');
+
+      turnPill.textContent = `TUR ${appState.turn || 1}/${MAX_TURNS}`;
+
+      if (appState.gameEnded) {
+        modeTag.textContent = '🏁 MAÇ SONUÇ & SIRALAMA KUTUSU';
+        activeView.style.display = 'none';
+        endView.style.display = 'block';
+
+        const players = getActivePlayersQueue().map(p => {
+          const prof = cloudProfiles[p.id] || { score: 0, level: 1, handle: p.handle || `@oyuncu_${String(p.id).slice(-4)}` };
+          const sidePts = p.secretSide === 'Gündüz' ? Number(appState.dayPower || 50) : Number(appState.nightPower || 50);
+          const totalPts = Number(prof.score || 0) + sidePts;
+          return {
+            id: p.id,
+            name: p.name || prof.name || 'Oyuncu',
+            handle: p.handle || prof.handle || `@oyuncu_${String(p.id).slice(-4)}`,
+            role: p.secretRole || 'Kahraman',
+            side: p.secretSide || 'Gündüz',
+            totalPts
+          };
+        }).sort((a, b) => b.totalPts - a.totalPts);
+
+        const cutoff = Math.max(1, Math.ceil(players.length / 2));
+        const winners = players.slice(0, cutoff);
+        const losers = players.slice(cutoff);
+
+        const winHandleStr = winners.map(w => `${escapeHtml(w.handle)} (${escapeHtml(w.role)})`).join(', ');
+        const loseHandleStr = losers.length > 0
+          ? losers.map(l => `${escapeHtml(l.handle)} (${escapeHtml(l.role)})`).join(', ')
+          : 'Yok';
+
+        document.getElementById('center-endgame-headline').innerHTML =
+          `🏆 KAZANANLAR: ${winHandleStr || '@breskavica'}<br><span style="color:#fda4af;">❌ KAYBEDENLER: ${loseHandleStr}</span>`;
+
+        document.getElementById('center-endgame-list').innerHTML = players.map((pl, i) => {
+          const badge = i < cutoff ? '🥇 KAZANAN' : '🔻 KAYBEDEN';
+          return `<div style="padding:2px 0; border-bottom:1px solid rgba(245,196,81,0.14);"><b>#${i + 1} ${escapeHtml(pl.handle)}</b> • ${escapeHtml(pl.role)} • <b>${pl.totalPts}p</b> <span style="float:right; color:${i < cutoff ? '#34d399' : '#f87171'};">${badge}</span></div>`;
+        }).join('');
         return;
       }
-      const meLobby = appState.lobbyMembers.find(m => m.id === currentUserId);
-      const mySide = (meLobby && meLobby.secretSide) || appState.profile.preferredSide || 'Gündüz';
-      const sidePool = CHARACTERS.filter(c => c.group === mySide);
-      const pickChar = sidePool[Math.floor(Math.random() * sidePool.length)] || CHARACTERS[0];
-      const pickItem = pickChar.passives[Math.floor(Math.random() * pickChar.passives.length)];
 
-      shiftSideBalance(mySide === 'Gündüz' ? 6 : -6);
-      appState.activeMechStage = '🗳️ Toplu Hamle';
-      appState.anonItem = {
-        socketId: pickItem.socketId,
-        isUlti: false,
-        color: pickChar.color,
-        itemName: pickItem.itemName,
-        itemTag: `${pickItem.itemTag} • TOPLU HAMLE`
-      };
-      appState.lastActionSummary = buildAutoGuidanceText();
-      setCoreSymbolicCard(pickItem.itemName.toUpperCase(), 'ANONİM TOPLU İTEM', '🗳️', pickChar.color, false);
-      grantXpToPlayer(currentUserId, 25, true);
-      saveState();
-      showSubtitleAndSpeak('YÖNLENDİRME', `${mySide} oylama hamlesi işlendi. Anonim item "${pickItem.itemName}" arenada belirdi.`, 'magic');
-    }
+      modeTag.textContent = appState.gameStarted ? '⚔️ AKTİF SIRA & SOKET KUTUSU' : '🎯 MERKEZ SAHNE KUTUSU';
+      activeView.style.display = 'block';
+      endView.style.display = 'none';
 
-    function cycleSideHero(side) {
-      const pool = CHARACTERS.filter(c => c.group === side);
-      if (side === 'Gündüz') {
-        const idx = pool.findIndex(c => c.id === activeLeftChar.id);
-        activeLeftChar = pool[(idx + 1) % pool.length];
-      } else {
-        const idx = pool.findIndex(c => c.id === activeRightChar.id);
-        activeRightChar = pool[(idx + 1) % pool.length];
-      }
-      renderLeftHero();
-      renderRightPanelAndSockets();
-      playGameTone('click');
+      const turnPlayer = getCurrentTurnPlayer();
+      const activeHero = (appState.gameStarted && turnPlayer)
+        ? (CHARACTERS.find(c => c.id === turnPlayer.charId) || activeRightChar)
+        : activeLeftChar;
+
+      document.getElementById('center-active-avatar').innerHTML = renderHeroArtwork(activeHero, 'thumb');
+      document.getElementById('center-active-hero-name').textContent = activeHero.name;
+      document.getElementById('center-active-player-handle').textContent = appState.gameStarted
+        ? `Sıra: ${turnPlayer.handle || '@oyuncu'} (${turnPlayer.name || 'Oyuncu'})`
+        : `Beklemede • ${appState.profile.handle || autoTgHandle}`;
+
+      document.getElementById('center-socket-banner').textContent = appState.gameStarted
+        ? `Soket: ${appState.lastSocketInfo}`
+        : `Tur Süresi: ${appState.turnDurationSec || 45} sn • LOBBY üzerinden Katıl, Hazır Ver ve START'a bas.`;
     }
 
     function openLobbyModal() {
       playGameTone('click');
       renderLobbyModalContent();
       document.getElementById('lobby-modal').classList.add('open');
-      syncWithBackend(false);
+      pullStateFromBackend();
+    }
+
+    function onLobbyConfigChange() {
+      appState.mode = document.getElementById('lobby-mode-select').value;
+      appState.startPhase = document.getElementById('lobby-phase-select').value;
+      appState.turnDurationSec = Number(document.getElementById('lobby-turn-duration-select').value || 45);
+      appState.isNight = appState.startPhase === 'night';
+      appState.skyEvent = appState.isNight ? 'blue_moon' : 'dawn';
+      appState.timeLeft = appState.turnDurationSec;
+      appState.lastActionSummary = `Tur süresi ${appState.turnDurationSec} sn olarak ayarlandı • Katıl, Hazır Ver ve START'a bas.`;
+      saveLocalAndSync(true);
     }
 
     async function joinCurrentUserToLobby() {
       const prof = cloudProfiles[currentUserId] || {
         id: currentUserId,
         name: appState.profile.displayName || autoTgName,
-        handle: tgUser.username ? `@${tgUser.username}` : '@oyuncu',
+        handle: appState.profile.handle || autoTgHandle,
         level: 1,
         xp: 0,
         wins: 0
@@ -2653,17 +1792,18 @@
           body: JSON.stringify({
             user_id: currentUserId,
             name: appState.profile.displayName || prof.name,
-            handle: prof.handle || '@oyuncu',
+            handle: appState.profile.handle || prof.handle,
             preferred_side: appState.profile.preferredSide || 'Gündüz'
           })
         });
         if (res.ok) {
           const data = await res.json();
           if (data.success && data.state) {
-            appState.lobbyMembers = data.state.lobbyMembers || [];
-            if (data.state.profiles) cloudProfiles = { ...cloudProfiles, ...data.state.profiles };
-            saveCloudProfiles();
-            saveState();
+            appState.lobbyMembers = (data.state.lobbyMembers || []).map(m => ({
+              ...m,
+              handle: m.handle || (m.id === currentUserId ? autoTgHandle : `@oyuncu_${String(m.id).slice(-4)}`)
+            }));
+            saveLocalAndSync(false);
             renderLobbyModalContent();
             return;
           }
@@ -2675,18 +1815,17 @@
         appState.lobbyMembers.push({
           id: currentUserId,
           name: appState.profile.displayName || prof.name,
-          handle: prof.handle || '@oyuncu',
+          handle: appState.profile.handle || prof.handle,
           ready: false,
           status: 'joined',
           secretSide: appState.profile.preferredSide || 'Gündüz',
           secretRole: 'Muhafız Galadriel',
-          charId: 'galadriel',
-          alive: true
+          charId: 'galadriel'
         });
       } else {
         existing.status = 'joined';
       }
-      saveState();
+      saveLocalAndSync(true);
       renderLobbyModalContent();
     }
 
@@ -2698,38 +1837,29 @@
         const res = await fetch('/api/lobby/ready', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            user_id: currentUserId,
-            target_user_id: id,
-            ready: nextReady
-          })
+          body: JSON.stringify({ user_id: currentUserId, target_user_id: id, ready: nextReady })
         });
         if (res.ok) {
           const data = await res.json();
           if (data.success && data.state) {
             appState.lobbyMembers = data.state.lobbyMembers || [];
-            saveState();
+            saveLocalAndSync(false);
             renderLobbyModalContent();
             return;
           }
         }
       } catch (e) {}
       m.ready = nextReady;
-      saveState();
+      saveLocalAndSync(true);
       renderLobbyModalContent();
     }
 
     function toggleLobbyMemberLeave(id) {
       const m = appState.lobbyMembers.find(x => x.id === id);
       if (!m) return;
-      if (m.status === 'left') {
-        m.status = 'joined';
-        m.ready = false;
-      } else {
-        m.status = 'left';
-        m.ready = false;
-      }
-      saveState();
+      m.status = m.status === 'left' ? 'joined' : 'left';
+      m.ready = false;
+      saveLocalAndSync(true);
       renderLobbyModalContent();
     }
 
@@ -2743,16 +1873,6 @@
       await toggleLobbyMemberReady(currentUserId);
     }
 
-    function onLobbyConfigChange() {
-      appState.mode = document.getElementById('lobby-mode-select').value;
-      appState.startPhase = document.getElementById('lobby-phase-select').value;
-      appState.isNight = appState.startPhase === 'night';
-      appState.skyEvent = appState.isNight ? 'blue_moon' : 'dawn';
-      appState.timeLeft = getPhaseTotalSeconds();
-      appState.lastActionSummary = buildAutoGuidanceText();
-      saveState();
-    }
-
     async function startMatchFromLobby() {
       const active = appState.lobbyMembers.filter(m => m.status !== 'left');
       const allReady = active.length > 0 && active.every(m => m.ready);
@@ -2760,61 +1880,43 @@
 
       autoAssignFairRoles(appState.lobbyMembers);
       appState.gameStarted = true;
+      appState.gameEnded = false;
       appState.turn = 1;
+      appState.activeTurnIndex = 0;
       appState.dawnCount = 1;
       appState.dayPower = 50;
       appState.nightPower = 50;
       appState.socketCooldowns = { ulti: 0, p1: 0, p2: 0 };
-      appState.timeLeft = getPhaseTotalSeconds();
+      appState.timeLeft = Number(appState.turnDurationSec || 45);
       appState.isNight = appState.startPhase === 'night';
       appState.skyEvent = appState.isNight ? 'blue_moon' : 'dawn';
-      appState.activeMechStage = '🃏 Çekirdek Kart Aktif';
-      appState.anonItem = null;
+      appState.lastSocketInfo = 'Henüz soket basılmadı • Sağ paneldeki yetenek soketine basarak hamle yap.';
+
+      const firstP = getCurrentTurnPlayer();
+      const firstHero = CHARACTERS.find(c => c.id === firstP.charId) || CHARACTERS[0];
+      activeRightChar = firstHero;
 
       const me = appState.lobbyMembers.find(m => m.id === currentUserId);
       if (me) {
-        const myChar = CHARACTERS.find(c => c.id === me.charId) || CHARACTERS[0];
-        activeLeftChar = myChar;
-        appState.profile.preferredSide = me.secretSide;
+        activeLeftChar = CHARACTERS.find(c => c.id === me.charId) || CHARACTERS[0];
       }
-      appState.lastActionSummary = buildAutoGuidanceText();
+      appState.lastActionSummary = `Maç başladı (Tur Süresi: ${appState.turnDurationSec} sn) • İlk sıra: ${firstP.handle || '@oyuncu'} (${firstHero.name}).`;
 
-      try {
-        await fetch('/api/lobby/start', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            user_id: currentUserId,
-            gameStarted: true,
-            mode: appState.mode,
-            startPhase: appState.startPhase,
-            isNight: appState.isNight,
-            dawnCount: appState.dawnCount,
-            skyEvent: appState.skyEvent,
-            turn: appState.turn,
-            timeLeft: appState.timeLeft,
-            activeMechStage: appState.activeMechStage,
-            lastActionSummary: appState.lastActionSummary,
-            anonItem: appState.anonItem,
-            lobbyMembers: appState.lobbyMembers
-          })
-        });
-      } catch (e) {}
-
-      saveState();
+      saveLocalAndSync(true);
       closeModal('lobby-modal');
-      showSubtitleAndSpeak('YÖNLENDİRME', buildAutoGuidanceText(), 'ulti');
+      showSubtitleAndSpeak('MAÇ BAŞLADI', appState.lastActionSummary, 'ulti', firstHero.gender);
     }
 
     function renderLobbyModalContent() {
       document.getElementById('lobby-mode-select').value = appState.mode || 'anon_equal';
       document.getElementById('lobby-phase-select').value = appState.startPhase || 'night';
+      document.getElementById('lobby-turn-duration-select').value = String(appState.turnDurationSec || 45);
 
       const active = appState.lobbyMembers.filter(m => m.status !== 'left');
       const readyCount = active.filter(m => m.ready).length;
       const allReady = active.length > 0 && readyCount === active.length;
 
-      document.getElementById('lobby-ready-summary').textContent = `Lobby'de Katılımcı: ${active.length} • Hazır: ${readyCount}/${active.length}`;
+      document.getElementById('lobby-ready-summary').textContent = `Lobby'de Katılımcı: ${active.length} • Hazır: ${readyCount}/${active.length} • Tur Süresi: ${appState.turnDurationSec || 45} sn`;
       document.getElementById('lobby-start-btn').style.display = allReady ? 'inline-flex' : 'none';
       document.getElementById('lobby-port-btn').classList.toggle('lobby-ready-pulse', allReady);
 
@@ -2822,107 +1924,106 @@
       document.getElementById('lobby-self-ready-btn').textContent = (me && me.ready) ? '✅ Hazırım (İptal)' : '✅ Hazır Ver';
 
       if (appState.lobbyMembers.length === 0) {
-        document.getElementById('lobby-players-grid').innerHTML = '<div style="color:var(--text-muted); font-size:10.5px;">Lobby henüz boş. Katılmak için "+ Lobby\'ye Katıl" butonuna basın.</div>';
+        document.getElementById('lobby-players-grid').innerHTML = '<div style="color:var(--text-muted); font-size:10.5px;">Lobby boş. "+ Lobby\'ye Katıl" ile odaya girebilirsin.</div>';
         return;
       }
 
       document.getElementById('lobby-players-grid').innerHTML = appState.lobbyMembers.map(m => {
         const left = m.status === 'left';
         const prof = cloudProfiles[m.id] || { level: 1 };
+        const handleStr = m.handle || `@oyuncu_${String(m.id).slice(-4)}`;
         return `
           <div class="lobby-player-chip ${m.ready && !left ? 'ready' : ''}">
             <span>${left ? '🚪 Çıktı' : (m.ready ? '✅ Hazır' : '⏳ Bekliyor')}</span>
-            <strong>${m.name}</strong>
-            <span style="color:var(--gold);">Lvl ${prof.level || 1}</span>
-            ${!left ? `<button class="mini-btn" style="flex:none; padding:1px 6px;" onclick="toggleLobbyMemberReady('${m.id}')">Hazır</button>` : ''}
-            <button class="mini-btn" style="flex:none; padding:1px 6px;" onclick="toggleLobbyMemberLeave('${m.id}')">${left ? 'Katıl' : 'Çıkar'}</button>
+            <strong>${escapeHtml(handleStr)}</strong>
+            <span style="color:var(--gold);">Lvl ${Number(prof.level || 1)}</span>
+            ${!left ? `<button class="mini-btn" style="flex:none; padding:1px 6px;" onclick="toggleLobbyMemberReady('${escapeHtml(m.id)}')">Hazır</button>` : ''}
+            <button class="mini-btn" style="flex:none; padding:1px 6px;" onclick="toggleLobbyMemberLeave('${escapeHtml(m.id)}')">${left ? 'Katıl' : 'Çıkar'}</button>
           </div>
         `;
       }).join('');
     }
 
     function advancePhase() {
-      appState.isNight = !appState.isNight;
-      appState.timeLeft = getPhaseTotalSeconds();
-      appState.mana = Math.min(999, Number(appState.mana || 0) + 30);
-
-      const cds = appState.socketCooldowns || { ulti: 0, p1: 0, p2: 0 };
-      appState.socketCooldowns = {
-        ulti: Math.max(0, Number(cds.ulti || 0) - 1),
-        p1: Math.max(0, Number(cds.p1 || 0) - 1),
-        p2: Math.max(0, Number(cds.p2 || 0) - 1)
-      };
-
-      if (!appState.isNight) {
-        appState.turn += 1;
-        appState.dawnCount = Number(appState.dawnCount || 1) + 1;
-        appState.skyEvent = 'dawn';
-      } else {
-        appState.skyEvent = appState.mode === 'sky_eclipse' && appState.turn % 2 === 0 ? 'lunar_eclipse' : 'blue_moon';
+      if (appState.gameEnded) {
+        showSubtitleAndSpeak('OYUN SONU', 'Maç tamamlandı; yeni maç için merkez kutudaki Lobiye Dön butonuna bas.', 'click');
+        return;
       }
-      appState.activeMechStage = `${appState.isNight ? '🌙 Gece' : '☀️ Şafak ' + appState.dawnCount}`;
-      appState.lastActionSummary = buildAutoGuidanceText();
-      setCoreSymbolicCard(appState.isNight ? 'GECE FAZ İTEMİ' : `ŞAFAK ${appState.dawnCount} İTEMİ`, `TUR ${appState.turn}`, appState.isNight ? '🌙' : '☀️', appState.isNight ? '#c084fc' : '#f5c451', false);
-      saveState();
-      showSubtitleAndSpeak('YÖNLENDİRME', buildAutoGuidanceText(), 'magic');
+      if (!appState.gameStarted) {
+        appState.isNight = !appState.isNight;
+        appState.skyEvent = appState.isNight ? 'blue_moon' : 'dawn';
+        saveLocalAndSync(false);
+        return;
+      }
+      advanceTurnQueue(true);
+      saveLocalAndSync(true);
+      showSubtitleAndSpeak('FAZ / TUR İLERLEDİ', appState.lastActionSummary, 'magic');
+    }
+
+    function onCollectiveAction() {
+      if (appState.gameEnded) {
+        showSubtitleAndSpeak('OYUN SONU', 'Maç sona erdi; sonuçlar merkez kutuda gösteriliyor.', 'click');
+        return;
+      }
+      if (!appState.gameStarted) {
+        showSubtitleAndSpeak('YÖNLENDİRME', 'Önce LOBBY penceresinden Katıl, Hazır Ver ve START ile maça başla.', 'click');
+        return;
+      }
+      advanceTurnQueue(false);
+      saveLocalAndSync(true);
+      showSubtitleAndSpeak('SIRA GEÇTİ', appState.lastActionSummary, 'magic');
     }
 
     setInterval(() => {
-      if (appState.gameStarted) {
-        if (appState.timeLeft > 0) {
-          appState.timeLeft -= 1;
+      if (appState.gameStarted && !appState.gameEnded) {
+        if (Number(appState.timeLeft || 0) > 0) {
+          appState.timeLeft = Number(appState.timeLeft) - 1;
           localStorage.setItem(STATE_KEY, JSON.stringify(appState));
         } else {
-          advancePhase();
+          advanceTurnQueue(true);
+          saveLocalAndSync(true);
         }
       }
-      const mins = String(Math.floor(appState.timeLeft / 60)).padStart(2, '0');
-      const secs = String(appState.timeLeft % 60).padStart(2, '0');
+      const totalSec = Math.max(0, Number(appState.timeLeft ?? appState.turnDurationSec ?? 45));
+      const mins = String(Math.floor(totalSec / 60)).padStart(2, '0');
+      const secs = String(totalSec % 60).padStart(2, '0');
       document.getElementById('phase-timer').textContent = `${mins}:${secs}`;
     }, 1000);
 
-    setInterval(() => syncWithBackend(false), 4000);
+    setInterval(() => pullStateFromBackend(), 4500);
 
     function renderCatalogSpotlight(charObj, pulse = false) {
       const unlocked = isUltiUnlocked();
       const spotArt = document.getElementById('spotlight-art');
       const spotDetails = document.getElementById('spotlight-details');
-      const spotBox = document.getElementById('catalog-spotlight');
-      if (!spotArt || !spotDetails || !spotBox) return;
+      if (!spotArt || !spotDetails) return;
 
-      spotArt.innerHTML = `<img src="/heroes/${charObj.id}.jpg" alt="${charObj.name}" onerror="handleHeroImgError(this, '${charObj.id}', 'full')" />`;
+      spotArt.innerHTML = `<img src="/heroes/${charObj.id}.jpg" alt="${escapeHtml(charObj.name)}" onerror="handleHeroImgError(this, '${charObj.id}', 'full')" />`;
       spotDetails.innerHTML = `
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-          <h4 class="gold-foil-text" style="font-size:13.5px;">${charObj.name}</h4>
-          <span style="font-size:9px; padding:2px 8px; border-radius:999px; border:1px solid var(--gold); color:var(--gold-bright); background:rgba(245,196,81,0.12); font-weight:800;">${charObj.group} • ${charObj.badge}</span>
+          <h4 class="gold-foil-text" style="font-size:13.5px;">${escapeHtml(charObj.name)}</h4>
+          <span style="font-size:9px; padding:2px 8px; border-radius:999px; border:1px solid var(--gold); color:var(--gold-bright); background:rgba(245,196,81,0.12); font-weight:800;">${escapeHtml(charObj.group)} • ${escapeHtml(charObj.badge)}</span>
         </div>
-        <div class="spotlight-meme-box gold-foil-quote">"${charObj.quote}"</div>
+        <div class="spotlight-meme-box gold-foil-quote">"${escapeHtml(charObj.quote)}"</div>
         <div class="shaped-power-row ulti-power">
           <span class="catalog-socket-art">${renderCharacterSkillLogoSVG(charObj.ulti.socketId, true, charObj.color)}</span>
-          <span class="gold-foil-quote">ULTİ [${unlocked ? 'AÇIK' : '2. ŞAFAK'}]: ${charObj.ulti.itemName} — ${charObj.ulti.desc}</span>
+          <span class="gold-foil-quote">ULTİ [${unlocked ? 'AÇIK' : '2. ŞAFAK'}]: ${escapeHtml(charObj.ulti.itemName)} — ${escapeHtml(charObj.ulti.desc)}</span>
         </div>
         <div class="shaped-power-row">
           <span class="catalog-socket-art">${renderCharacterSkillLogoSVG(charObj.passives[0].socketId, false, charObj.color)}</span>
-          <span class="gold-foil-quote">Genel 1: ${charObj.passives[0].itemName} — ${charObj.passives[0].desc}</span>
+          <span class="gold-foil-quote">Soket 1: ${escapeHtml(charObj.passives[0].itemName)} — ${escapeHtml(charObj.passives[0].desc)}</span>
         </div>
         <div class="shaped-power-row">
           <span class="catalog-socket-art">${renderCharacterSkillLogoSVG(charObj.passives[1].socketId, false, charObj.color)}</span>
-          <span class="gold-foil-quote">Genel 2: ${charObj.passives[1].itemName} — ${charObj.passives[1].desc}</span>
+          <span class="gold-foil-quote">Soket 2: ${escapeHtml(charObj.passives[1].itemName)} — ${escapeHtml(charObj.passives[1].desc)}</span>
         </div>
       `;
-
-      if (pulse) {
-        spotBox.classList.remove('zoom-pulse');
-        void spotBox.offsetWidth;
-        spotBox.classList.add('zoom-pulse');
-      }
     }
 
     function selectAndSpeakCatalogHero(charId) {
       const charObj = CHARACTERS.find(c => c.id === charId);
       if (!charObj) return;
       selectedCatalogCharId = charId;
-
       if (charObj.group === 'Gündüz') {
         activeLeftChar = charObj;
         renderLeftHero();
@@ -2930,11 +2031,6 @@
         activeRightChar = charObj;
         renderRightPanelAndSockets();
       }
-
-      if (appState.gameStarted) {
-        setCoreSymbolicCard(charObj.passives[0].itemName.toUpperCase(), 'ANONİM İTEM', charObj.emoji, charObj.color, true);
-      }
-
       renderAllRolesGrid();
       renderCatalogSpotlight(charObj, true);
       showSubtitleAndSpeak(charObj.name, charObj.quote, 'magic', charObj.gender);
@@ -2949,26 +2045,44 @@
         const isSelected = c.id === selectedCatalogCharId;
         return `
           <div class="catalog-card ${isSelected ? 'selected-hero' : ''}" style="border-color:${isSelected ? '#fde68a' : c.color + '85'};" onclick="selectAndSpeakCatalogHero('${c.id}')">
-            <div class="catalog-art-stage">
-              ${renderHeroArtwork(c, 'catalog')}
-            </div>
-            <h4 class="gold-foil-text">${c.name} <span style="font-size:8px; color:#fde68a;">(${c.group})</span></h4>
-            <div class="catalog-meme-quote gold-foil-quote">"${c.quote}"</div>
+            <div class="catalog-art-stage">${renderHeroArtwork(c, 'catalog')}</div>
+            <h4 class="gold-foil-text">${escapeHtml(c.name)} <span style="font-size:8px; color:#fde68a;">(${escapeHtml(c.group)})</span></h4>
+            <div class="catalog-meme-quote gold-foil-quote">"${escapeHtml(c.quote)}"</div>
             <div class="shaped-power-row ulti-power">
               <span class="catalog-socket-art">${renderCharacterSkillLogoSVG(c.ulti.socketId, true, c.color)}</span>
-              <span class="gold-foil-quote">ULTİ [${unlocked ? 'AÇIK' : '2. ŞAFAK'}]: ${c.ulti.itemName}</span>
+              <span class="gold-foil-quote">ULTİ [${unlocked ? 'AÇIK' : '2. ŞAFAK'}]: ${escapeHtml(c.ulti.itemName)}</span>
             </div>
             <div class="shaped-power-row">
               <span class="catalog-socket-art">${renderCharacterSkillLogoSVG(c.passives[0].socketId, false, c.color)}</span>
-              <span class="gold-foil-quote">Genel 1: ${c.passives[0].itemName}</span>
+              <span class="gold-foil-quote">Soket 1: ${escapeHtml(c.passives[0].itemName)}</span>
             </div>
             <div class="shaped-power-row">
               <span class="catalog-socket-art">${renderCharacterSkillLogoSVG(c.passives[1].socketId, false, c.color)}</span>
-              <span class="gold-foil-quote">Genel 2: ${c.passives[1].itemName}</span>
+              <span class="gold-foil-quote">Soket 2: ${escapeHtml(c.passives[1].itemName)}</span>
             </div>
           </div>
         `;
       }).join('');
+    }
+
+    function onArenaSkillOrVoice(side) {
+      const charObj = side === 'left' ? activeLeftChar : activeRightChar;
+      showSubtitleAndSpeak(charObj.name, charObj.quote, 'magic', charObj.gender);
+    }
+
+    function cycleSideHero(side) {
+      const pool = CHARACTERS.filter(c => c.group === side);
+      if (side === 'Gündüz') {
+        const idx = pool.findIndex(c => c.id === activeLeftChar.id);
+        activeLeftChar = pool[(idx + 1) % pool.length];
+      } else {
+        const idx = pool.findIndex(c => c.id === activeRightChar.id);
+        activeRightChar = pool[(idx + 1) % pool.length];
+      }
+      renderLeftHero();
+      renderRightPanelAndSockets();
+      renderCenterSingleBox();
+      playGameTone('click');
     }
 
     function isAuthorizedYt() {
@@ -2995,24 +2109,20 @@
       }
       appState.profile.preferredSide = side;
       appState.profile.soundEnabled = snd;
-      appState.lastActionSummary = buildAutoGuidanceText();
       saveCloudProfiles();
-      if (cloudProfiles[currentUserId]) {
-        pushProgressToBackend(cloudProfiles[currentUserId], 0, false);
-      }
-      saveState();
+      saveLocalAndSync(true);
       closeModal('profile-modal');
     }
 
     function updateAllUI() {
-      const myCloud = cloudProfiles[currentUserId] || { level: 1, xp: 0 };
+      const myCloud = cloudProfiles[currentUserId] || { level: 1, xp: 0, score: 0 };
       const meLobby = appState.lobbyMembers.find(m => m.id === currentUserId);
       const mySide = (meLobby && meLobby.secretSide) || appState.profile.preferredSide || 'Gündüz';
 
       document.getElementById('hud-name').textContent = appState.profile.displayName;
       document.getElementById('hud-avatar').textContent = appState.profile.displayName.charAt(0).toUpperCase();
       document.getElementById('hud-rank').textContent = `Lvl ${myCloud.level || 1} • ${mySide}`;
-      document.getElementById('turn-counter').textContent = `${appState.profile.displayName.toUpperCase()} • TUR ${appState.turn || 1}`;
+      document.getElementById('turn-counter').textContent = `${appState.profile.handle || autoTgHandle} • TUR ${appState.turn || 1}/${MAX_TURNS}`;
 
       document.getElementById('res-gold').textContent = appState.gold;
       document.getElementById('res-mana').textContent = appState.mana;
@@ -3025,7 +2135,7 @@
 
       const balStrip = document.getElementById('balance-strip');
       if (balStrip) {
-        balStrip.classList.toggle('visible', Boolean(appState.gameStarted));
+        balStrip.classList.toggle('visible', Boolean(appState.gameStarted || appState.gameEnded));
         const dp = Number(appState.dayPower ?? 50);
         const np = Number(appState.nightPower ?? 50);
         document.getElementById('day-power-label').textContent = `☀️ ${dp}`;
@@ -3038,13 +2148,12 @@
         sky_eclipse: 'Mod: Kozmik Tutulma & Ulti',
         siege_tactic: 'Mod: Çekirdek Kart Kuşatması'
       };
-      document.getElementById('mode-scenario-label').textContent = modeNames[appState.mode] || modeNames.anon_equal;
+      document.getElementById('mode-scenario-label').textContent = `${modeNames[appState.mode] || modeNames.anon_equal} • ${appState.turnDurationSec || 45}sn`;
+      document.getElementById('sub-content').textContent = appState.lastActionSummary || '';
 
-      const guidanceLine = buildAutoGuidanceText(appState.lastActionSummary);
-      document.getElementById('sub-content').textContent = guidanceLine;
-
-      const mins = String(Math.floor(appState.timeLeft / 60)).padStart(2, '0');
-      const secs = String(appState.timeLeft % 60).padStart(2, '0');
+      const totalSec = Math.max(0, Number(appState.timeLeft ?? appState.turnDurationSec ?? 45));
+      const mins = String(Math.floor(totalSec / 60)).padStart(2, '0');
+      const secs = String(totalSec % 60).padStart(2, '0');
       document.getElementById('phase-timer').textContent = `${mins}:${secs}`;
 
       const activeLobby = appState.lobbyMembers.filter(m => m.status !== 'left');
@@ -3052,31 +2161,32 @@
       document.getElementById('lobby-port-btn').classList.toggle('lobby-ready-pulse', allReadyLobby);
 
       document.getElementById('yt-port-btn').classList.toggle('yt-locked', !isAuthorizedYt());
-      document.getElementById('tg-detected-info').textContent = appState.profile.displayName;
+      document.getElementById('tg-detected-info').textContent = `${appState.profile.displayName} (${appState.profile.handle || autoTgHandle})`;
       document.getElementById('profile-level-badge').textContent = `Level ${myCloud.level || 1} (${myCloud.xp || 0}/${(myCloud.level || 1) * 100} XP)`;
       document.getElementById('input-display-name').value = appState.profile.displayName;
       document.getElementById('input-faction').value = mySide;
       document.getElementById('toggle-sound').checked = appState.profile.soundEnabled;
 
-      const sortedPlayers = Object.values(cloudProfiles).sort((a, b) => (b.level - a.level) || (b.xp - a.xp));
-      document.getElementById('scoreboard-tbody').innerHTML = sortedPlayers.map(p => {
+      const sortedPlayers = Object.values(cloudProfiles).sort((a, b) => (Number(b.score || 0) - Number(a.score || 0)) || (Number(b.level || 1) - Number(a.level || 1)));
+      const cutoff = Math.max(1, Math.ceil(sortedPlayers.length / 2));
+      document.getElementById('scoreboard-tbody').innerHTML = sortedPlayers.map((p, idx) => {
         const lm = appState.lobbyMembers.find(x => x.id === p.id);
-        const sideRole = appState.gameStarted && lm ? `${lm.secretSide} • ${lm.secretRole}` : 'Anonim / Sıralama';
-        const statusText = lm && lm.status === 'left'
-          ? '<span style="color:var(--red-glow);">Çıktı</span>'
-          : '<span style="color:var(--green-glow);">Aktif</span>';
+        const sideRole = lm ? `${lm.secretSide} • ${lm.secretRole}` : 'Katılımcı';
+        const outcomeBadge = appState.gameEnded
+          ? (idx < cutoff ? '<span style="color:var(--green-glow);">🏆 Kazanan</span>' : '<span style="color:var(--red-glow);">🔻 Kaybeden</span>')
+          : '<span style="color:var(--blue-glow);">Sırada</span>';
         return `
           <tr>
-            <td><strong>${p.name}</strong> <span style="color:#94a3b8;">${p.handle}</span></td>
-            <td style="color:var(--gold);">Lvl ${p.level || 1} (${p.xp || 0} XP)</td>
-            <td>${sideRole}</td>
-            <td>${statusText}</td>
+            <td><strong>${escapeHtml(p.handle || '@oyuncu')}</strong> <span style="color:#94a3b8;">(${escapeHtml(p.name)})</span></td>
+            <td style="color:var(--gold);">Lvl ${Number(p.level || 1)} (${Number(p.xp || 0)} XP)</td>
+            <td>${Number(p.score || 0)}p • ${escapeHtml(sideRole)}</td>
+            <td>${outcomeBadge}</td>
           </tr>
         `;
       }).join('');
 
-      applySkyTheme();
-      renderAnonymousItemBanner();
+      crossfadeArenaScene();
+      renderCenterSingleBox();
       renderLeftHero();
       renderRightPanelAndSockets();
     }
@@ -3099,13 +2209,10 @@
       document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
       el.classList.add('active');
       playGameTone('click');
-      resizeCoreCanvas();
     }
 
-    resizeCoreCanvas();
-    requestAnimationFrame(loopCore);
     updateAllUI();
-    syncWithBackend(false);
+    pullStateFromBackend();
   </script>
 </body>
 </html>
