@@ -593,13 +593,6 @@ def trigger_grand_finale(season: int, week: int):
         {"season": season, "week": week},
         {"$set": {"voting_open": False, "results_published": True, "grand_finale_triggered": True}}
     )
-    audio_docs = list(gv_audio_col.find({"season": season, "week": week}, {"audio_filename": 1}))
-    gv_audio_col.delete_many({"season": season, "week": week})
-    gv_entries_col.update_many(
-        {"season": season, "week": week},
-        {"$set": {"audio_url": "", "audio_filename": ""}}
-    )
-    return [a.get("audio_filename", "") for a in audio_docs if a.get("audio_filename")]
 
 
 def update_gv_week(season: int, week: int, updates: dict):
