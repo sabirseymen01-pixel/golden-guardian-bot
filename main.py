@@ -1,5 +1,7 @@
+import io
 import os
 import re
+import random
 import asyncio
 import logging
 import hashlib
@@ -8,11 +10,12 @@ from contextlib import asynccontextmanager
 from typing import Optional
 
 from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse, Response, FileResponse, JSONResponse
+from fastapi.responses import HTMLResponse, Response, FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 import uvicorn
 import httpx
+import edge_tts
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup, WebAppInfo, ChatPermissions
 from telegram.ext import (
     ApplicationBuilder,
@@ -39,6 +42,9 @@ logger = logging.getLogger(__name__)
 BOT_TOKEN = (os.environ.get("BOT_TOKEN") or (config and getattr(config, "BOT_TOKEN", None)) or "").strip()
 FOUNDER_ID = (os.environ.get("FOUNDER_ID") or (config and getattr(config, "FOUNDER_ID", None)) or "8245373459").strip()
 
+VOICE_FEMALE = "tr-TR-EmelNeural"
+VOICE_MALE = "tr-TR-AhmetNeural"
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PUBLIC_DIR = os.path.join(BASE_DIR, "public")
 HEROES_DIR = os.path.join(PUBLIC_DIR, "heroes")
@@ -56,6 +62,12 @@ GROUP_CACHE_TTL_SEC = 300.0
 def log_event(level: str, message: str):
     timestamp = datetime.now().strftime("%H:%M:%S")
     print(f"[{timestamp}] [{level}] {message}", flush=True)
+
+
+def _clean_tts_text(raw_text: str) -> str:
+    cleaned = re.sub(r"[@#*_`~|•]+", " ", str(raw_text or ""))
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+    return cleaned[:450]
 
 
 def _safe_audio_filename(raw_name: str) -> str:
@@ -240,6 +252,44 @@ async def health_check():
     return HTMLResponse("GOLDEN_ENTERPRISE_FASTAPI_OK")
 
 
+# --- MINI LEGENDS EDGE-TTS SESLENDİRME UÇ NOKTASI ---
+@app.post("/api/ml/tts")
+async def api_ml_tts(request: Request):
+    try:
+        data = await request.json()
+        text = _clean_tts_text(data.get("text", ""))
+        if not text:
+            return JSONResponse({"success": False, "error": "Seslendirilecek metin boş."}, status_code=400)
+
+        voice_mode = str(data.get("voice_mode", "auto") or "auto").strip().lower()
+        hero_gender = str(data.get("hero_gender", "female") or "female").strip().lower()
+
+        if voice_mode == "female":
+            chosen_voice = VOICE_FEMALE
+        elif voice_mode == "male":
+            chosen_voice = VOICE_MALE
+        elif voice_mode == "random":
+            chosen_voice = random.choice([VOICE_FEMALE, VOICE_MALE])
+        else:
+            chosen_voice = VOICE_MALE if hero_gender == "male" else VOICE_FEMALE
+
+        communicate = edge_tts.Communicate(text=text, voice=chosen_voice)
+        audio_buffer = io.BytesIO()
+        async for chunk in communicate.stream():
+            if chunk.get("type") == "audio" and chunk.get("data"):
+                audio_buffer.write(chunk["data"])
+
+        audio_buffer.seek(0)
+        return StreamingResponse(
+            audio_buffer,
+            media_type="audio/mpeg",
+            headers={"Cache-Control": "no-store", "X-TTS-Voice": chosen_voice},
+        )
+    except Exception as e:
+        logger.error(f"Mini Legends TTS hatası: {e}")
+        return JSONResponse({"success": False, "error": str(e)}, status_code=500)
+
+
 # --- MINI LEGENDS ORTAK LOBİ & LEVEL/XP API (MONGODB BAĞLANTILI) ---
 @app.get("/api/lobby")
 async def api_ml_get_lobby():
@@ -304,6 +354,7 @@ async def api_ml_lobby_start(request: Request):
                 "gameStarted": True,
                 "mode": data.get("mode", current.get("mode", "anon_equal")),
                 "startPhase": data.get("startPhase", current.get("startPhase", "night")),
+                "maxTurns": data.get("maxTurns", current.get("maxTurns", 3)),
                 "isNight": data.get("isNight", current.get("isNight", True)),
                 "dawnCount": data.get("dawnCount", current.get("dawnCount", 1)),
                 "skyEvent": data.get("skyEvent", current.get("skyEvent", "blue_moon")),
