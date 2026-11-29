@@ -52,13 +52,17 @@ DEFAULT_ML_GAME_STATE = {
 }
 
 
+def _now_str() -> str:
+    return datetime.datetime.now().strftime("%d.%m.%Y %H:%M:%S")
+
+
 def ensure_ml_initialized():
     try:
         if not ml_state_col.find_one({"_id": "global_room"}):
             ml_state_col.insert_one({
                 "_id": "global_room",
                 **DEFAULT_ML_GAME_STATE,
-                "updated_at": datetime.datetime.now().strftime("%d.%m.%Y %H:%M:%S"),
+                "updated_at": _now_str(),
             })
     except Exception:
         pass
@@ -78,12 +82,12 @@ def ensure_ml_profile(user_id: str, name: str = "Oyuncu", handle: str = "@oyuncu
                 "level": 1,
                 "xp": 0,
                 "wins": 0,
-                "updated_at": datetime.datetime.now().strftime("%d.%m.%Y %H:%M:%S"),
+                "updated_at": _now_str(),
             }
             ml_profiles_col.update_one({"user_id": uid}, {"$set": doc}, upsert=True)
             return doc
 
-        updates = {"updated_at": datetime.datetime.now().strftime("%d.%m.%Y %H:%M:%S")}
+        updates = {"updated_at": _now_str()}
         if name and name.strip():
             updates["name"] = clean_name
             doc["name"] = clean_name
@@ -126,27 +130,28 @@ def get_all_ml_profiles() -> dict:
     return out
 
 
-def get_ml_full_state() -> dict:
+def _get_raw_ml_room_state() -> dict:
     ensure_ml_initialized()
-    st = {}
     try:
         doc = ml_state_col.find_one({"_id": "global_room"}, {"_id": 0}) or {}
         st = {**DEFAULT_ML_GAME_STATE, **doc}
     except Exception:
         st = {**DEFAULT_ML_GAME_STATE}
-
     if not isinstance(st.get("lobbyMembers"), list):
         st["lobbyMembers"] = []
+    return st
 
+
+def get_ml_full_state() -> dict:
+    st = _get_raw_ml_room_state()
     st["profiles"] = get_all_ml_profiles()
     return st
 
 
 def join_ml_lobby(user_id: str, name: str = "Oyuncu", handle: str = "@oyuncu", preferred_side: str = "Gündüz") -> dict:
-    ensure_ml_initialized()
     uid = str(user_id).strip()
     prof = ensure_ml_profile(uid, name, handle)
-    st = get_ml_full_state()
+    st = _get_raw_ml_room_state()
     members = st.get("lobbyMembers", [])
     existing = next((m for m in members if str(m.get("id")) == uid), None)
     if existing:
@@ -170,7 +175,7 @@ def join_ml_lobby(user_id: str, name: str = "Oyuncu", handle: str = "@oyuncu", p
             {"_id": "global_room"},
             {"$set": {
                 "lobbyMembers": members,
-                "updated_at": datetime.datetime.now().strftime("%d.%m.%Y %H:%M:%S"),
+                "updated_at": _now_str(),
             }},
             upsert=True,
         )
@@ -180,10 +185,9 @@ def join_ml_lobby(user_id: str, name: str = "Oyuncu", handle: str = "@oyuncu", p
 
 
 def set_ml_lobby_ready(target_user_id: str, ready: Optional[bool] = None, name: str = "", handle: str = "") -> dict:
-    ensure_ml_initialized()
     uid = str(target_user_id).strip()
     prof = ensure_ml_profile(uid, name or "Oyuncu", handle or "@oyuncu")
-    st = get_ml_full_state()
+    st = _get_raw_ml_room_state()
     members = st.get("lobbyMembers", [])
     existing = next((m for m in members if str(m.get("id")) == uid), None)
     if not existing:
@@ -207,7 +211,7 @@ def set_ml_lobby_ready(target_user_id: str, ready: Optional[bool] = None, name: 
             {"_id": "global_room"},
             {"$set": {
                 "lobbyMembers": members,
-                "updated_at": datetime.datetime.now().strftime("%d.%m.%Y %H:%M:%S"),
+                "updated_at": _now_str(),
             }},
             upsert=True,
         )
@@ -237,7 +241,7 @@ def sync_ml_state(payload: dict) -> dict:
     if "lobbyMembers" in updates and not isinstance(updates["lobbyMembers"], list):
         updates.pop("lobbyMembers")
 
-    updates["updated_at"] = datetime.datetime.now().strftime("%d.%m.%Y %H:%M:%S")
+    updates["updated_at"] = _now_str()
     try:
         ml_state_col.update_one({"_id": "global_room"}, {"$set": updates}, upsert=True)
     except Exception:
@@ -258,7 +262,7 @@ def sync_ml_state(payload: dict) -> dict:
                         "level": new_lvl,
                         "xp": new_xp,
                         "wins": new_wins,
-                        "updated_at": datetime.datetime.now().strftime("%d.%m.%Y %H:%M:%S"),
+                        "updated_at": _now_str(),
                     }},
                     upsert=True,
                 )
@@ -300,7 +304,7 @@ def update_ml_progress(
         "level": cur_lvl,
         "xp": cur_xp,
         "wins": cur_wins,
-        "updated_at": datetime.datetime.now().strftime("%d.%m.%Y %H:%M:%S"),
+        "updated_at": _now_str(),
     }
     try:
         ml_profiles_col.update_one({"user_id": uid}, {"$set": updated_doc}, upsert=True)
@@ -362,7 +366,7 @@ def ensure_season_initialized(season: int):
             "results_published": False,
             "grand_finale_triggered": False,
             "reveal_usernames": False,
-            "updated_at": datetime.datetime.now().strftime("%d.%m.%Y %H:%M:%S")
+            "updated_at": _now_str()
         })
     if gv_weeks_col.count_documents({"season": season}) < 25:
         for wk in _default_25_weeks():
@@ -397,7 +401,7 @@ def set_active_season(season: int, reset_week_to_one: bool = False):
                 "current_week": 1,
                 "paused": False,
                 "grand_finale_triggered": False,
-                "updated_at": datetime.datetime.now().strftime("%d.%m.%Y %H:%M:%S")
+                "updated_at": _now_str()
             }}
         )
     return season
@@ -548,7 +552,7 @@ def update_gv_state(season: int, updates: dict):
     if not clean:
         return
 
-    clean["updated_at"] = datetime.datetime.now().strftime("%d.%m.%Y %H:%M:%S")
+    clean["updated_at"] = _now_str()
     gv_state_col.update_one({"season": season}, {"$set": clean}, upsert=True)
 
     st = gv_state_col.find_one({"season": season}) or {}
@@ -588,7 +592,7 @@ def trigger_grand_finale(season: int, week: int):
             "voting_open": False,
             "results_published": True,
             "grand_finale_triggered": True,
-            "updated_at": datetime.datetime.now().strftime("%d.%m.%Y %H:%M:%S")
+            "updated_at": _now_str()
         }},
         upsert=True
     )
@@ -631,7 +635,7 @@ def restart_gv_week(season: int, week: int):
             "paused": False,
             "results_published": False,
             "grand_finale_triggered": False,
-            "updated_at": datetime.datetime.now().strftime("%d.%m.%Y %H:%M:%S")
+            "updated_at": _now_str()
         }}
     )
     gv_weeks_col.update_one(
@@ -665,7 +669,7 @@ def save_gv_song_media(
         "doc_name": (doc_name or "").strip(),
         "clip_start_sec": start_s,
         "clip_duration_sec": dur_s,
-        "updated_at": datetime.datetime.now().strftime("%d.%m.%Y %H:%M:%S")
+        "updated_at": _now_str()
     }
 
     db_payload = {**media_doc}
@@ -792,7 +796,7 @@ def update_gv_entry_flag(season: int, week: int, entry_id: int = 0, pending_id: 
                 "type": "flag_updated",
                 "title": "Bayrak Güncellendi 🚩",
                 "message": f"{res.get('country', '')} yarışma bayrağı Host tarafından {fl} olarak ayarlandı.",
-                "timestamp": datetime.datetime.now().strftime("%d.%m.%Y %H:%M:%S")
+                "timestamp": _now_str()
             })
             return {"ok": True, "flag": fl}
     if pending_id:
@@ -896,7 +900,7 @@ def submit_gv_entry(
         "views_m": v_mil,
         "pair_partner": pair_partner.strip(),
         "status": "pending",
-        "created_at": datetime.datetime.now().strftime("%d.%m.%Y %H:%M:%S")
+        "created_at": _now_str()
     }
     gv_pending_col.update_one({"season": season, "week": week, "user_id": int(user_id)}, {"$set": doc}, upsert=True)
     return {"ok": True, "pending": doc}
@@ -947,7 +951,7 @@ def review_gv_pending_entry(
             "clip_duration_sec": dur_s,
             "views_m": p_doc.get("views_m", 0),
             "pair_partner": p_doc.get("pair_partner", ""),
-            "approved_at": datetime.datetime.now().strftime("%d.%m.%Y %H:%M:%S")
+            "approved_at": _now_str()
         }
         gv_entries_col.update_one({"season": season, "week": week, "user_id": target_uid}, {"$set": approved_doc}, upsert=True)
         if final_audio_url or final_audio_file or final_doc_name:
@@ -961,7 +965,7 @@ def review_gv_pending_entry(
             "type": "approved",
             "title": "Başvurun Onaylandı 👑",
             "message": f"{approved_doc['flag']} {approved_doc['country']} — '{approved_doc['song']}' yarışma listesine eklendi.",
-            "timestamp": datetime.datetime.now().strftime("%d.%m.%Y %H:%M:%S")
+            "timestamp": _now_str()
         })
         return {"ok": True, "approved": True, "entry": approved_doc}
     else:
@@ -971,7 +975,7 @@ def review_gv_pending_entry(
             "type": "rejected",
             "title": "Başvurun Reddedildi ❌",
             "message": f"{p_doc.get('flag', '🏳️')} {p_doc.get('country', '')} — '{p_doc.get('song', '')}' başvurusu silindi. Sebep: {reason_txt}",
-            "timestamp": datetime.datetime.now().strftime("%d.%m.%Y %H:%M:%S")
+            "timestamp": _now_str()
         })
         return {"ok": True, "approved": False, "rejected_user_id": target_uid}
 
@@ -1026,7 +1030,7 @@ def submit_gv_ballot(season: int, week: int, voter_id: int, voter_username: str,
         "voter_flag": voter_flag or "🏳️",
         "voter_code": (voter_username or str(voter_id))[:8],
         "allocations": clean_alloc,
-        "updated_at": datetime.datetime.now().strftime("%d.%m.%Y %H:%M:%S")
+        "updated_at": _now_str()
     }
     gv_ballots_col.update_one({"season": season, "week": week, "voter_id": int(voter_id)}, {"$set": ballot_doc}, upsert=True)
     return {"ok": True, "ballot": ballot_doc}
@@ -1061,7 +1065,7 @@ def set_gv_host_access(target_user_id: int, can_manage: bool, granted_by: int):
             "user_id": int(target_user_id),
             "can_manage": bool(can_manage),
             "granted_by": int(granted_by),
-            "updated_at": datetime.datetime.now().strftime("%d.%m.%Y %H:%M:%S")
+            "updated_at": _now_str()
         }},
         upsert=True
     )
@@ -1090,7 +1094,7 @@ def apply_gv_penalty(target_user_id: int, mode: str, reason: str = ""):
             "permanent": True,
             "weeks_ban": 999,
             "reason": reason or "Gizlilik ihlali tekrarı: Kalıcı yarışma ve grup banı.",
-            "updated_at": datetime.datetime.now().strftime("%d.%m.%Y %H:%M:%S")
+            "updated_at": _now_str()
         }
         gv_bans_col.update_one({"user_id": uid}, {"$set": doc}, upsert=True)
         return doc
@@ -1100,7 +1104,7 @@ def apply_gv_penalty(target_user_id: int, mode: str, reason: str = ""):
         "permanent": False,
         "weeks_ban": 3,
         "reason": reason or "Seçim sızdırma cezası: 3 hafta yarışma banı.",
-        "updated_at": datetime.datetime.now().strftime("%d.%m.%Y %H:%M:%S")
+        "updated_at": _now_str()
     }
     gv_bans_col.update_one({"user_id": uid}, {"$set": doc}, upsert=True)
     return doc
@@ -1127,7 +1131,7 @@ def record_suspicious_ai_alert(user_id: int, chat_id: int, action_name: str, rea
             "reason": reason,
             "risk_score": computed_score,
             "ai_verdict": ai_verdict,
-            "timestamp": datetime.datetime.now().strftime("%d.%m.%Y %H:%M:%S"),
+            "timestamp": _now_str(),
             "dt": datetime.datetime.now()
         }
         suspicious_col.insert_one(doc)
@@ -1247,7 +1251,7 @@ def vote_event_db(event_id: int, user_id: int, username: str, choice: str):
                 "user_id": int(user_id),
                 "username": username,
                 "choice": choice,
-                "timestamp": datetime.datetime.now().strftime("%d.%m.%Y %H:%M:%S")
+                "timestamp": _now_str()
             }},
             upsert=True
         )
@@ -1272,7 +1276,7 @@ def register_bot_group(chat_id, title, photo_url=""):
     try:
         update_data = {
             "title": title,
-            "updated_at": datetime.datetime.now().strftime("%d.%m.%Y %H:%M:%S")
+            "updated_at": _now_str()
         }
         if photo_url:
             update_data["photo_url"] = photo_url
@@ -1300,7 +1304,7 @@ def get_group_title(chat_id):
 
 def log_action(chat_id, action_type, target_id, username, details):
     try:
-        now = datetime.datetime.now().strftime("%d.%m.%Y %H:%M:%S")
+        now = _now_str()
         group_name = get_group_title(chat_id)
         log_doc = {
             "chat_id": int(chat_id) if chat_id else 0,
