@@ -359,6 +359,7 @@ def ensure_season_initialized(season: int):
             "comments_open": False,
             "results_published": False,
             "grand_finale_triggered": False,
+            "reveal_usernames": False,
             "updated_at": datetime.datetime.now().strftime("%d.%m.%Y %H:%M:%S")
         })
     if gv_weeks_col.count_documents({"season": season}) < 25:
@@ -539,7 +540,7 @@ def update_gv_state(season: int, updates: dict):
     allowed = {
         "current_week", "paused", "max_views_million", "special_country_limit_million",
         "song_duration_sec", "submissions_open", "voting_open", "comments_open",
-        "results_published", "grand_finale_triggered"
+        "results_published", "grand_finale_triggered", "reveal_usernames"
     }
     clean = {k: v for k, v in updates.items() if k in allowed}
     if not clean:
