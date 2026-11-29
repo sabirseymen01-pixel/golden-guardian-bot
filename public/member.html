@@ -947,6 +947,13 @@
                 .replace(/"/g, "&quot;");
         }
 
+        function areUsernamesRevealed(dataObj = gvOverviewData) {
+            const st = (dataObj && dataObj.state) || {};
+            if (Boolean(st.reveal_usernames)) return true;
+            if (Boolean(st.results_published) || Boolean(st.grand_finale_triggered)) return true;
+            return false;
+        }
+
         let currentMemberPage = 0;
         let allMemberApps = [];
         let festivalAutoShown = false;
@@ -1566,7 +1573,7 @@
                 }).join('');
             }
 
-            renderScoreMatrixAndRanking(data.ranking || [], data.comments || []);
+            renderScoreMatrixAndRanking(data.ranking || [], data.comments || [], data);
 
             if (!selectedCalendarWeekNum) selectedCalendarWeekNum = Number(week);
             document.getElementById('gv25WeeksGrid').innerHTML = (data.weeks || []).map(w => {
@@ -1674,7 +1681,7 @@
             }
         }
 
-        function renderScoreMatrixAndRanking(ranking, comments = []) {
+        function renderScoreMatrixAndRanking(ranking, comments = [], dataObj = gvOverviewData) {
             const matrixEl = document.getElementById('gvMatrixContainer');
             const rankEl = document.getElementById('gvRankingContainer');
             if (!ranking.length) {
@@ -1682,6 +1689,7 @@
                 rankEl.innerHTML = `<div class="palace-muted">Sıralama bekleniyor...</div>`;
                 return;
             }
+            const showNames = areUsernamesRevealed(dataObj);
             const votersMap = {};
             ranking.forEach(row => Object.entries(row.votes_from || {}).forEach(([vid, vobj]) => { votersMap[vid] = vobj.flag || '🏳️'; }));
             const voterIds = Object.keys(votersMap);
@@ -1708,7 +1716,9 @@
                        </div>`
                     : `<div class="rank-notes-box">Henüz kullanıcı açıklaması veya yorum eklenmedi.</div>`;
 
-                const ownerTag = row.username ? `@${escapeHtml(row.username)}` : escapeHtml(row.full_name || '');
+                const ownerTag = showNames
+                    ? (row.username ? `@${escapeHtml(row.username)}` : escapeHtml(row.full_name || ''))
+                    : 'Gizli Yarışmacı';
                 return `
                     <div class="rank-card-block">
                         <div class="rank-row">
@@ -1812,8 +1822,9 @@
             spawnFireworkBurst(intensity);
             playMlSfx(isFirstPlace ? 'twelve' : 'tap');
 
-            const profileName = item.full_name || item.username || "Yarışmacı";
-            const handleText = item.username ? `@${item.username}` : `ID: ${item.user_id || ""}`;
+            const showNames = areUsernamesRevealed(gvOverviewData) || Boolean(gvOverviewData?.state?.grand_finale_triggered);
+            const profileName = showNames ? (item.full_name || item.username || "Yarışmacı") : "Gizli Yarışmacı";
+            const handleText = showNames ? (item.username ? `@${item.username}` : `ID: ${item.user_id || ""}`) : "Sonuç Açıklanırken Açılır";
             const startSec = Math.max(0, Number(item.clip_start_sec || 0));
             const durSec = Math.max(1, Number(item.clip_duration_sec || 20));
 
