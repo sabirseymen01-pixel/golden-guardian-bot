@@ -538,6 +538,10 @@
                         <option value="true">Akış: DURAKLATILDI</option>
                     </select>
                 </div>
+                <select id="stRevealUsernames">
+                    <option value="false">👤 Yarışmacı Kullanıcı Adları: GİZLİ (Sürpriz)</option>
+                    <option value="true">👤 Yarışmacı Kullanıcı Adları: AÇIK (Görünür)</option>
+                </select>
                 <button class="gold-btn" onclick="saveGvStudioState(this)">Ayarları Mühürle 💾</button>
                 <button class="gold-btn" style="background:linear-gradient(135deg,#ff4757,#ffd166); color:#120b02;" onclick="triggerFinaleBtn(this)">
                     🎆 BİTİR • OYLARI TOPLA & ŞENLİK FİNALİNİ BAŞLAT
@@ -969,6 +973,7 @@
             document.getElementById('stVotingOpen').value = String(Boolean(st.voting_open));
             document.getElementById('stCommentsOpen').value = String(Boolean(st.comments_open));
             document.getElementById('stPausedSelect').value = String(Boolean(st.paused));
+            document.getElementById('stRevealUsernames').value = String(Boolean(st.reveal_usernames));
 
             const pendingList = studioDataCache.pending_entries || [];
             document.getElementById('stPendingCardsContainer').innerHTML = pendingList.map(p => `
@@ -1392,7 +1397,8 @@
                     submissions_open: document.getElementById('stSubmissionsOpen').value === 'true',
                     voting_open: document.getElementById('stVotingOpen').value === 'true',
                     comments_open: document.getElementById('stCommentsOpen').value === 'true',
-                    paused: document.getElementById('stPausedSelect').value === 'true'
+                    paused: document.getElementById('stPausedSelect').value === 'true',
+                    reveal_usernames: document.getElementById('stRevealUsernames').value === 'true'
                 };
                 const res = await fetch('/api/goldenvision/studio/state', {
                     method: 'POST', headers: { 'Content-Type': 'application/json' },
