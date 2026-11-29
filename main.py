@@ -608,13 +608,15 @@ async def api_gv_studio_delete_song(request: Request):
         removed_audio = res.get("removed_audio_filename") or ""
         audio_deleted = False
         if removed_audio:
-            full_path = _resolve_audio_file_path(removed_audio)
-            if full_path and os.path.isfile(full_path):
-                try:
-                    os.remove(full_path)
-                    audio_deleted = True
-                except Exception:
-                    audio_deleted = False
+            safe_n = _safe_audio_filename(removed_audio)
+            for d in [GV_AUDIO_DIR, os.path.join(BASE_DIR, "public", "gv_audio"), "/tmp/gv_audio"]:
+                cand = os.path.abspath(os.path.join(os.path.abspath(d), safe_n))
+                if cand.startswith(os.path.abspath(d)) and os.path.isfile(cand):
+                    try:
+                        os.remove(cand)
+                        audio_deleted = True
+                    except Exception:
+                        pass
 
         report = {
             "season": season,
@@ -657,12 +659,14 @@ async def api_gv_studio_clear_week_songs(request: Request):
     for fname in result.get("removed_files", []):
         if not fname:
             continue
-        full_path = _resolve_audio_file_path(fname)
-        if full_path and os.path.exists(full_path):
-            try:
-                os.remove(full_path)
-            except Exception:
-                pass
+        safe_n = _safe_audio_filename(fname)
+        for d in [GV_AUDIO_DIR, os.path.join(BASE_DIR, "public", "gv_audio"), "/tmp/gv_audio"]:
+            cand = os.path.abspath(os.path.join(os.path.abspath(d), safe_n))
+            if cand.startswith(os.path.abspath(d)) and os.path.exists(cand):
+                try:
+                    os.remove(cand)
+                except Exception:
+                    pass
 
     database.log_action(
         0,
