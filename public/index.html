@@ -432,8 +432,10 @@
                 <input type="text" id="stRejectReasonInput" placeholder="Red sebebi (Reddet butonuna basınca üyeye iletilir)">
                 <div id="stPendingCardsContainer" style="display:flex; flex-direction:column; gap:8px;"></div>
                 <div id="stSongActionReport" class="studio-report-box"></div>
-                <div style="font-size:8px; color:var(--gold-light); font-weight:900; margin-top:6px;">Onaylanan Yarışan Liste (Bayrak & MP3 / Kesit Ayarı Açık)</div>
+                <div style="font-size:8px; color:var(--gold-light); font-weight:900; margin-top:6px;">Onaylanan Yarışan Liste (Bayrak • Tam Şarkı & Final Kesit Ayarı)</div>
                 <div id="stApprovedListContainer" style="display:flex; flex-direction:column; gap:8px;"></div>
+                <div style="font-size:8px; color:var(--gold-light); font-weight:900; margin-top:6px;">💬 Açık Yorum Haftası — Yayınlanan Yorumlar</div>
+                <div id="stOpenCommentsPreview" style="display:flex; flex-direction:column; gap:5px;"></div>
             </div>
 
             <div id="studio-tab-kontrol" class="modal-tab-content">
@@ -458,8 +460,8 @@
                 </div>
                 <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px;">
                     <select id="stCommentsOpen">
-                        <option value="false">Yorum İzni: KAPALI</option>
-                        <option value="true">Yorum İzni: AÇIK</option>
+                        <option value="false">Açık Yorum Haftası: KAPALI</option>
+                        <option value="true">Açık Yorum Haftası: AÇIK</option>
                     </select>
                     <select id="stPausedSelect">
                         <option value="false">Akış: AKTİF</option>
@@ -492,14 +494,14 @@
                     <option value="ÖZEL HAFTA">ÖZEL HAFTA (Konsept / Saygı)</option>
                     <option value="SECOND CHANCE">SECOND CHANCE</option>
                 </select>
-                <input type="text" id="stEditConcept" placeholder="Konsept / Saygı Haftası">
+                <input type="text" id="stEditConcept" placeholder="Hafta Adı / Konsept (Örn: Madonna Haftası)">
                 <textarea id="stEditRuleNote" rows="2" placeholder="Hafta kural notu..."></textarea>
                 <select id="stEditNoViewLimit">
                     <option value="false">İzlenme Sınırı: Aktif (75M / ABD-TR 50M)</option>
                     <option value="true">İzlenme Sınırı: Sınırsız</option>
                 </select>
                 <button class="gold-btn" onclick="saveGvWeekEdit(this)">Hafta Konseptini Güncelle ✨</button>
-                <div id="stWeeksOverviewList" style="display:flex; flex-direction:column; gap:4px; max-height:170px; overflow-y:auto;"></div>
+                <div id="stWeeksOverviewList" style="display:flex; flex-direction:column; gap:4px; max-height:190px; overflow-y:auto;"></div>
             </div>
 
             <div id="studio-tab-yetki" class="modal-tab-content">
@@ -833,6 +835,19 @@
             } catch (e) {}
         }
 
+        function formatStudioWeekTitle(wk) {
+            if (!wk) return '';
+            const concept = String(wk.concept || '').trim();
+            const wtype = String(wk.week_type || '').trim();
+            if (wtype.toUpperCase().includes('ÖZEL') && concept && !concept.toLowerCase().startsWith('özel konsept')) {
+                return concept;
+            }
+            if (concept && wtype === 'NORMAL HAFTA') {
+                return concept;
+            }
+            return wtype || concept || '';
+        }
+
         async function openGvStudio() {
             if (!canGvStudio) {
                 alert("⛔ GOLDENVISION YT Masasına erişim yetkiniz yok! Kurucu (Founder) tarafından yetki açılmalıdır.");
@@ -854,15 +869,21 @@
             const s = studioDataCache.season || 3;
             const w = studioDataCache.current_week || 1;
             const st = studioDataCache.state || {};
+            const activeWeekLabel = formatStudioWeekTitle(studioDataCache.active_week);
             document.getElementById('gvStudioHeader').innerText = `👑 GOLDENVISION YT MASASI • SEZON ${s}`;
             document.getElementById('gvStudioSummary').innerText =
-                `Sezon ${s} • Hafta ${w} (${studioDataCache.active_week?.week_type || ''}) • Onay Bekleyen: ${studioDataCache.pending_entries?.length || 0} • Onaylı: ${studioDataCache.entries?.length || 0}`;
+                `Sezon ${s} • Hafta ${w} (${activeWeekLabel}) • Onay Bekleyen: ${studioDataCache.pending_entries?.length || 0} • Onaylı: ${studioDataCache.entries?.length || 0}`;
 
-            const opts = Array.from({length: 25}, (_, i) => i + 1).map(num => `<option value="${num}">Hafta ${num}</option>`).join('');
+            const prevEditWeek = document.getElementById('stEditWeekNum').value;
+            const opts = Array.from({length: 25}, (_, i) => i + 1).map(num => {
+                const wObj = (studioDataCache.weeks || []).find(x => Number(x.week) === num);
+                const lbl = formatStudioWeekTitle(wObj);
+                return `<option value="${num}">Hafta ${num}${lbl ? ` • ${lbl}` : ''}</option>`;
+            }).join('');
             document.getElementById('stWeekSelect').innerHTML = opts;
             document.getElementById('stEditWeekNum').innerHTML = opts;
             document.getElementById('stWeekSelect').value = String(w);
-            if (!document.getElementById('stEditWeekNum').value) document.getElementById('stEditWeekNum').value = String(w);
+            document.getElementById('stEditWeekNum').value = prevEditWeek || String(w);
 
             document.getElementById('stDurationInput').value = st.song_duration_sec || 120;
             document.getElementById('stGenLimitInput').value = st.max_views_million || 75;
@@ -882,7 +903,7 @@
                     <div>Üye: @${p.username || p.user_id} (ID: ${p.user_id}) • İzlenme: <b>${p.views_m} Milyon</b></div>
                     <div>Şarkı Linki: ${p.song_url ? `<a href="${p.song_url}" target="_blank" style="color:#ffd166;">${p.song_url}</a>` : 'Yok'}</div>
                     <div class="media-box">
-                        <div style="font-size:7.5px; color:var(--gold-light); font-weight:800;">🎵 Opsiyonel MP3 / Doküman & Final Kesit Süresi (Max 15 MB)</div>
+                        <div style="font-size:7.5px; color:var(--gold-light); font-weight:800;">🎵 MP3 (Listede Tam Çalar) & Final Kısa Kesit Süresi (Max 15 MB)</div>
                         <div style="display:flex; align-items:center; gap:6px;">
                             <button type="button" class="gold-btn" style="width:auto; padding:7px 10px; font-size:7.5px; touch-action:auto;" onclick="triggerMp3Picker('pendingMp3_${p.pending_id}')">
                                 📁 MP3 Seç
@@ -894,8 +915,8 @@
                         <input type="file" id="pendingMp3_${p.pending_id}" accept="audio/*,.mp3" style="display:none; touch-action:auto;" onchange="onMp3FilePicked(this, 'pendingMp3Name_${p.pending_id}')">
                         <input type="text" id="pendingDoc_${p.pending_id}" placeholder="Doküman / Not adı (opsiyonel)" value="${p.doc_name || ''}" style="margin-bottom:0; padding:7px 9px;">
                         <div class="media-grid-3">
-                            <input type="number" id="pendingStart_${p.pending_id}" placeholder="Başlangıç sn" value="${p.clip_start_sec || 0}" style="margin-bottom:0; padding:7px 9px;">
-                            <input type="number" id="pendingDurVal_${p.pending_id}" placeholder="Kesit süresi" value="${p.clip_duration_sec || 20}" style="margin-bottom:0; padding:7px 9px;">
+                            <input type="number" id="pendingStart_${p.pending_id}" placeholder="Final başlangıç sn" value="${p.clip_start_sec || 0}" style="margin-bottom:0; padding:7px 9px;">
+                            <input type="number" id="pendingDurVal_${p.pending_id}" placeholder="Final kesit (sn)" value="${p.clip_duration_sec || 20}" style="margin-bottom:0; padding:7px 9px;">
                             <select id="pendingDurUnit_${p.pending_id}" style="margin-bottom:0; padding:7px 6px;">
                                 <option value="sec">Saniye</option>
                                 <option value="min">Dakika</option>
@@ -918,7 +939,7 @@
                         <div style="flex:1;"><b>${e.country} — ${e.song} (${e.artist})</b></div>
                         <button class="gold-btn" style="width:auto; padding:6px 10px; font-size:7.5px;" onclick="updateEntryFlag(${e.entry_id}, this)">Bayrak Kaydet</button>
                     </div>
-                    <span>@${e.username || e.user_id} • ${e.views_m}M • MP3: ${e.audio_url ? '✅ Yüklü' : 'Yok'} • Kesit: ${e.clip_start_sec || 0}sn / ${e.clip_duration_sec || 20}sn</span>
+                    <span>@${e.username || e.user_id} • ${e.views_m}M • MP3: ${e.audio_url ? '✅ Yüklü (Listede Tam)' : 'Yok'} • Final Kesit: ${e.clip_start_sec || 0}sn / ${e.clip_duration_sec || 20}sn</span>
                     <div class="media-box">
                         <div style="display:flex; align-items:center; gap:6px;">
                             <button type="button" class="gold-btn" style="width:auto; padding:7px 10px; font-size:7.5px; touch-action:auto;" onclick="triggerMp3Picker('approvedMp3_${e.entry_id}')">
@@ -931,17 +952,26 @@
                         <input type="file" id="approvedMp3_${e.entry_id}" accept="audio/*,.mp3" style="display:none; touch-action:auto;" onchange="onMp3FilePicked(this, 'approvedMp3Name_${e.entry_id}')">
                         <input type="text" id="approvedDoc_${e.entry_id}" placeholder="Doküman adı (opsiyonel)" value="${e.doc_name || ''}" style="margin-bottom:0; padding:7px 9px;">
                         <div class="media-grid-3">
-                            <input type="number" id="approvedStart_${e.entry_id}" placeholder="Başlangıç sn" value="${e.clip_start_sec || 0}" style="margin-bottom:0; padding:7px 9px;">
-                            <input type="number" id="approvedDurVal_${e.entry_id}" placeholder="Kesit süresi" value="${e.clip_duration_sec || 20}" style="margin-bottom:0; padding:7px 9px;">
+                            <input type="number" id="approvedStart_${e.entry_id}" placeholder="Final başlangıç sn" value="${e.clip_start_sec || 0}" style="margin-bottom:0; padding:7px 9px;">
+                            <input type="number" id="approvedDurVal_${e.entry_id}" placeholder="Final kesit (sn)" value="${e.clip_duration_sec || 20}" style="margin-bottom:0; padding:7px 9px;">
                             <select id="approvedDurUnit_${e.entry_id}" style="margin-bottom:0; padding:7px 6px;">
                                 <option value="sec">Saniye</option>
                                 <option value="min">Dakika</option>
                             </select>
                         </div>
-                        <button class="gold-btn" style="padding:7px 10px; font-size:7.5px;" onclick="saveApprovedMedia(${e.entry_id}, this)">MP3 & Kesit Süresini Kaydet 🎵</button>
+                        <button class="gold-btn" style="padding:7px 10px; font-size:7.5px;" onclick="saveApprovedMedia(${e.entry_id}, this)">MP3 & Final Kesitini Kaydet 🎵</button>
                     </div>
                 </div>
             `).join('') || `<div class="log-item" style="cursor:default;">Henüz onaylanmış şarkı yok.</div>`;
+
+            const entryMap = {};
+            approvedList.forEach(e => { entryMap[Number(e.entry_id)] = e; });
+            const openComments = studioDataCache.comments || [];
+            document.getElementById('stOpenCommentsPreview').innerHTML = openComments.map(c => {
+                const t = entryMap[Number(c.entry_id)];
+                const cBadge = t ? `${t.flag || '🏳️'} ${t.country}` : '🏳️ Genel';
+                return `<div class="log-item" style="cursor:default;"><b>${cBadge} • @${c.username} (${c.timestamp || ''})</b><span>${c.text}</span></div>`;
+            }).join('') || `<div class="log-item" style="cursor:default;">Henüz açık yorum yok.</div>`;
 
             loadWeekFormFromCache();
         }
@@ -1086,7 +1116,7 @@
                 const d = await uploadMediaForm({ entryId, fileInput, docName, startSec, durVal, durUnit });
                 if (d.success) {
                     playStaffSfx('ok');
-                    showToast("✔ DB Kaydedildi: MP3 & Kesit Ayarı Güncellendi!");
+                    showToast("✔ DB Kaydedildi: MP3 & Final Kesiti Güncellendi!");
                     await refreshGvStudio();
                 } else {
                     alert(d.error || "Medya kaydedilemedi!");
@@ -1225,6 +1255,15 @@
             }
         }
 
+        function pickWeekToEdit(weekNum) {
+            const sel = document.getElementById('stEditWeekNum');
+            if (sel) {
+                sel.value = String(weekNum);
+                loadWeekFormFromCache();
+                playStaffSfx('tap');
+            }
+        }
+
         function loadWeekFormFromCache() {
             if (!studioDataCache) return;
             const wNum = Number(document.getElementById('stEditWeekNum').value || 1);
@@ -1234,9 +1273,10 @@
             document.getElementById('stEditRuleNote').value = wk.rule_note || '';
             document.getElementById('stEditNoViewLimit').value = String(Boolean(wk.no_view_limit));
 
-            document.getElementById('stWeeksOverviewList').innerHTML = (studioDataCache.weeks || []).map(x =>
-                `<div class="log-item" style="cursor:default;"><b style="color:var(--gold-light);">H${x.week}</b><span>[${x.week_type}] — ${x.concept || ''} ${x.no_view_limit ? '• Sınırsız İzlenme' : ''}</span></div>`
-            ).join('');
+            document.getElementById('stWeeksOverviewList').innerHTML = (studioDataCache.weeks || []).map(x => {
+                const displayTitle = formatStudioWeekTitle(x);
+                return `<div class="log-item" onclick="pickWeekToEdit(${x.week})"><b style="color:var(--gold-light);">H${x.week} • ${displayTitle}</b><span>[${x.week_type}] ${x.concept ? `— ${x.concept}` : ''} ${x.no_view_limit ? '• Sınırsız İzlenme' : ''}</span></div>`;
+            }).join('');
         }
 
         async function saveGvStudioState(btn) {
@@ -1294,9 +1334,10 @@
             try {
                 const season = studioDataCache?.season || 3;
                 const week = Number(document.getElementById('stEditWeekNum').value || 1);
+                const conceptVal = document.getElementById('stEditConcept').value.trim();
                 const updates = {
                     week_type: document.getElementById('stEditWeekType').value,
-                    concept: document.getElementById('stEditConcept').value.trim(),
+                    concept: conceptVal,
                     rule_note: document.getElementById('stEditRuleNote').value.trim(),
                     no_view_limit: document.getElementById('stEditNoViewLimit').value === 'true'
                 };
@@ -1307,7 +1348,7 @@
                 const d = await res.json();
                 if (d.success) {
                     playStaffSfx('ok');
-                    showToast(`✔ DB Kaydedildi: Hafta ${week} Güncellendi!`);
+                    showToast(`✔ DB Kaydedildi: Hafta ${week} (${conceptVal || updates.week_type}) Güncellendi!`);
                     await refreshGvStudio();
                 }
             } finally {
