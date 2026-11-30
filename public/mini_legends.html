@@ -93,7 +93,6 @@
       font-weight: 700;
     }
 
-    /* ÜST HUD */
     .top-hud {
       min-height: 48px;
       height: auto;
@@ -233,7 +232,6 @@
       border: 1px solid #fff;
     }
 
-    /* ANA ARENA: SOL KAHRAMAN | MERKEZ TEK KUTU | SAĞ KAHRAMAN */
     .main-arena {
       flex: 1;
       display: grid;
@@ -324,7 +322,6 @@
     }
     .mini-btn:hover { background: var(--gold); color: #071226; }
 
-    /* MERKEZ SAHNE & TEK MERKEZ KUTU */
     .realm-map {
       position: relative;
       display: flex;
@@ -410,7 +407,6 @@
       transition: width 0.35s ease;
     }
 
-    /* TEK MERKEZ KUTU (AKTİF KAHRAMAN + SOKET + OYUN SONU) */
     .center-single-box {
       position: relative;
       z-index: 7;
@@ -831,7 +827,7 @@
     </div>
   </header>
 
-  <!-- ANA ARENA: SOL KAHRAMAN | MERKEZ TEK KUTU | SAĞ KAHRAMAN -->
+  <!-- ANA ARENA -->
   <main class="main-arena">
     <!-- SOL KAHRAMAN -->
     <section class="left-hero-stage" id="left-hero-stage">
@@ -839,7 +835,7 @@
         <div class="char-role-tag" id="left-tag">GÜNDÜZ • ŞAFAK SİPERİ</div>
         <div class="char-name-row">
           <h3 id="left-name">Muhafız Galadriel</h3>
-          <span class="status-pill" id="left-status">BEKLEME</span>
+          <span class="status-pill" id="left-status">SEN</span>
         </div>
       </div>
 
@@ -849,7 +845,7 @@
 
       <div class="char-select-bar">
         <button class="mini-btn" onclick="onArenaSkillOrVoice('left')">🔊 Mim Ses</button>
-        <button class="mini-btn" onclick="cycleSideHero('Gündüz')">🔄 Hero</button>
+        <button class="mini-btn" onclick="cycleSideHero('left')">🔄 Hero</button>
       </div>
     </section>
 
@@ -873,7 +869,7 @@
         <span style="color:var(--purple-glow); font-weight:800;" id="night-power-label">🌙 50</span>
       </div>
 
-      <!-- TEK MERKEZ KUTU: SIRA KİMDEYSE KAHRAMANI & SOKETİ BURADA; OYUN BİTİNCE SONUÇLAR BURADA -->
+      <!-- TEK MERKEZ KUTU: SIRADAKİ KAHRAMAN + KULLANILAN SOKET / YETENEK -->
       <div class="center-single-box" id="center-single-box">
         <div class="center-box-top">
           <span id="center-box-mode-tag">🎯 MERKEZ SAHNE KUTUSU</span>
@@ -885,11 +881,11 @@
             <div class="center-hero-avatar" id="center-active-avatar"></div>
             <div class="center-hero-meta">
               <div class="center-hero-title" id="center-active-hero-name">Muhafız Galadriel</div>
-              <div class="center-hero-actor" id="center-active-player-handle">Anonim Sahne • Şafak Vakti Hesabı</div>
+              <div class="center-hero-actor" id="center-active-player-handle">Sıra Bekleniyor</div>
             </div>
           </div>
           <div class="center-socket-banner" id="center-socket-banner">
-            Soket: Henüz soket basılmadı • Sağ paneldeki yetenek soketine basarak hamle yap.
+            Kullanılan Yetenek: Henüz soket basılmadı. Sağ paneldeki soketten yetenek seç.
           </div>
         </div>
 
@@ -906,19 +902,19 @@
         <div class="voice-wave"><span></span><span></span><span></span></div>
         <div class="subtitle-text">
           <span class="subtitle-speaker gold-lettering" id="sub-speaker">YÖNLENDİRME:</span>
-          <span class="gold-foil-quote" id="sub-content">Adım 1: LOBBY butonuna tıkla • Adım 2: 4 tur konseptinden birini seç, Katıl ve Hazır ver • Adım 3: START ile başla.</span>
+          <span class="gold-foil-quote" id="sub-content">Adım 1: LOBBY butonuna tıkla. Adım 2: Tur konseptini seç, katıl ve hazır ver. Adım 3: START ile başla.</span>
         </div>
       </div>
     </section>
 
-    <!-- SAĞ KAHRAMAN & SOKETLER -->
+    <!-- SAĞ KAHRAMAN & SOKETLER (SOKET SEÇİM YERİ BURADA KALIR) -->
     <section class="char-panel" id="right-char-panel">
       <div>
         <div class="char-header">
           <div class="char-role-tag" id="right-tag" style="color: var(--purple-glow);">GECE • KOZMİK TUTULMA</div>
           <div class="char-name-row">
             <h3 id="right-name">Tanrıça Sabrina</h3>
-            <span class="status-pill night-tag" id="right-status">PUSUDA</span>
+            <span class="status-pill night-tag" id="right-status">SIRA</span>
           </div>
         </div>
         <div class="char-portrait-banner">
@@ -931,12 +927,11 @@
 
       <div class="char-select-bar">
         <button class="mini-btn" onclick="onArenaSkillOrVoice('right')">🔊 Mim Ses</button>
-        <button class="mini-btn" onclick="cycleSideHero('Gece')">🔄 Hero</button>
+        <button class="mini-btn" onclick="cycleSideHero('right')">🔄 Hero</button>
       </div>
     </section>
   </main>
 
-  <!-- ALT NAVİGASYON BAR -->
   <footer class="bottom-hud">
     <button class="nav-tab active" onclick="switchTab(this)">🃏 ÇEKİRDEK KART</button>
     <button class="nav-tab" onclick="openModal('roles-modal')">🎭 Legends Hero</button>
@@ -1023,9 +1018,9 @@
       </div>
       <div class="modal-body">
         <h4 style="color:var(--gold);">1. 4 Tur Konsepti &amp; Şafak Vakti</h4>
-        <p>Lobide 3, 5, 7 veya 9 turluk konsept seçilir. Her 2 tur 1 Şafak Vakti ilerletir ve oyun süresi tur sayısına göre hesaplanır.</p>
-        <h4 style="color:var(--blue-glow);">2. Oyun İçi Anonimlik &amp; Merkez Kutu</h4>
-        <p>Oyun sırasında kullanıcı adları gizlidir; sıra kimdeyse kahramanı merkez kutuda görünür ve hangi soketi kullandığı açıkça belirtilir.</p>
+        <p>Lobide 3, 5, 7 veya 9 turluk konsept seçilir. Her 2 tur 1 Şafak Vakti ilerletir.</p>
+        <h4 style="color:var(--blue-glow);">2. Sıra ve Kullanılan Yetenek</h4>
+        <p>Soket seçimi sağ panelde yapılır; sıra kimdeyse kahramanı ve kullandığı soket yeteneği merkez kutuda belirtilir.</p>
         <h4 style="color:var(--purple-glow);">3. Oyun Sonu</h4>
         <p>Seçilen tur tamamlandığında veya <strong>MAÇI BİTİR</strong> dendiğinde merkez kutuda kazananlar, kaybedenler ve sıralama kullanıcı adlarıyla açıklanır.</p>
       </div>
@@ -1094,7 +1089,7 @@
       {
         id: 'galadriel', name: 'Muhafız Galadriel', gender: 'female', group: 'Gündüz', emoji: '🛡️', color: '#f5c451', badge: 'ŞAFAK SİPERİ',
         quote: 'Işığım sönmeden bu kalenin tek bir taşına bile dokunamazsınız.',
-        ulti: { name: 'Şafak Siperi (Ulti)', socketId: 'galadriel_ulti', itemName: 'Şafak Aegis Mührü', itemTag: 'SOKET ULTİ • +16 GÜNDÜZ', desc: 'Şafak ilerledikçe gündüz tarafının savunma gücünü mühürler.', effectType: 'dawn_aegis', delta: 16 },
+        ulti: { name: 'Şafak Siperi', socketId: 'galadriel_ulti', itemName: 'Şafak Aegis Mührü', itemTag: 'ULTİ • +16 GÜNDÜZ', desc: 'Şafak ilerledikçe gündüz tarafının savunma gücünü mühürler.', effectType: 'dawn_aegis', delta: 16 },
         passives: [
           { name: 'Kutsal Kalkan', socketId: 'galadriel_p1', itemName: 'Gümüş Rün Kalkanı', itemTag: 'SOKET 1 • +8 GÜNDÜZ', desc: 'Gündüz tarafının savunma gücünü artırır.', delta: 8 },
           { name: 'Adalet Mührü', socketId: 'galadriel_p2', itemName: 'Denge Terazisi İtemi', itemTag: 'SOKET 2 • +7 GÜNDÜZ', desc: 'Taraf dengesini gündüz lehine güçlendirir.', delta: 7 }
@@ -1103,7 +1098,7 @@
       {
         id: 'helen', name: 'Stratejist Helen', gender: 'female', group: 'Gündüz', emoji: '👑', color: '#fbbf24', badge: 'ALTIN KONSEY',
         quote: 'Akıl ve zarafet kılıçtan keskindir, bu masanın kaderini ben çizerim.',
-        ulti: { name: 'Altın Konsey (Ulti)', socketId: 'helen_ulti', itemName: 'Hükümdar Mührü', itemTag: 'SOKET ULTİ • +15 GÜNDÜZ', desc: 'Toplu hamlelerde oylama etkisini artırır.', effectType: 'council_boost', delta: 15 },
+        ulti: { name: 'Altın Konsey', socketId: 'helen_ulti', itemName: 'Hükümdar Mührü', itemTag: 'ULTİ • +15 GÜNDÜZ', desc: 'Toplu hamlelerde oylama etkisini artırır.', effectType: 'council_boost', delta: 15 },
         passives: [
           { name: 'Stratejik Deha', socketId: 'helen_p1', itemName: 'Taktik Ferman İtemi', itemTag: 'SOKET 1 • +8 GÜNDÜZ', desc: 'Toplu hamle koordinasyonu sağlar.', delta: 8 },
           { name: 'Diplomatik Hamle', socketId: 'helen_p2', itemName: 'Mütareke Mühürü', itemTag: 'SOKET 2 • +6 GÜNDÜZ', desc: 'Baskıyı azaltıp gündüz puanı kazandırır.', delta: 6 }
@@ -1112,7 +1107,7 @@
       {
         id: 'estes', name: 'Şifacı Estes', gender: 'male', group: 'Gündüz', emoji: '🌿', color: '#34d399', badge: 'AY PINARI',
         quote: 'Ay ışığının şefkati en derin yaraları bile yeniden hayata döndürür.',
-        ulti: { name: 'Yaşam Pınarı (Ulti)', socketId: 'estes_ulti', itemName: 'Zümrüt Pınar İksiri', itemTag: 'SOKET ULTİ • +14 GÜNDÜZ', desc: 'Zayıflayan tarafı yeniden güçlendirir.', effectType: 'spring_revive', delta: 14 },
+        ulti: { name: 'Yaşam Pınarı', socketId: 'estes_ulti', itemName: 'Zümrüt Pınar İksiri', itemTag: 'ULTİ • +14 GÜNDÜZ', desc: 'Zayıflayan tarafı yeniden güçlendirir.', effectType: 'spring_revive', delta: 14 },
         passives: [
           { name: 'Işık Şifası', socketId: 'estes_p1', itemName: 'Şifa Yaprağı İtemi', itemTag: 'SOKET 1 • +7 GÜNDÜZ', desc: 'Gündüz dayanıklılığını yeniler.', delta: 7 },
           { name: 'Kutsal Bağ', socketId: 'estes_p2', itemName: 'Uyum Kristali', itemTag: 'SOKET 2 • +6 GÜNDÜZ', desc: 'Taraf uyumunu güçlendirir.', delta: 6 }
@@ -1121,7 +1116,7 @@
       {
         id: 'sabrina', name: 'Tanrıça Sabrina', gender: 'female', group: 'Gece', emoji: '⏳', color: '#c084fc', badge: 'KOZMİK TUTULMA',
         quote: 'Zaman benim emrimde akar, geçmişi siler ve geleceği yeniden yazarım.',
-        ulti: { name: 'Kozmik Tutulma (Ulti)', socketId: 'sabrina_ulti', itemName: 'Kozmik Tutulma Küresi', itemTag: 'SOKET ULTİ • +16 GECE', desc: 'Gökyüzü olayını tetikler ve gece gücünü artırır.', effectType: 'sabrina_cosmic', delta: -16 },
+        ulti: { name: 'Kozmik Tutulma', socketId: 'sabrina_ulti', itemName: 'Kozmik Tutulma Küresi', itemTag: 'ULTİ • +16 GECE', desc: 'Gökyüzü olayını tetikler ve gece gücünü artırır.', effectType: 'sabrina_cosmic', delta: -16 },
         passives: [
           { name: 'Zamanı Bükme', socketId: 'sabrina_p1', itemName: 'Astral Akrep İtemi', itemTag: 'SOKET 1 • +8 GECE', desc: 'Gece baskısını artırır.', delta: -8 },
           { name: 'Kader Döngüsü', socketId: 'sabrina_p2', itemName: 'Kader Çarkı', itemTag: 'SOKET 2 • +7 GECE', desc: 'Gece hamle etkisini güçlendirir.', delta: -7 }
@@ -1130,7 +1125,7 @@
       {
         id: 'eudora', name: 'Büyücü Eudora', gender: 'female', group: 'Gece', emoji: '⚡', color: '#38bdf8', badge: 'FIRTINA KAHİNİ',
         quote: 'Gökyüzünün gazabı ve kadim yıldırım parmaklarımın ucunda.',
-        ulti: { name: 'Fırtına Kırılımı (Ulti)', socketId: 'eudora_ulti', itemName: 'Yıldırım Çekirdeği', itemTag: 'SOKET ULTİ • +15 GECE', desc: 'Karşı tarafın dengesini sarsar.', effectType: 'storm_shift', delta: -15 },
+        ulti: { name: 'Fırtına Kırılımı', socketId: 'eudora_ulti', itemName: 'Yıldırım Çekirdeği', itemTag: 'ULTİ • +15 GECE', desc: 'Karşı tarafın dengesini sarsar.', effectType: 'storm_shift', delta: -15 },
         passives: [
           { name: 'Arkane Patlaması', socketId: 'eudora_p1', itemName: 'Arkane Kristali', itemTag: 'SOKET 1 • +8 GECE', desc: 'Gece enerjisini yükseltir.', delta: -8 },
           { name: 'Yıldırım Zinciri', socketId: 'eudora_p2', itemName: 'Voltaj İletkeni', itemTag: 'SOKET 2 • +7 GECE', desc: 'Gece saldırı zinciri kurar.', delta: -7 }
@@ -1139,7 +1134,7 @@
       {
         id: 'alkarisi', name: 'Alkarısı', gender: 'female', group: 'Gece', emoji: '👹', color: '#fb7185', badge: 'KIZIL GÖLGE',
         quote: 'Gecenin en derin gölgesinden geldim, nefesinizi kesmeye hazırım.',
-        ulti: { name: 'Kabus Çöküşü (Ulti)', socketId: 'alkarisi_ulti', itemName: 'Kızıl Karabasan İtemi', itemTag: 'SOKET ULTİ • +16 GECE', desc: 'Gece baskısını en üst seviyeye çıkarır.', effectType: 'nightmare_tide', delta: -16 },
+        ulti: { name: 'Kabus Çöküşü', socketId: 'alkarisi_ulti', itemName: 'Kızıl Karabasan İtemi', itemTag: 'ULTİ • +16 GECE', desc: 'Gece baskısını en üst seviyeye çıkarır.', effectType: 'nightmare_tide', delta: -16 },
         passives: [
           { name: 'Gece Karabasanı', socketId: 'alkarisi_p1', itemName: 'Gölge Dumanı İtemi', itemTag: 'SOKET 1 • +8 GECE', desc: 'Gece etkisini derinleştirir.', delta: -8 },
           { name: 'Kızıl Fısıltı', socketId: 'alkarisi_p2', itemName: 'Kızıl Tılsım', itemTag: 'SOKET 2 • +7 GECE', desc: 'Gece hamlesine bonus ekler.', delta: -7 }
@@ -1154,7 +1149,7 @@
       9: '9 Tur Kadim Efsane'
     };
 
-    const STATE_KEY = 'mini_legends_state_v8';
+    const STATE_KEY = 'mini_legends_state_v10';
     const CLOUD_KEY = 'mini_legends_cloud_v1';
     const FOUNDER_ID = '8245373459';
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
@@ -1267,8 +1262,10 @@
         dayPower: 50,
         nightPower: 50,
         socketCooldowns: { ulti: 0, p1: 0, p2: 0 },
-        lastSocketInfo: 'Henüz soket basılmadı • Sağ paneldeki yetenek soketine basarak hamle yap.',
-        lastActionSummary: 'Adım 1: LOBBY butonuna tıkla • Adım 2: Tur konseptini seç, Katıl ve Hazır ver • Adım 3: START ile başla.',
+        lastUsedHeroName: '',
+        lastUsedSkillName: '',
+        lastSocketInfo: 'Kullanılan Yetenek: Henüz soket basılmadı. Sağ paneldeki soketten yetenek seç.',
+        lastActionSummary: 'Adım 1: LOBBY butonuna tıkla. Adım 2: Tur konseptini seç, katıl ve hazır ver. Adım 3: START ile başla.',
         lobbyMembers: []
       };
       try {
@@ -1328,26 +1325,18 @@
       }
     }
 
-    function playFallbackTone(tone = 'magic') {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.type = tone === 'ulti' ? 'sawtooth' : 'triangle';
-        osc.frequency.setValueAtTime(tone === 'ulti' ? 320 : 520, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(tone === 'ulti' ? 880 : 760, ctx.currentTime + 0.18);
-        gain.gain.setValueAtTime(0.06, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.2);
-      } catch (e) {}
+    function prepareCleanSpeechText(rawText) {
+      let s = String(rawText || '').replace(/\s+/g, ' ').trim();
+      if (!s) return '';
+      if (!/[.!?…]$/.test(s)) {
+        s += '.';
+      }
+      return s;
     }
 
-    async function speakViaEdgeTts(spokenText, heroGender = 'female', tone = 'magic') {
+    async function speakViaEdgeTts(spokenText, heroGender = 'female') {
       if (!appState.profile.soundEnabled) return;
-      const cleanText = String(spokenText || '').replace(/\s+/g, ' ').trim();
+      const cleanText = prepareCleanSpeechText(spokenText);
       if (!cleanText) return;
 
       const mode = appState.profile.voiceMode || 'hero';
@@ -1369,32 +1358,22 @@
             voice_mode: voiceModeParam
           })
         });
-        if (!res.ok) {
-          playFallbackTone(tone);
-          return;
-        }
+        if (!res.ok) return;
         const blob = await res.blob();
-        if (!blob || blob.size === 0) {
-          playFallbackTone(tone);
-          return;
-        }
+        if (!blob || blob.size === 0) return;
+
         mlEdgeAudioUrl = URL.createObjectURL(blob);
         mlEdgeAudio = new Audio(mlEdgeAudioUrl);
         mlEdgeAudio.onended = () => stopEdgeAudio();
-        mlEdgeAudio.onerror = () => {
-          stopEdgeAudio();
-          playFallbackTone(tone);
-        };
+        mlEdgeAudio.onerror = () => stopEdgeAudio();
         await mlEdgeAudio.play();
-      } catch (e) {
-        playFallbackTone(tone);
-      }
+      } catch (e) {}
     }
 
     function showSubtitleAndSpeak(speaker, text, tone = 'magic', gender = 'female') {
       document.getElementById('sub-speaker').textContent = `${speaker}:`;
       document.getElementById('sub-content').textContent = text;
-      speakViaEdgeTts(text, gender, tone);
+      speakViaEdgeTts(text, gender);
     }
 
     function getActivePlayersQueue() {
@@ -1416,6 +1395,14 @@
       const queue = getActivePlayersQueue();
       const idx = Math.abs(Number(appState.activeTurnIndex || 0)) % queue.length;
       return queue[idx];
+    }
+
+    function getTurnHero() {
+      const turnPlayer = getCurrentTurnPlayer();
+      if (appState.gameStarted && turnPlayer) {
+        return CHARACTERS.find(c => c.id === turnPlayer.charId) || activeRightChar;
+      }
+      return activeRightChar || CHARACTERS[0];
     }
 
     function autoAssignFairRoles(lobbyPlayers) {
@@ -1583,16 +1570,14 @@
 
       document.getElementById('left-tag').textContent = `${hero.group.toUpperCase()} • ${hero.badge}`;
       document.getElementById('left-name').textContent = hero.name;
-      document.getElementById('left-status').textContent = appState.gameEnded ? 'BİTTİ' : (appState.gameStarted ? 'SAHADA' : 'BEKLEME');
+      document.getElementById('left-status').textContent = appState.gameEnded ? 'BİTTİ' : 'SEN';
       document.getElementById('left-vertical-cartoon').innerHTML = renderHeroArtwork(hero, 'full');
       document.getElementById('left-quote').textContent = `"${hero.quote}"`;
     }
 
     function renderRightPanelAndSockets() {
-      const turnPlayer = getCurrentTurnPlayer();
-      const hero = (appState.gameStarted && turnPlayer)
-        ? (CHARACTERS.find(c => c.id === turnPlayer.charId) || activeRightChar)
-        : activeRightChar;
+      const hero = getTurnHero();
+      activeRightChar = hero;
 
       const unlocked = isUltiUnlocked();
       const cds = appState.socketCooldowns || { ulti: 0, p1: 0, p2: 0 };
@@ -1613,21 +1598,21 @@
         <div class="skill-item ulti-skill-row ${unlocked ? '' : 'ulti-locked'} ${ultiCd > 0 ? 'on-cooldown' : ''}" onclick="triggerRightPanelSocket('ulti')">
           <div class="logo-socket-art">${renderCharacterSkillLogoSVG(hero.ulti.socketId, true, hero.color)}</div>
           <div class="skill-meta">
-            <h5>ULTI • ${escapeHtml(hero.ulti.itemName)}</h5>
+            <h5>ULTİ • ${escapeHtml(hero.ulti.name)}</h5>
             <p>${!unlocked ? '2. Şafak vakti açılır' : (ultiCd > 0 ? `Beklemede (${ultiCd} tur)` : escapeHtml(hero.ulti.itemTag))}</p>
           </div>
         </div>
         <div class="skill-item ${p1Cd > 0 ? 'on-cooldown' : ''}" onclick="triggerRightPanelSocket('p1')">
           <div class="logo-socket-art">${renderCharacterSkillLogoSVG(hero.passives[0].socketId, false, hero.color)}</div>
           <div class="skill-meta">
-            <h5>${escapeHtml(hero.passives[0].itemName)}</h5>
+            <h5>${escapeHtml(hero.passives[0].name)}</h5>
             <p>${p1Cd > 0 ? `Beklemede (${p1Cd} tur)` : escapeHtml(hero.passives[0].itemTag)}</p>
           </div>
         </div>
         <div class="skill-item ${p2Cd > 0 ? 'on-cooldown' : ''}" onclick="triggerRightPanelSocket('p2')">
           <div class="logo-socket-art">${renderCharacterSkillLogoSVG(hero.passives[1].socketId, false, hero.color)}</div>
           <div class="skill-meta">
-            <h5>${escapeHtml(hero.passives[1].itemName)}</h5>
+            <h5>${escapeHtml(hero.passives[1].name)}</h5>
             <p>${p2Cd > 0 ? `Beklemede (${p2Cd} tur)` : escapeHtml(hero.passives[1].itemTag)}</p>
           </div>
         </div>
@@ -1663,8 +1648,7 @@
         };
       }
 
-      const activeP = getCurrentTurnPlayer();
-      const activeHero = CHARACTERS.find(c => c.id === activeP.charId) || activeRightChar;
+      const activeHero = getTurnHero();
       activeRightChar = activeHero;
       appState.lastActionSummary = `Şafak ${appState.dawnCount}, Tur ${appState.turn}/${appState.maxTurns}. Sıra ${activeHero.name} kahramanında.`;
     }
@@ -1690,10 +1674,10 @@
         return;
       }
 
+      const hero = getTurnHero();
+      activeRightChar = hero;
       const actor = getCurrentTurnPlayer();
       const actorId = actor.id || currentUserId;
-      const hero = CHARACTERS.find(c => c.id === actor.charId) || activeRightChar;
-      activeRightChar = hero;
 
       const manaCost = 15;
       if (appState.mana < manaCost) {
@@ -1720,8 +1704,11 @@
       shiftSideBalance(chosenSkill.delta || (hero.group === 'Gündüz' ? 8 : -8));
       appState.gold += portKey === 'ulti' ? 30 : 12;
 
-      const anonSentence = `${hero.name}, ${chosenSkill.itemName} soket yeteneğini kullandı.`;
-      appState.lastSocketInfo = anonSentence;
+      const skillLabel = chosenSkill.name;
+      const anonSentence = `${hero.name}, ${skillLabel} yeteneğini kullandı.`;
+      appState.lastUsedHeroName = hero.name;
+      appState.lastUsedSkillName = skillLabel;
+      appState.lastSocketInfo = `Kullanılan Yetenek: ${hero.name} -> ${skillLabel}`;
       appState.lastActionSummary = anonSentence;
 
       grantXpToPlayer(actorId, portKey === 'ulti' ? 35 : 20, portKey === 'ulti', portKey === 'ulti' ? 35 : 20);
@@ -1747,7 +1734,9 @@
       appState.dayPower = 50;
       appState.nightPower = 50;
       appState.socketCooldowns = { ulti: 0, p1: 0, p2: 0 };
-      appState.lastSocketInfo = 'Henüz soket basılmadı • Sağ paneldeki yetenek soketine basarak hamle yap.';
+      appState.lastUsedHeroName = '';
+      appState.lastUsedSkillName = '';
+      appState.lastSocketInfo = 'Kullanılan Yetenek: Henüz soket basılmadı. Sağ paneldeki soketten yetenek seç.';
       appState.lastActionSummary = 'Yeni maç için lobi penceresinden hazır ver ve başlat.';
       saveLocalAndSync(true);
       openLobbyModal();
@@ -1799,24 +1788,21 @@
         return;
       }
 
-      modeTag.textContent = appState.gameStarted ? '⚔️ AKTİF SIRA & SOKET KUTUSU' : '🎯 MERKEZ SAHNE KUTUSU';
+      modeTag.textContent = appState.gameStarted ? '⚔️ SIRA & YETENEK KUTUSU' : '🎯 MERKEZ SAHNE KUTUSU';
       activeView.style.display = 'block';
       endView.style.display = 'none';
 
-      const turnPlayer = getCurrentTurnPlayer();
-      const activeHero = (appState.gameStarted && turnPlayer)
-        ? (CHARACTERS.find(c => c.id === turnPlayer.charId) || activeRightChar)
-        : activeLeftChar;
+      const activeHero = getTurnHero();
 
       document.getElementById('center-active-avatar').innerHTML = renderHeroArtwork(activeHero, 'thumb');
       document.getElementById('center-active-hero-name').textContent = activeHero.name;
       document.getElementById('center-active-player-handle').textContent = appState.gameStarted
-        ? `Sıradaki Kahraman: ${activeHero.name} • Şafak ${dawn}`
+        ? `Sıra: ${activeHero.name} • Şafak ${dawn}`
         : `Konsept: ${TURN_CONCEPTS[appState.maxTurns] || '3 Tur Kısa'} • Şafak ${dawn}`;
 
       document.getElementById('center-socket-banner').textContent = appState.gameStarted
         ? appState.lastSocketInfo
-        : `Lobi üzerinden tur konseptini seç, katıl, hazır ver ve başlat.`;
+        : 'Lobi üzerinden tur konseptini seç, katıl, hazır ver ve başlat.';
     }
 
     function openLobbyModal() {
@@ -1951,10 +1937,11 @@
       appState.socketCooldowns = { ulti: 0, p1: 0, p2: 0 };
       appState.isNight = appState.startPhase === 'night';
       appState.skyEvent = appState.isNight ? 'blue_moon' : 'dawn';
-      appState.lastSocketInfo = 'Henüz soket basılmadı • Sağ paneldeki yetenek soketine basarak hamle yap.';
+      appState.lastUsedHeroName = '';
+      appState.lastUsedSkillName = '';
+      appState.lastSocketInfo = 'Kullanılan Yetenek: Henüz soket basılmadı. Sağ paneldeki soketten yetenek seç.';
 
-      const firstP = getCurrentTurnPlayer();
-      const firstHero = CHARACTERS.find(c => c.id === firstP.charId) || CHARACTERS[0];
+      const firstHero = getTurnHero();
       activeRightChar = firstHero;
 
       const me = appState.lobbyMembers.find(m => m.id === currentUserId);
@@ -2017,7 +2004,7 @@
       }
       advanceTurnQueue(true);
       saveLocalAndSync(true);
-      const activeHero = CHARACTERS.find(c => c.id === getCurrentTurnPlayer().charId) || activeRightChar;
+      const activeHero = getTurnHero();
       showSubtitleAndSpeak(activeHero.name, appState.lastActionSummary, 'magic', activeHero.gender);
     }
 
@@ -2032,7 +2019,7 @@
       }
       advanceTurnQueue(false);
       saveLocalAndSync(true);
-      const activeHero = CHARACTERS.find(c => c.id === getCurrentTurnPlayer().charId) || activeRightChar;
+      const activeHero = getTurnHero();
       showSubtitleAndSpeak(activeHero.name, appState.lastActionSummary, 'magic', activeHero.gender);
     }
 
@@ -2053,15 +2040,15 @@
         <div class="spotlight-meme-box gold-foil-quote">"${escapeHtml(charObj.quote)}"</div>
         <div class="shaped-power-row ulti-power">
           <span class="catalog-socket-art">${renderCharacterSkillLogoSVG(charObj.ulti.socketId, true, charObj.color)}</span>
-          <span class="gold-foil-quote">ULTİ [${unlocked ? 'AÇIK' : '2. ŞAFAK'}]: ${escapeHtml(charObj.ulti.itemName)} — ${escapeHtml(charObj.ulti.desc)}</span>
+          <span class="gold-foil-quote">ULTİ [${unlocked ? 'AÇIK' : '2. ŞAFAK'}]: ${escapeHtml(charObj.ulti.name)} — ${escapeHtml(charObj.ulti.desc)}</span>
         </div>
         <div class="shaped-power-row">
           <span class="catalog-socket-art">${renderCharacterSkillLogoSVG(charObj.passives[0].socketId, false, charObj.color)}</span>
-          <span class="gold-foil-quote">Soket 1: ${escapeHtml(charObj.passives[0].itemName)} — ${escapeHtml(charObj.passives[0].desc)}</span>
+          <span class="gold-foil-quote">Soket 1: ${escapeHtml(charObj.passives[0].name)} — ${escapeHtml(charObj.passives[0].desc)}</span>
         </div>
         <div class="shaped-power-row">
           <span class="catalog-socket-art">${renderCharacterSkillLogoSVG(charObj.passives[1].socketId, false, charObj.color)}</span>
-          <span class="gold-foil-quote">Soket 2: ${escapeHtml(charObj.passives[1].itemName)} — ${escapeHtml(charObj.passives[1].desc)}</span>
+          <span class="gold-foil-quote">Soket 2: ${escapeHtml(charObj.passives[1].name)} — ${escapeHtml(charObj.passives[1].desc)}</span>
         </div>
       `;
     }
@@ -2070,13 +2057,10 @@
       const charObj = CHARACTERS.find(c => c.id === charId);
       if (!charObj) return;
       selectedCatalogCharId = charId;
-      if (charObj.group === 'Gündüz') {
-        activeLeftChar = charObj;
-        renderLeftHero();
-      } else {
-        activeRightChar = charObj;
-        renderRightPanelAndSockets();
-      }
+      activeRightChar = charObj;
+      renderLeftHero();
+      renderRightPanelAndSockets();
+      renderCenterSingleBox();
       renderAllRolesGrid();
       renderCatalogSpotlight(charObj);
       showSubtitleAndSpeak(charObj.name, charObj.quote, 'magic', charObj.gender);
@@ -2096,15 +2080,15 @@
             <div class="catalog-meme-quote gold-foil-quote">"${escapeHtml(c.quote)}"</div>
             <div class="shaped-power-row ulti-power">
               <span class="catalog-socket-art">${renderCharacterSkillLogoSVG(c.ulti.socketId, true, c.color)}</span>
-              <span class="gold-foil-quote">ULTİ [${unlocked ? 'AÇIK' : '2. ŞAFAK'}]: ${escapeHtml(c.ulti.itemName)}</span>
+              <span class="gold-foil-quote">ULTİ [${unlocked ? 'AÇIK' : '2. ŞAFAK'}]: ${escapeHtml(c.ulti.name)}</span>
             </div>
             <div class="shaped-power-row">
               <span class="catalog-socket-art">${renderCharacterSkillLogoSVG(c.passives[0].socketId, false, c.color)}</span>
-              <span class="gold-foil-quote">Soket 1: ${escapeHtml(c.passives[0].itemName)}</span>
+              <span class="gold-foil-quote">Soket 1: ${escapeHtml(c.passives[0].name)}</span>
             </div>
             <div class="shaped-power-row">
               <span class="catalog-socket-art">${renderCharacterSkillLogoSVG(c.passives[1].socketId, false, c.color)}</span>
-              <span class="gold-foil-quote">Soket 2: ${escapeHtml(c.passives[1].itemName)}</span>
+              <span class="gold-foil-quote">Soket 2: ${escapeHtml(c.passives[1].name)}</span>
             </div>
           </div>
         `;
@@ -2112,18 +2096,17 @@
     }
 
     function onArenaSkillOrVoice(side) {
-      const charObj = side === 'left' ? activeLeftChar : activeRightChar;
+      const charObj = side === 'left' ? activeLeftChar : getTurnHero();
       showSubtitleAndSpeak(charObj.name, charObj.quote, 'magic', charObj.gender);
     }
 
-    function cycleSideHero(side) {
-      const pool = CHARACTERS.filter(c => c.group === side);
-      if (side === 'Gündüz') {
-        const idx = pool.findIndex(c => c.id === activeLeftChar.id);
-        activeLeftChar = pool[(idx + 1) % pool.length];
+    function cycleSideHero(panelSide) {
+      if (panelSide === 'left') {
+        const idx = CHARACTERS.findIndex(c => c.id === activeLeftChar.id);
+        activeLeftChar = CHARACTERS[(idx + 1) % CHARACTERS.length];
       } else {
-        const idx = pool.findIndex(c => c.id === activeRightChar.id);
-        activeRightChar = pool[(idx + 1) % pool.length];
+        const idx = CHARACTERS.findIndex(c => c.id === activeRightChar.id);
+        activeRightChar = CHARACTERS[(idx + 1) % CHARACTERS.length];
       }
       renderLeftHero();
       renderRightPanelAndSockets();
