@@ -71,8 +71,10 @@ def log_event(level: str, message: str):
 
 
 def _clean_tts_text(raw_text: str) -> str:
-    cleaned = re.sub(r"[@#*_`~|•]+", " ", str(raw_text or ""))
+    cleaned = re.sub(r"[#@*_`~|•]+", " ", str(raw_text or ""))
     cleaned = re.sub(r"\s+", " ", cleaned).strip()
+    if cleaned and not re.search(r"[.!?…]$", cleaned):
+        cleaned = f"{cleaned}."
     return cleaned[:450]
 
 
@@ -287,7 +289,7 @@ async def api_ml_tts(request: Request):
         else:
             chosen_voice = VOICE_MALE if hero_gender == "male" else VOICE_FEMALE
 
-        communicate = edge_tts.Communicate(text=text, voice=chosen_voice)
+        communicate = edge_tts.Communicate(text=text, voice=chosen_voice, rate="-4%")
         audio_buffer = io.BytesIO()
         async for chunk in communicate.stream():
             if chunk.get("type") == "audio" and chunk.get("data"):
