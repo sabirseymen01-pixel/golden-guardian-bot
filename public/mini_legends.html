@@ -118,7 +118,7 @@
       padding: 2px 9px 2px 3px;
       cursor: pointer;
       flex-shrink: 0;
-      max-width: 158px;
+      max-width: 168px;
     }
     .avatar-ring {
       width: 26px;
@@ -829,13 +829,13 @@
 
   <!-- ANA ARENA -->
   <main class="main-arena">
-    <!-- SOL KAHRAMAN -->
+    <!-- SOL KAHRAMAN (SANA VERİLEN SABİT KAHRAMAN) -->
     <section class="left-hero-stage" id="left-hero-stage">
       <div class="char-header">
         <div class="char-role-tag" id="left-tag">GÜNDÜZ • ŞAFAK SİPERİ</div>
         <div class="char-name-row">
           <h3 id="left-name">Muhafız Galadriel</h3>
-          <span class="status-pill" id="left-status">SEN</span>
+          <span class="status-pill" id="left-status">SENİN</span>
         </div>
       </div>
 
@@ -844,8 +844,8 @@
       <div class="char-quote-preview" id="left-quote">"Işığım sönmeden bu kalenin tek bir taşına bile dokunamazsınız."</div>
 
       <div class="char-select-bar">
-        <button class="mini-btn" onclick="onArenaSkillOrVoice('left')">🔊 Mim Ses</button>
-        <button class="mini-btn" onclick="cycleSideHero('left')">🔄 Hero</button>
+        <button class="mini-btn" onclick="onArenaSkillOrVoice()">🔊 Mim Ses</button>
+        <button class="mini-btn" onclick="cycleMyHero()">🔄 Hero</button>
       </div>
     </section>
 
@@ -869,10 +869,10 @@
         <span style="color:var(--purple-glow); font-weight:800;" id="night-power-label">🌙 50</span>
       </div>
 
-      <!-- TEK MERKEZ KUTU: SIRADAKİ KAHRAMAN + KULLANILAN SOKET / YETENEK -->
+      <!-- TEK MERKEZ KUTU: SIRASI GELEN KAHRAMAN + KULLANDIĞI SOKET YETENEĞİ -->
       <div class="center-single-box" id="center-single-box">
         <div class="center-box-top">
-          <span id="center-box-mode-tag">🎯 MERKEZ SAHNE KUTUSU</span>
+          <span id="center-box-mode-tag">🎯 SIRA &amp; YETENEK KUTUSU</span>
           <span class="center-turn-pill" id="center-turn-pill">ŞAFAK 1 • TUR 1/3</span>
         </div>
 
@@ -881,7 +881,7 @@
             <div class="center-hero-avatar" id="center-active-avatar"></div>
             <div class="center-hero-meta">
               <div class="center-hero-title" id="center-active-hero-name">Muhafız Galadriel</div>
-              <div class="center-hero-actor" id="center-active-player-handle">Sıra Bekleniyor</div>
+              <div class="center-hero-actor" id="center-active-player-handle">Sıradaki Kahraman • Şafak Vakti Hesabı</div>
             </div>
           </div>
           <div class="center-socket-banner" id="center-socket-banner">
@@ -911,23 +911,23 @@
     <section class="char-panel" id="right-char-panel">
       <div>
         <div class="char-header">
-          <div class="char-role-tag" id="right-tag" style="color: var(--purple-glow);">GECE • KOZMİK TUTULMA</div>
+          <div class="char-role-tag" id="right-tag" style="color: var(--purple-glow);">GÜNDÜZ • ŞAFAK SİPERİ</div>
           <div class="char-name-row">
-            <h3 id="right-name">Tanrıça Sabrina</h3>
-            <span class="status-pill night-tag" id="right-status">SIRA</span>
+            <h3 id="right-name">Muhafız Galadriel</h3>
+            <span class="status-pill night-tag" id="right-status">SOKET</span>
           </div>
         </div>
         <div class="char-portrait-banner">
           <div class="char-cartoon-box" id="right-cartoon"></div>
-          <div class="char-quote-preview" id="right-quote">"Zaman benim emrimde akar; geçmişi siler, geleceği yeniden yazarım."</div>
+          <div class="char-quote-preview" id="right-quote">"Işığım sönmeden bu kalenin tek bir taşına bile dokunamazsınız."</div>
         </div>
       </div>
 
       <div class="skill-list" id="right-skills"></div>
 
       <div class="char-select-bar">
-        <button class="mini-btn" onclick="onArenaSkillOrVoice('right')">🔊 Mim Ses</button>
-        <button class="mini-btn" onclick="cycleSideHero('right')">🔄 Hero</button>
+        <button class="mini-btn" onclick="onArenaSkillOrVoice()">🔊 Mim Ses</button>
+        <button class="mini-btn" onclick="cycleMyHero()">🔄 Hero</button>
       </div>
     </section>
   </main>
@@ -1019,8 +1019,8 @@
       <div class="modal-body">
         <h4 style="color:var(--gold);">1. 4 Tur Konsepti &amp; Şafak Vakti</h4>
         <p>Lobide 3, 5, 7 veya 9 turluk konsept seçilir. Her 2 tur 1 Şafak Vakti ilerletir.</p>
-        <h4 style="color:var(--blue-glow);">2. Sıra ve Kullanılan Yetenek</h4>
-        <p>Soket seçimi sağ panelde yapılır; sıra kimdeyse kahramanı ve kullandığı soket yeteneği merkez kutuda belirtilir.</p>
+        <h4 style="color:var(--blue-glow);">2. Sırası Gelen Kahraman &amp; Kullanılan Yetenek</h4>
+        <p>Soket seçimi sağ panelde yapılır; sırası gelen kahraman ve kullandığı soket yeteneği merkez kutuda belirtilir.</p>
         <h4 style="color:var(--purple-glow);">3. Oyun Sonu</h4>
         <p>Seçilen tur tamamlandığında veya <strong>MAÇI BİTİR</strong> dendiğinde merkez kutuda kazananlar, kaybedenler ve sıralama kullanıcı adlarıyla açıklanır.</p>
       </div>
@@ -1149,7 +1149,7 @@
       9: '9 Tur Kadim Efsane'
     };
 
-    const STATE_KEY = 'mini_legends_state_v10';
+    const STATE_KEY = 'mini_legends_state_v13';
     const CLOUD_KEY = 'mini_legends_cloud_v1';
     const FOUNDER_ID = '8245373459';
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
@@ -1172,16 +1172,29 @@
     }
     applyTelegramInsets();
 
-    const tgUser = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : {
-      id: FOUNDER_ID,
-      first_name: 'BRESKAVICA',
-      last_name: '',
-      username: 'breskavica'
-    };
+    function resolveTelegramUser() {
+      const rawUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+      if (rawUser && rawUser.id) {
+        const uid = String(rawUser.id);
+        const fullName = [rawUser.first_name, rawUser.last_name].filter(Boolean).join(' ').trim();
+        const uname = rawUser.username ? String(rawUser.username).replace(/^@/, '').trim() : '';
+        const display = fullName || (uname ? `@${uname}` : 'BRESKAVICA');
+        const handle = uname ? `@${uname}` : (uid === FOUNDER_ID ? '@breskavica' : `@oyuncu_${uid.slice(-4)}`);
+        return { id: uid, displayName: display, handle };
+      }
+      return { id: FOUNDER_ID, displayName: 'BRESKAVICA', handle: '@breskavica' };
+    }
 
-    const currentUserId = String(tgUser.id);
-    const autoTgName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ') || tgUser.username || 'Oyuncu';
-    const autoTgHandle = tgUser.username ? `@${tgUser.username.replace(/^@/, '')}` : `@oyuncu_${currentUserId.slice(-4)}`;
+    const resolvedTg = resolveTelegramUser();
+    const currentUserId = resolvedTg.id;
+
+    function normalizeDisplayName(candidateName, fallbackName = 'BRESKAVICA') {
+      const clean = String(candidateName || '').trim();
+      if (!clean || clean.toLowerCase() === 'oyuncu' || clean.toLowerCase() === 'algılanıyor...') {
+        return fallbackName || 'BRESKAVICA';
+      }
+      return clean;
+    }
 
     function computeDawnFromTurn(turnNum) {
       const t = Math.max(1, Number(turnNum || 1));
@@ -1210,17 +1223,16 @@
     }
 
     let cloudProfiles = loadCloudProfiles();
-    if (!cloudProfiles[currentUserId]) {
-      cloudProfiles[currentUserId] = {
-        id: currentUserId,
-        name: currentUserId === FOUNDER_ID ? 'BRESKAVICA' : autoTgName,
-        handle: autoTgHandle,
-        level: 1,
-        xp: 0,
-        wins: 0,
-        score: 0
-      };
-    }
+    const initialName = normalizeDisplayName(cloudProfiles[currentUserId]?.name, resolvedTg.displayName);
+    cloudProfiles[currentUserId] = {
+      id: currentUserId,
+      name: initialName,
+      handle: cloudProfiles[currentUserId]?.handle || resolvedTg.handle,
+      level: Math.max(1, Number(cloudProfiles[currentUserId]?.level || 1)),
+      xp: Math.max(0, Number(cloudProfiles[currentUserId]?.xp || 0)),
+      wins: Math.max(0, Number(cloudProfiles[currentUserId]?.wins || 0)),
+      score: Math.max(0, Number(cloudProfiles[currentUserId]?.score || 0))
+    };
 
     function saveCloudProfiles() {
       localStorage.setItem(CLOUD_KEY, JSON.stringify(cloudProfiles));
@@ -1228,9 +1240,10 @@
 
     function grantXpToPlayer(userId, amount, wonMatch = false, scoreGain = 0) {
       if (!cloudProfiles[userId]) {
-        cloudProfiles[userId] = { id: userId, name: 'Oyuncu', handle: `@oyuncu_${String(userId).slice(-4)}`, level: 1, xp: 0, wins: 0, score: 0 };
+        cloudProfiles[userId] = { id: userId, name: resolvedTg.displayName, handle: resolvedTg.handle, level: 1, xp: 0, wins: 0, score: 0 };
       }
       const p = cloudProfiles[userId];
+      p.name = normalizeDisplayName(p.name, resolvedTg.displayName);
       p.level = Math.max(1, Number(p.level || 1));
       p.xp = Number(p.xp || 0) + Number(amount || 0);
       p.score = Number(p.score || 0) + Number(scoreGain || amount || 0);
@@ -1256,14 +1269,13 @@
         skyEvent: 'blue_moon',
         turn: 1,
         activeTurnIndex: 0,
+        myHeroId: 'galadriel',
         gold: 1450,
         mana: 780,
         gem: 4,
         dayPower: 50,
         nightPower: 50,
         socketCooldowns: { ulti: 0, p1: 0, p2: 0 },
-        lastUsedHeroName: '',
-        lastUsedSkillName: '',
         lastSocketInfo: 'Kullanılan Yetenek: Henüz soket basılmadı. Sağ paneldeki soketten yetenek seç.',
         lastActionSummary: 'Adım 1: LOBBY butonuna tıkla. Adım 2: Tur konseptini seç, katıl ve hazır ver. Adım 3: START ile başla.',
         lobbyMembers: []
@@ -1272,6 +1284,9 @@
         const parsed = JSON.parse(localStorage.getItem(STATE_KEY));
         const maxTurns = Number(parsed?.maxTurns || 3);
         const turn = Math.max(1, Number(parsed?.turn || 1));
+        const rawHeroId = parsed?.myHeroId || 'galadriel';
+        const myHeroId = CHARACTERS.some(c => c.id === rawHeroId) ? rawHeroId : 'galadriel';
+        const safeName = normalizeDisplayName(parsed?.profile?.displayName || cloudProfiles[currentUserId]?.name, resolvedTg.displayName);
         return parsed
           ? {
               ...fallback,
@@ -1279,32 +1294,31 @@
               maxTurns: TURN_CONCEPTS[maxTurns] ? maxTurns : 3,
               turn,
               dawnCount: computeDawnFromTurn(turn),
+              activeTurnIndex: Math.max(0, Number(parsed?.activeTurnIndex || 0)),
+              myHeroId,
               socketCooldowns: { ulti: 0, p1: 0, p2: 0, ...(parsed.socketCooldowns || {}) },
               profile: {
-                displayName: cloudProfiles[currentUserId].name || autoTgName,
-                handle: cloudProfiles[currentUserId].handle || autoTgHandle,
-                preferredSide: 'Gündüz',
-                voiceMode: 'hero',
-                soundEnabled: true,
-                ...(parsed.profile || {})
+                displayName: safeName,
+                handle: parsed?.profile?.handle || cloudProfiles[currentUserId]?.handle || resolvedTg.handle,
+                preferredSide: parsed?.profile?.preferredSide || 'Gündüz',
+                voiceMode: parsed?.profile?.voiceMode || 'hero',
+                soundEnabled: parsed?.profile?.soundEnabled !== false
               }
             }
           : {
               ...fallback,
-              profile: { displayName: cloudProfiles[currentUserId].name || autoTgName, handle: autoTgHandle, preferredSide: 'Gündüz', voiceMode: 'hero', soundEnabled: true }
+              profile: { displayName: initialName, handle: resolvedTg.handle, preferredSide: 'Gündüz', voiceMode: 'hero', soundEnabled: true }
             };
       } catch (e) {
         return {
           ...fallback,
-          profile: { displayName: cloudProfiles[currentUserId].name || autoTgName, handle: autoTgHandle, preferredSide: 'Gündüz', voiceMode: 'hero', soundEnabled: true }
+          profile: { displayName: initialName, handle: resolvedTg.handle, preferredSide: 'Gündüz', voiceMode: 'hero', soundEnabled: true }
         };
       }
     }
 
     let appState = loadState();
-    let activeLeftChar = CHARACTERS.find(c => c.id === 'galadriel');
-    let activeRightChar = CHARACTERS.find(c => c.id === 'sabrina');
-    let selectedCatalogCharId = 'galadriel';
+    let selectedCatalogCharId = appState.myHeroId || 'galadriel';
     let lastRemoteSyncAt = 0;
 
     let mlEdgeAudio = null;
@@ -1376,18 +1390,23 @@
       speakViaEdgeTts(text, gender);
     }
 
+    function getMyHero() {
+      const found = CHARACTERS.find(c => c.id === appState.myHeroId);
+      return found || CHARACTERS[0];
+    }
+
     function getActivePlayersQueue() {
       const list = (appState.lobbyMembers || []).filter(m => m.status !== 'left');
       if (list.length > 0) return list;
       return [{
         id: currentUserId,
-        name: appState.profile.displayName || autoTgName,
-        handle: appState.profile.handle || autoTgHandle,
+        name: appState.profile.displayName,
+        handle: appState.profile.handle,
         ready: true,
         status: 'joined',
         secretSide: appState.profile.preferredSide || 'Gündüz',
-        secretRole: activeLeftChar.name,
-        charId: activeLeftChar.id
+        secretRole: getMyHero().name,
+        charId: getMyHero().id
       }];
     }
 
@@ -1398,11 +1417,12 @@
     }
 
     function getTurnHero() {
+      if (!appState.gameStarted) return getMyHero();
       const turnPlayer = getCurrentTurnPlayer();
-      if (appState.gameStarted && turnPlayer) {
-        return CHARACTERS.find(c => c.id === turnPlayer.charId) || activeRightChar;
+      if (turnPlayer && turnPlayer.id === currentUserId) {
+        return getMyHero();
       }
-      return activeRightChar || CHARACTERS[0];
+      return CHARACTERS.find(c => c.id === turnPlayer?.charId) || getMyHero();
     }
 
     function autoAssignFairRoles(lobbyPlayers) {
@@ -1418,12 +1438,19 @@
       let dIdx = 0;
       let nIdx = 0;
       shuffledPlayers.forEach((p, idx) => {
-        const side = sideSlots[idx] || (idx % 2 === 0 ? 'Gündüz' : 'Gece');
-        const role = side === 'Gündüz' ? dayPool[dIdx++ % dayPool.length] : nightPool[nIdx++ % nightPool.length];
-        p.secretSide = side;
-        p.secretRole = role.name;
-        p.charId = role.id;
-        p.handle = p.handle || (p.id === currentUserId ? autoTgHandle : `@oyuncu_${String(p.id).slice(-4)}`);
+        if (p.id === currentUserId) {
+          const mine = getMyHero();
+          p.secretSide = mine.group;
+          p.secretRole = mine.name;
+          p.charId = mine.id;
+        } else {
+          const side = sideSlots[idx] || (idx % 2 === 0 ? 'Gündüz' : 'Gece');
+          const role = side === 'Gündüz' ? dayPool[dIdx++ % dayPool.length] : nightPool[nIdx++ % nightPool.length];
+          p.secretSide = side;
+          p.secretRole = role.name;
+          p.charId = role.id;
+        }
+        p.handle = p.handle || (p.id === currentUserId ? resolvedTg.handle : `@oyuncu_${String(p.id).slice(-4)}`);
       });
     }
 
@@ -1496,6 +1523,11 @@
 
     function saveLocalAndSync(pushRemote = false) {
       appState.dawnCount = computeDawnFromTurn(appState.turn);
+      appState.profile.displayName = normalizeDisplayName(appState.profile.displayName, resolvedTg.displayName);
+      if (cloudProfiles[currentUserId]) {
+        cloudProfiles[currentUserId].name = appState.profile.displayName;
+        saveCloudProfiles();
+      }
       localStorage.setItem(STATE_KEY, JSON.stringify(appState));
       updateAllUI();
       if (pushRemote) {
@@ -1506,7 +1538,13 @@
     async function pushStateToBackend() {
       try {
         lastRemoteSyncAt = Date.now();
+        const myHero = getMyHero();
         const myProf = cloudProfiles[currentUserId] || { id: currentUserId, name: appState.profile.displayName, handle: appState.profile.handle, level: 1, xp: 0, wins: 0 };
+        const syncedMembers = (appState.lobbyMembers || []).map(m => (
+          m.id === currentUserId
+            ? { ...m, name: appState.profile.displayName, charId: myHero.id, secretRole: myHero.name, secretSide: myHero.group }
+            : m
+        ));
         await fetch('/api/lobby/sync', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -1521,8 +1559,8 @@
             turn: Number(appState.turn || 1),
             activeMechStage: `Şafak ${appState.dawnCount || 1} • Tur ${appState.turn || 1}/${appState.maxTurns || 3}`,
             lastActionSummary: appState.lastActionSummary,
-            lobbyMembers: appState.lobbyMembers,
-            playerProgress: myProf
+            lobbyMembers: syncedMembers,
+            playerProgress: { ...myProf, name: appState.profile.displayName }
           })
         });
       } catch (e) {}
@@ -1537,7 +1575,18 @@
         if (!remote || !Array.isArray(remote.lobbyMembers)) return;
 
         if (remote.profiles) {
-          cloudProfiles = { ...cloudProfiles, ...remote.profiles };
+          Object.entries(remote.profiles).forEach(([uid, rp]) => {
+            const safePName = normalizeDisplayName(rp?.name, uid === currentUserId ? appState.profile.displayName : 'BRESKAVICA');
+            cloudProfiles[uid] = {
+              ...(cloudProfiles[uid] || {}),
+              ...rp,
+              id: uid,
+              name: safePName
+            };
+          });
+          if (cloudProfiles[currentUserId]) {
+            cloudProfiles[currentUserId].name = normalizeDisplayName(appState.profile.displayName, resolvedTg.displayName);
+          }
           saveCloudProfiles();
         }
 
@@ -1563,22 +1612,16 @@
     }
 
     function renderLeftHero() {
-      const meMember = appState.lobbyMembers.find(m => m.id === currentUserId);
-      const hero = appState.gameStarted && meMember
-        ? (CHARACTERS.find(c => c.id === meMember.charId) || activeLeftChar)
-        : activeLeftChar;
-
+      const hero = getMyHero();
       document.getElementById('left-tag').textContent = `${hero.group.toUpperCase()} • ${hero.badge}`;
       document.getElementById('left-name').textContent = hero.name;
-      document.getElementById('left-status').textContent = appState.gameEnded ? 'BİTTİ' : 'SEN';
+      document.getElementById('left-status').textContent = appState.gameEnded ? 'BİTTİ' : 'SENİN';
       document.getElementById('left-vertical-cartoon').innerHTML = renderHeroArtwork(hero, 'full');
       document.getElementById('left-quote').textContent = `"${hero.quote}"`;
     }
 
     function renderRightPanelAndSockets() {
       const hero = getTurnHero();
-      activeRightChar = hero;
-
       const unlocked = isUltiUnlocked();
       const cds = appState.socketCooldowns || { ulti: 0, p1: 0, p2: 0 };
 
@@ -1619,7 +1662,7 @@
       `;
     }
 
-    function advanceTurnQueue(advanceRound = false) {
+    function advanceTurnQueue(advanceRound = true) {
       const queue = getActivePlayersQueue();
       const nextIdx = (Number(appState.activeTurnIndex || 0) + 1) % queue.length;
       appState.activeTurnIndex = nextIdx;
@@ -1648,9 +1691,8 @@
         };
       }
 
-      const activeHero = getTurnHero();
-      activeRightChar = activeHero;
-      appState.lastActionSummary = `Şafak ${appState.dawnCount}, Tur ${appState.turn}/${appState.maxTurns}. Sıra ${activeHero.name} kahramanında.`;
+      const turnHero = getTurnHero();
+      appState.lastActionSummary = `Şafak ${appState.dawnCount}, Tur ${appState.turn}/${appState.maxTurns}. Sıra ${turnHero.name} kahramanında.`;
     }
 
     function triggerRightPanelSocket(portKey) {
@@ -1675,9 +1717,8 @@
       }
 
       const hero = getTurnHero();
-      activeRightChar = hero;
       const actor = getCurrentTurnPlayer();
-      const actorId = actor.id || currentUserId;
+      const actorId = actor?.id || currentUserId;
 
       const manaCost = 15;
       if (appState.mana < manaCost) {
@@ -1706,8 +1747,6 @@
 
       const skillLabel = chosenSkill.name;
       const anonSentence = `${hero.name}, ${skillLabel} yeteneğini kullandı.`;
-      appState.lastUsedHeroName = hero.name;
-      appState.lastUsedSkillName = skillLabel;
       appState.lastSocketInfo = `Kullanılan Yetenek: ${hero.name} -> ${skillLabel}`;
       appState.lastActionSummary = anonSentence;
 
@@ -1734,8 +1773,6 @@
       appState.dayPower = 50;
       appState.nightPower = 50;
       appState.socketCooldowns = { ulti: 0, p1: 0, p2: 0 };
-      appState.lastUsedHeroName = '';
-      appState.lastUsedSkillName = '';
       appState.lastSocketInfo = 'Kullanılan Yetenek: Henüz soket basılmadı. Sağ paneldeki soketten yetenek seç.';
       appState.lastActionSummary = 'Yeni maç için lobi penceresinden hazır ver ve başlat.';
       saveLocalAndSync(true);
@@ -1756,6 +1793,7 @@
         activeView.style.display = 'none';
         endView.style.display = 'block';
 
+        const myHero = getMyHero();
         const players = getActivePlayersQueue().map(p => {
           const prof = cloudProfiles[p.id] || { score: 0, level: 1, handle: p.handle || `@oyuncu_${String(p.id).slice(-4)}` };
           const sidePts = p.secretSide === 'Gündüz' ? Number(appState.dayPower || 50) : Number(appState.nightPower || 50);
@@ -1763,8 +1801,8 @@
           return {
             id: p.id,
             handle: p.handle || prof.handle || `@oyuncu_${String(p.id).slice(-4)}`,
-            role: p.secretRole || 'Kahraman',
-            side: p.secretSide || 'Gündüz',
+            role: p.id === currentUserId ? myHero.name : (p.secretRole || myHero.name),
+            side: p.secretSide || myHero.group,
             totalPts
           };
         }).sort((a, b) => b.totalPts - a.totalPts);
@@ -1792,12 +1830,12 @@
       activeView.style.display = 'block';
       endView.style.display = 'none';
 
-      const activeHero = getTurnHero();
+      const turnHero = getTurnHero();
 
-      document.getElementById('center-active-avatar').innerHTML = renderHeroArtwork(activeHero, 'thumb');
-      document.getElementById('center-active-hero-name').textContent = activeHero.name;
+      document.getElementById('center-active-avatar').innerHTML = renderHeroArtwork(turnHero, 'thumb');
+      document.getElementById('center-active-hero-name').textContent = turnHero.name;
       document.getElementById('center-active-player-handle').textContent = appState.gameStarted
-        ? `Sıra: ${activeHero.name} • Şafak ${dawn}`
+        ? `Sıra: ${turnHero.name} • Şafak ${dawn}`
         : `Konsept: ${TURN_CONCEPTS[appState.maxTurns] || '3 Tur Kısa'} • Şafak ${dawn}`;
 
       document.getElementById('center-socket-banner').textContent = appState.gameStarted
@@ -1825,10 +1863,12 @@
     }
 
     async function joinCurrentUserToLobby() {
+      const safeName = normalizeDisplayName(appState.profile.displayName, resolvedTg.displayName);
+      const myHero = getMyHero();
       const prof = cloudProfiles[currentUserId] || {
         id: currentUserId,
-        name: appState.profile.displayName || autoTgName,
-        handle: appState.profile.handle || autoTgHandle,
+        name: safeName,
+        handle: appState.profile.handle || resolvedTg.handle,
         level: 1,
         xp: 0,
         wins: 0
@@ -1839,18 +1879,19 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             user_id: currentUserId,
-            name: appState.profile.displayName || prof.name,
+            name: safeName,
             handle: appState.profile.handle || prof.handle,
-            preferred_side: appState.profile.preferredSide || 'Gündüz'
+            preferred_side: appState.profile.preferredSide || myHero.group
           })
         });
         if (res.ok) {
           const data = await res.json();
           if (data.success && data.state) {
-            appState.lobbyMembers = (data.state.lobbyMembers || []).map(m => ({
-              ...m,
-              handle: m.handle || (m.id === currentUserId ? autoTgHandle : `@oyuncu_${String(m.id).slice(-4)}`)
-            }));
+            appState.lobbyMembers = (data.state.lobbyMembers || []).map(m => (
+              m.id === currentUserId
+                ? { ...m, name: safeName, handle: appState.profile.handle || resolvedTg.handle, charId: myHero.id, secretRole: myHero.name, secretSide: myHero.group }
+                : { ...m, name: normalizeDisplayName(m.name, 'BRESKAVICA'), handle: m.handle || `@oyuncu_${String(m.id).slice(-4)}` }
+            ));
             saveLocalAndSync(false);
             renderLobbyModalContent();
             return;
@@ -1862,16 +1903,19 @@
       if (!existing) {
         appState.lobbyMembers.push({
           id: currentUserId,
-          name: appState.profile.displayName || prof.name,
+          name: safeName,
           handle: appState.profile.handle || prof.handle,
           ready: false,
           status: 'joined',
-          secretSide: appState.profile.preferredSide || 'Gündüz',
-          secretRole: 'Muhafız Galadriel',
-          charId: 'galadriel'
+          secretSide: appState.profile.preferredSide || myHero.group,
+          secretRole: myHero.name,
+          charId: myHero.id
         });
       } else {
         existing.status = 'joined';
+        existing.name = safeName;
+        existing.charId = myHero.id;
+        existing.secretRole = myHero.name;
       }
       saveLocalAndSync(true);
       renderLobbyModalContent();
@@ -1926,7 +1970,17 @@
       const allReady = active.length > 0 && active.every(m => m.ready);
       if (!allReady) return;
 
+      const myHero = getMyHero();
       autoAssignFairRoles(appState.lobbyMembers);
+      appState.lobbyMembers.forEach(p => {
+        if (p.id === currentUserId) {
+          p.charId = myHero.id;
+          p.secretRole = myHero.name;
+          p.secretSide = myHero.group;
+          p.name = appState.profile.displayName;
+        }
+      });
+
       appState.gameStarted = true;
       appState.gameEnded = false;
       appState.turn = 1;
@@ -1937,22 +1991,14 @@
       appState.socketCooldowns = { ulti: 0, p1: 0, p2: 0 };
       appState.isNight = appState.startPhase === 'night';
       appState.skyEvent = appState.isNight ? 'blue_moon' : 'dawn';
-      appState.lastUsedHeroName = '';
-      appState.lastUsedSkillName = '';
       appState.lastSocketInfo = 'Kullanılan Yetenek: Henüz soket basılmadı. Sağ paneldeki soketten yetenek seç.';
 
-      const firstHero = getTurnHero();
-      activeRightChar = firstHero;
-
-      const me = appState.lobbyMembers.find(m => m.id === currentUserId);
-      if (me) {
-        activeLeftChar = CHARACTERS.find(c => c.id === me.charId) || CHARACTERS[0];
-      }
-      appState.lastActionSummary = `Oyun başladı. ${TURN_CONCEPTS[appState.maxTurns] || '3 Tur Kısa'}, şafak 1, tur 1. Sıra ${firstHero.name} kahramanında.`;
+      const turnHero = getTurnHero();
+      appState.lastActionSummary = `Oyun başladı. ${TURN_CONCEPTS[appState.maxTurns] || '3 Tur Kısa'}, şafak 1, tur 1. Sıra ${turnHero.name} kahramanında.`;
 
       saveLocalAndSync(true);
       closeModal('lobby-modal');
-      showSubtitleAndSpeak(firstHero.name, appState.lastActionSummary, 'ulti', firstHero.gender);
+      showSubtitleAndSpeak(turnHero.name, appState.lastActionSummary, 'ulti', turnHero.gender);
     }
 
     function renderLobbyModalContent() {
@@ -1979,10 +2025,11 @@
       document.getElementById('lobby-players-grid').innerHTML = appState.lobbyMembers.map(m => {
         const left = m.status === 'left';
         const prof = cloudProfiles[m.id] || { level: 1 };
+        const pName = m.id === currentUserId ? appState.profile.displayName : normalizeDisplayName(m.name, 'BRESKAVICA');
         return `
           <div class="lobby-player-chip ${m.ready && !left ? 'ready' : ''}">
             <span>${left ? '🚪 Çıktı' : (m.ready ? '✅ Hazır' : '⏳ Bekliyor')}</span>
-            <strong>${escapeHtml(m.name || 'Oyuncu')}</strong>
+            <strong>${escapeHtml(pName)}</strong>
             <span style="color:var(--gold);">Lvl ${Number(prof.level || 1)}</span>
             ${!left ? `<button class="mini-btn" style="flex:none; padding:1px 6px;" onclick="toggleLobbyMemberReady('${escapeHtml(m.id)}')">Hazır</button>` : ''}
             <button class="mini-btn" style="flex:none; padding:1px 6px;" onclick="toggleLobbyMemberLeave('${escapeHtml(m.id)}')">${left ? 'Katıl' : 'Çıkar'}</button>
@@ -2004,8 +2051,8 @@
       }
       advanceTurnQueue(true);
       saveLocalAndSync(true);
-      const activeHero = getTurnHero();
-      showSubtitleAndSpeak(activeHero.name, appState.lastActionSummary, 'magic', activeHero.gender);
+      const turnHero = getTurnHero();
+      showSubtitleAndSpeak(turnHero.name, appState.lastActionSummary, 'magic', turnHero.gender);
     }
 
     function onCollectiveAction() {
@@ -2019,8 +2066,8 @@
       }
       advanceTurnQueue(false);
       saveLocalAndSync(true);
-      const activeHero = getTurnHero();
-      showSubtitleAndSpeak(activeHero.name, appState.lastActionSummary, 'magic', activeHero.gender);
+      const turnHero = getTurnHero();
+      showSubtitleAndSpeak(turnHero.name, appState.lastActionSummary, 'magic', turnHero.gender);
     }
 
     setInterval(() => pullStateFromBackend(), 4500);
@@ -2057,10 +2104,8 @@
       const charObj = CHARACTERS.find(c => c.id === charId);
       if (!charObj) return;
       selectedCatalogCharId = charId;
-      activeRightChar = charObj;
-      renderLeftHero();
-      renderRightPanelAndSockets();
-      renderCenterSingleBox();
+      appState.myHeroId = charObj.id;
+      saveLocalAndSync(true);
       renderAllRolesGrid();
       renderCatalogSpotlight(charObj);
       showSubtitleAndSpeak(charObj.name, charObj.quote, 'magic', charObj.gender);
@@ -2068,11 +2113,11 @@
 
     function renderAllRolesGrid() {
       const unlocked = isUltiUnlocked();
-      const activeChar = CHARACTERS.find(c => c.id === selectedCatalogCharId) || CHARACTERS[0];
+      const activeChar = CHARACTERS.find(c => c.id === selectedCatalogCharId) || getMyHero();
       renderCatalogSpotlight(activeChar);
 
       document.getElementById('all-roles-grid').innerHTML = CHARACTERS.map(c => {
-        const isSelected = c.id === selectedCatalogCharId;
+        const isSelected = c.id === appState.myHeroId;
         return `
           <div class="catalog-card ${isSelected ? 'selected-hero' : ''}" style="border-color:${isSelected ? '#fde68a' : c.color + '85'};" onclick="selectAndSpeakCatalogHero('${c.id}')">
             <div class="catalog-art-stage">${renderHeroArtwork(c, 'catalog')}</div>
@@ -2095,22 +2140,17 @@
       }).join('');
     }
 
-    function onArenaSkillOrVoice(side) {
-      const charObj = side === 'left' ? activeLeftChar : getTurnHero();
+    function onArenaSkillOrVoice() {
+      const charObj = getTurnHero();
       showSubtitleAndSpeak(charObj.name, charObj.quote, 'magic', charObj.gender);
     }
 
-    function cycleSideHero(panelSide) {
-      if (panelSide === 'left') {
-        const idx = CHARACTERS.findIndex(c => c.id === activeLeftChar.id);
-        activeLeftChar = CHARACTERS[(idx + 1) % CHARACTERS.length];
-      } else {
-        const idx = CHARACTERS.findIndex(c => c.id === activeRightChar.id);
-        activeRightChar = CHARACTERS[(idx + 1) % CHARACTERS.length];
-      }
-      renderLeftHero();
-      renderRightPanelAndSockets();
-      renderCenterSingleBox();
+    function cycleMyHero() {
+      const idx = CHARACTERS.findIndex(c => c.id === appState.myHeroId);
+      const nextChar = CHARACTERS[(idx + 1) % CHARACTERS.length];
+      appState.myHeroId = nextChar.id;
+      selectedCatalogCharId = nextChar.id;
+      saveLocalAndSync(true);
     }
 
     function isAuthorizedYt() {
@@ -2127,13 +2167,15 @@
     }
 
     function saveProfile() {
-      const n = document.getElementById('input-display-name').value.trim();
+      const rawInputName = document.getElementById('input-display-name').value.trim();
+      const safeName = normalizeDisplayName(rawInputName, resolvedTg.displayName);
       const side = document.getElementById('input-faction').value;
       const vMode = document.getElementById('input-voice-mode').value;
       const snd = document.getElementById('toggle-sound').checked;
-      if (n) {
-        appState.profile.displayName = n;
-        if (cloudProfiles[currentUserId]) cloudProfiles[currentUserId].name = n;
+
+      appState.profile.displayName = safeName;
+      if (cloudProfiles[currentUserId]) {
+        cloudProfiles[currentUserId].name = safeName;
       }
       appState.profile.preferredSide = side;
       appState.profile.voiceMode = vMode;
@@ -2144,14 +2186,17 @@
     }
 
     function updateAllUI() {
+      const safeName = normalizeDisplayName(appState.profile.displayName, resolvedTg.displayName);
+      appState.profile.displayName = safeName;
+
       const myCloud = cloudProfiles[currentUserId] || { level: 1, xp: 0, score: 0 };
-      const meLobby = appState.lobbyMembers.find(m => m.id === currentUserId);
-      const mySide = (meLobby && meLobby.secretSide) || appState.profile.preferredSide || 'Gündüz';
+      const myHero = getMyHero();
+      const mySide = myHero.group || appState.profile.preferredSide || 'Gündüz';
       const dawn = computeDawnFromTurn(appState.turn);
       const maxT = Number(appState.maxTurns || 3);
 
-      document.getElementById('hud-name').textContent = appState.profile.displayName;
-      document.getElementById('hud-avatar').textContent = appState.profile.displayName.charAt(0).toUpperCase();
+      document.getElementById('hud-name').textContent = safeName;
+      document.getElementById('hud-avatar').textContent = safeName.charAt(0).toUpperCase();
       document.getElementById('hud-rank').textContent = `Lvl ${myCloud.level || 1} • ${mySide}`;
       document.getElementById('turn-counter').textContent = `ŞAFAK ${dawn} • TUR ${appState.turn || 1}/${maxT}`;
 
@@ -2183,9 +2228,9 @@
       document.getElementById('lobby-port-btn').classList.toggle('lobby-ready-pulse', allReadyLobby);
 
       document.getElementById('yt-port-btn').classList.toggle('yt-locked', !isAuthorizedYt());
-      document.getElementById('tg-detected-info').textContent = appState.profile.displayName;
+      document.getElementById('tg-detected-info').textContent = safeName;
       document.getElementById('profile-level-badge').textContent = `Level ${myCloud.level || 1} (${myCloud.xp || 0}/${(myCloud.level || 1) * 100} XP)`;
-      document.getElementById('input-display-name').value = appState.profile.displayName;
+      document.getElementById('input-display-name').value = safeName;
       document.getElementById('input-faction').value = mySide;
       document.getElementById('input-voice-mode').value = appState.profile.voiceMode || 'hero';
       document.getElementById('toggle-sound').checked = appState.profile.soundEnabled;
@@ -2193,16 +2238,15 @@
       const sortedPlayers = Object.values(cloudProfiles).sort((a, b) => (Number(b.score || 0) - Number(a.score || 0)) || (Number(b.level || 1) - Number(a.level || 1)));
       const cutoff = Math.max(1, Math.ceil(sortedPlayers.length / 2));
       document.getElementById('scoreboard-tbody').innerHTML = sortedPlayers.map((p, idx) => {
-        const lm = appState.lobbyMembers.find(x => x.id === p.id);
-        const sideRole = lm ? `${lm.secretSide} • ${lm.secretRole}` : 'Katılımcı';
+        const pName = p.id === currentUserId ? safeName : normalizeDisplayName(p.name, 'BRESKAVICA');
         const outcomeBadge = appState.gameEnded
           ? (idx < cutoff ? '<span style="color:var(--green-glow);">🏆 Kazanan</span>' : '<span style="color:var(--red-glow);">🔻 Kaybeden</span>')
           : '<span style="color:var(--blue-glow);">Sırada</span>';
         return `
           <tr>
-            <td><strong>${escapeHtml(p.handle || '@oyuncu')}</strong> <span style="color:#94a3b8;">(${escapeHtml(p.name)})</span></td>
+            <td><strong>${escapeHtml(p.handle || '@oyuncu')}</strong> <span style="color:#94a3b8;">(${escapeHtml(pName)})</span></td>
             <td style="color:var(--gold);">Lvl ${Number(p.level || 1)} (${Number(p.xp || 0)} XP)</td>
-            <td>${Number(p.score || 0)}p • ${escapeHtml(sideRole)}</td>
+            <td>${Number(p.score || 0)}p • ${escapeHtml(myHero.name)}</td>
             <td>${outcomeBadge}</td>
           </tr>
         `;
