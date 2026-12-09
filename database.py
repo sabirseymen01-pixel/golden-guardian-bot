@@ -1,5 +1,8 @@
-import os
 import datetime
+import os
+from typing import Optional
+
+from bson.binary import Binary
 from pymongo import MongoClient
 
 MONGO_URI = os.environ.get("MONGO_URI", "mongodb://localhost:27017/")
@@ -18,10 +21,68 @@ templates_col = db["templates"]
 events_col = db["events"]
 event_votes_col = db["event_votes"]
 suspicious_col = db["ai_suspicious_activity"]
+live_messages_col = db["group_live_messages"]
+live_media_col = db["group_live_media"]
 
 
 def _now_str() -> str:
     return datetime.datetime.now().strftime("%d.%m.%Y %H:%M:%S")
+
+
+def save_group_live_message(chat_id: int, item: dict):
+    try:
+        cid = int(chat_id)
+        doc = {**item, "chat_id": cid, "dt": datetime.datetime.now()}
+        msg_id = str(doc.get("id") or "")
+        if msg_id:
+            live_messages_col.update_one({"chat_id": cid, "id": msg_id}, {"$set": doc}, upsert=True)
+        else:
+            live_messages_col.insert_one(doc)
+    except Exception:
+        pass
+
+
+def get_group_live_messages(chat_id: int, limit: int = 80) -> list:
+    try:
+        cid = int(chat_id)
+        lim = max(1, min(200, int(limit or 80)))
+        rows = list(live_messages_col.find({"chat_id": cid}, {"_id": 0, "dt": 0}).sort("_id", -1).limit(lim))
+        rows.reverse()
+        return rows
+    except Exception:
+        return []
+
+
+def save_group_live_media(media_id: str, raw_bytes: bytes, content_type: str, filename: str):
+    try:
+        mid = str(media_id or "").strip()
+        if not mid or not raw_bytes:
+            return
+        live_media_col.update_one(
+            {"media_id": mid},
+            {
+                "$set": {
+                    "media_id": mid,
+                    "filename": str(filename or "media.bin"),
+                    "content_type": str(content_type or "application/octet-stream"),
+                    "bytes": Binary(raw_bytes),
+                    "updated_at": _now_str(),
+                }
+            },
+            upsert=True,
+        )
+    except Exception:
+        pass
+
+
+def get_group_live_media(media_id: str) -> Optional[dict]:
+    try:
+        mid = str(media_id or "").strip()
+        if not mid:
+            return None
+        return live_media_col.find_one({"media_id": mid, "bytes": {"$exists": True}})
+    except Exception:
+        return None
 
 
 def record_suspicious_ai_alert(user_id: int, chat_id: int, action_name: str, reason: str, risk_score: int = 85):
@@ -66,6 +127,8 @@ def init_db():
         templates_col.create_index([("chat_id", 1), ("template_id", 1)], unique=True)
         events_col.create_index("event_id", unique=True)
         event_votes_col.create_index([("event_id", 1), ("user_id", 1)], unique=True)
+        live_messages_col.create_index([("chat_id", 1), ("id", 1)])
+        live_media_col.create_index("media_id", unique=True)
     except Exception:
         pass
 
@@ -251,6 +314,8 @@ def get_group_settings(chat_id):
                 "media_url": row.get("media_url", ""),
                 "announcement_btn_text": row.get("announcement_btn_text", row.get("btn_text", "Buton")),
                 "announcement_btn_url": row.get("announcement_btn_url", row.get("btn_url", "https://t.me/")),
+                "scheduled_btn_text": row.get("scheduled_btn_text", ""),
+                "scheduled_btn_url": row.get("scheduled_btn_url", ""),
             }
     except Exception:
         pass
@@ -261,6 +326,8 @@ def get_group_settings(chat_id):
         "media_url": "",
         "announcement_btn_text": "🛡️ Golden Panel",
         "announcement_btn_url": "https://golden-guardian-bot.onrender.com/",
+        "scheduled_btn_text": "",
+        "scheduled_btn_url": "",
     }
 
 
@@ -278,6 +345,8 @@ def update_group_setting(chat_id, field, value):
                     "media_url": settings.get("media_url", ""),
                     "announcement_btn_text": settings.get("announcement_btn_text", settings["btn_text"]),
                     "announcement_btn_url": settings.get("announcement_btn_url", settings["btn_url"]),
+                    "scheduled_btn_text": settings.get("scheduled_btn_text", ""),
+                    "scheduled_btn_url": settings.get("scheduled_btn_url", ""),
                 }
             },
             upsert=True,
@@ -293,12 +362,16 @@ def get_announcement_settings(chat_id):
             return {
                 "btn_text": row.get("announcement_btn_text", row.get("btn_text", "🛡️ Golden Panel")),
                 "btn_url": row.get("announcement_btn_url", row.get("btn_url", "https://golden-guardian-bot.onrender.com/")),
+                "scheduled_btn_text": row.get("scheduled_btn_text", ""),
+                "scheduled_btn_url": row.get("scheduled_btn_url", ""),
             }
     except Exception:
         pass
     return {
         "btn_text": "🛡️ Golden Panel",
         "btn_url": "https://golden-guardian-bot.onrender.com/",
+        "scheduled_btn_text": "",
+        "scheduled_btn_url": "",
     }
 
 
