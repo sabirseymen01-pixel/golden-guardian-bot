@@ -12,8 +12,8 @@
             --gold-base: #d4af37;
             --gold-light: #f8ecbe;
             --gold-dim: rgba(212, 175, 55, 0.22);
-            --glass-panel: rgba(24, 17, 6, 0.86);
-            --glass-icon: rgba(34, 24, 9, 0.88);
+            --glass-panel: rgba(24, 17, 6, 0.84);
+            --glass-icon: rgba(34, 24, 9, 0.86);
             --danger: #ff4757;
             --success: #2ed573;
             --text-main: #f5f6fa;
@@ -112,7 +112,7 @@
             font-size: 7.5px;
             font-weight: 800;
             color: var(--gold-light);
-            background: rgba(12, 8, 3, 0.82);
+            background: rgba(12, 8, 3, 0.78);
             border: 1px solid rgba(212, 175, 55, 0.35);
             padding: 5px 8px;
             border-radius: 999px;
@@ -224,7 +224,7 @@
             inset: 0;
             width: 100vw;
             height: 100vh;
-            background: linear-gradient(160deg, #1b1306 0%, #0d0802 100%);
+            background: #050302;
             z-index: 120;
             display: none;
             flex-direction: column;
@@ -233,24 +233,21 @@
         .fullpage-port.sub-port { z-index: 180; }
         .fullpage-port.open { display: flex; }
 
-        /* FULLSCREEN PROPORTIONAL INTERFACE BACKGROUNDS */
+        /* CLEAN ARTWORK BACKDROP WITHOUT HEAVY OVERLAYS */
         .port-skin-staff .fullpage-body {
             background:
-                linear-gradient(180deg, rgba(6, 4, 2, 0.62) 0%, rgba(8, 5, 2, 0.78) 55%, rgba(5, 3, 1, 0.90) 100%),
-                url('/static/ui_staff_yetki.jpg') center / 100% 100% no-repeat,
-                linear-gradient(160deg, #1b1306 0%, #0d0802 100%);
+                url('/static/ui_staff_yetki.jpg') top center / 100% auto no-repeat,
+                #050302;
         }
         .port-skin-groups .fullpage-body {
             background:
-                linear-gradient(180deg, rgba(6, 4, 2, 0.62) 0%, rgba(8, 5, 2, 0.78) 55%, rgba(5, 3, 1, 0.90) 100%),
-                url('/static/ui_gruplar.jpg') center / 100% 100% no-repeat,
-                linear-gradient(160deg, #1b1306 0%, #0d0802 100%);
+                url('/static/ui_gruplar.jpg') top center / 100% auto no-repeat,
+                #050302;
         }
         .port-skin-logs .fullpage-body {
             background:
-                linear-gradient(180deg, rgba(6, 4, 2, 0.64) 0%, rgba(8, 5, 2, 0.80) 55%, rgba(5, 3, 1, 0.92) 100%),
-                url('/static/ui_genel_log.jpg') center / 100% 100% no-repeat,
-                linear-gradient(160deg, #1b1306 0%, #0d0802 100%);
+                url('/static/ui_genel_log.jpg') top center / 100% auto no-repeat,
+                #050302;
         }
 
         .fullpage-header {
@@ -286,60 +283,57 @@
             -webkit-overflow-scrolling: touch;
         }
 
-        /* LIVE SENSOR TELEMETRY STRIP IN PORTS */
+        /* SUBTLE LIVE SENSOR STRIP */
         .telemetry-sensor-bar {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 6px;
-            background: rgba(14, 9, 3, 0.78);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(212, 175, 55, 0.42);
-            border-radius: 12px;
-            padding: 8px 10px;
+            background: rgba(12, 8, 2, 0.42);
+            border: 1px solid rgba(212, 175, 55, 0.36);
+            border-radius: 10px;
+            padding: 6px 9px;
         }
         .sensor-cell {
             display: flex;
             flex-direction: column;
-            gap: 2px;
+            gap: 1px;
             min-width: 0;
         }
-        .sensor-lbl { font-size: 6.5px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; }
-        .sensor-val { font-size: 8px; font-weight: 900; color: var(--gold-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .sensor-lbl { font-size: 6px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; }
+        .sensor-val { font-size: 7.5px; font-weight: 900; color: var(--gold-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .sensor-val.live { color: var(--success); }
 
         input, select, textarea {
             width: 100%;
-            background: linear-gradient(145deg, rgba(44, 30, 9, 0.9), rgba(25, 17, 5, 0.95));
-            border: 1.5px solid rgba(212, 175, 55, 0.62);
-            border-radius: 10px;
-            padding: 10px 12px;
+            background: rgba(14, 9, 3, 0.56);
+            border: 1.2px solid rgba(212, 175, 55, 0.55);
+            border-radius: 9px;
+            padding: 8px 11px;
             color: var(--gold-light);
-            font-size: 9px;
+            font-size: 8.5px;
             font-weight: 700;
             outline: none;
-            margin-bottom: 6px;
-            box-shadow: inset 0 1px 0 rgba(248, 236, 190, 0.18);
+            margin-bottom: 5px;
         }
-        input::placeholder, textarea::placeholder { color: rgba(248, 236, 190, 0.48); font-weight: 500; }
-        select option { background: #221706; color: var(--gold-light); }
+        input::placeholder, textarea::placeholder { color: rgba(248, 236, 190, 0.5); font-weight: 500; }
+        select option { background: #181004; color: var(--gold-light); }
 
         input[type="range"] {
             padding: 4px 0;
             background: transparent;
             border: none;
-            box-shadow: none;
             accent-color: var(--gold-base);
         }
 
         .gold-btn {
             width: 100%;
-            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-base) 100%);
+            background: linear-gradient(135deg, rgba(248, 236, 190, 0.92) 0%, rgba(212, 175, 55, 0.92) 100%);
             color: #140d02;
             border: none;
-            padding: 10px 12px;
-            border-radius: 10px;
+            padding: 8px 11px;
+            border-radius: 9px;
             font-weight: 900;
-            font-size: 8.5px;
+            font-size: 8px;
             cursor: pointer;
             text-transform: uppercase;
             transition: transform 0.1s ease, opacity 0.12s ease;
@@ -350,10 +344,10 @@
         .modal-tabs { display: flex; gap: 5px; overflow-x: auto; flex-shrink: 0; }
         .modal-tab {
             flex: 1;
-            background: rgba(36, 25, 8, 0.85);
-            border: 1.5px solid rgba(212, 175, 55, 0.42);
+            background: rgba(16, 11, 3, 0.52);
+            border: 1.2px solid rgba(212, 175, 55, 0.4);
             color: var(--text-muted);
-            padding: 7px 6px;
+            padding: 6px 6px;
             font-size: 7px;
             font-weight: 800;
             border-radius: 8px;
@@ -362,73 +356,72 @@
             text-transform: uppercase;
             white-space: nowrap;
         }
-        .modal-tab.active { background: linear-gradient(135deg, rgba(212,175,55,0.35), rgba(140,108,24,0.28)); color: var(--gold-light); border-color: var(--gold-light); }
-        .modal-tab-content { display: none; flex-direction: column; gap: 8px; }
+        .modal-tab.active { background: rgba(212, 175, 55, 0.28); color: var(--gold-light); border-color: var(--gold-light); }
+        .modal-tab-content { display: none; flex-direction: column; gap: 7px; }
         .modal-tab-content.active { display: flex; }
 
+        /* LIGHTWEIGHT SLOT CONTAINERS THAT LET ARTWORK SHOW THROUGH */
         .staff-card-box {
-            background: linear-gradient(145deg, rgba(32, 22, 7, 0.86), rgba(16, 11, 3, 0.90));
-            backdrop-filter: blur(8px);
-            border: 1.5px solid var(--border-gold);
-            border-radius: 12px;
-            padding: 11px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        .staff-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-        .staff-card-name { font-size: 9.5px; font-weight: 900; color: var(--gold-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .staff-card-sub { font-size: 7.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .status-pill-row { display: flex; flex-wrap: wrap; gap: 6px; font-size: 7.5px; font-weight: 800; }
-        .status-chip { padding: 4px 8px; border-radius: 7px; border: 1px solid rgba(212,175,55,0.4); background: rgba(24,17,5,0.88); }
-        .status-chip.on { color: var(--success); border-color: rgba(46,213,115,0.55); }
-        .status-chip.off { color: var(--danger); border-color: rgba(255,71,87,0.55); }
-
-        .perm-btn-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-        .log-item { background: rgba(22, 15, 5, 0.86); backdrop-filter: blur(6px); border-left: 3px solid var(--gold-base); padding: 8px 10px; border-radius: 8px; font-size: 8px; border: 1px solid rgba(212,175,55,0.35); display: flex; flex-direction: column; gap: 3px; cursor: pointer; }
-        .group-card { background: linear-gradient(145deg, rgba(34, 24, 8, 0.86), rgba(18, 12, 4, 0.90)); backdrop-filter: blur(8px); border: 1.5px solid var(--border-gold); border-radius: 12px; padding: 11px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; gap: 8px; }
-        .group-meta { display: flex; align-items: center; gap: 10px; overflow: hidden; flex: 1; min-width: 0; }
-        .group-avatar { width: 34px; height: 34px; border-radius: 50%; background: #171004; border: 1.5px solid var(--gold-base); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .group-title { font-size: 9.5px; font-weight: 800; color: var(--gold-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-        /* LIVE GROUP CHAT & MEDIA STREAM */
-        .live-chat-feed {
-            max-height: 230px;
-            overflow-y: auto;
+            background: rgba(14, 9, 3, 0.44);
+            border: 1px solid rgba(212, 175, 55, 0.42);
+            border-radius: 11px;
+            padding: 9px 10px;
             display: flex;
             flex-direction: column;
             gap: 6px;
-            padding: 8px;
-            border-radius: 10px;
-            background: rgba(10, 7, 2, 0.85);
-            border: 1px solid rgba(212, 175, 55, 0.35);
         }
-        .live-msg-bubble {
-            background: rgba(34, 24, 8, 0.9);
-            border: 1px solid rgba(212, 175, 55, 0.28);
-            border-radius: 9px;
-            padding: 7px 9px;
-            font-size: 8px;
+        .staff-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .staff-card-name { font-size: 9px; font-weight: 900; color: var(--gold-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .staff-card-sub { font-size: 7px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .status-pill-row { display: flex; flex-wrap: wrap; gap: 5px; font-size: 7px; font-weight: 800; }
+        .status-chip { padding: 3px 7px; border-radius: 6px; border: 1px solid rgba(212,175,55,0.35); background: rgba(12, 8, 2, 0.52); }
+        .status-chip.on { color: var(--success); border-color: rgba(46,213,115,0.5); }
+        .status-chip.off { color: var(--danger); border-color: rgba(255,71,87,0.5); }
+
+        .perm-btn-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+        .log-item { background: rgba(14, 9, 3, 0.46); border-left: 2.5px solid var(--gold-base); padding: 7px 9px; border-radius: 8px; font-size: 7.5px; border: 1px solid rgba(212,175,55,0.3); display: flex; flex-direction: column; gap: 2px; cursor: pointer; }
+        .group-card { background: rgba(14, 9, 3, 0.46); border: 1px solid rgba(212, 175, 55, 0.42); border-radius: 11px; padding: 9px 10px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; gap: 8px; }
+        .group-meta { display: flex; align-items: center; gap: 9px; overflow: hidden; flex: 1; min-width: 0; }
+        .group-avatar { width: 32px; height: 32px; border-radius: 50%; background: rgba(14, 9, 3, 0.65); border: 1.2px solid var(--gold-base); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 14px; }
+        .group-title { font-size: 9px; font-weight: 800; color: var(--gold-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        .live-chat-feed {
+            max-height: 210px;
+            overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 5px;
+            padding: 7px;
+            border-radius: 9px;
+            background: rgba(10, 7, 2, 0.48);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        .live-msg-bubble {
+            background: rgba(20, 14, 5, 0.56);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 8px;
+            padding: 6px 8px;
+            font-size: 7.5px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
         }
         .live-msg-bubble.outgoing {
             border-color: rgba(46, 213, 115, 0.45);
-            background: rgba(20, 32, 16, 0.78);
+            background: rgba(16, 28, 12, 0.52);
         }
-        .live-msg-head { display: flex; justify-content: space-between; font-size: 7px; font-weight: 800; color: var(--gold-light); }
-        .live-msg-img { max-width: 100%; max-height: 150px; border-radius: 7px; object-fit: cover; }
-        .live-msg-video { max-width: 100%; max-height: 160px; border-radius: 7px; background: #000; }
-        .live-msg-audio { width: 100%; height: 30px; }
-        .cmd-quick-grid { display: flex; flex-wrap: wrap; gap: 5px; }
+        .live-msg-head { display: flex; justify-content: space-between; font-size: 6.5px; font-weight: 800; color: var(--gold-light); }
+        .live-msg-img { max-width: 100%; max-height: 140px; border-radius: 6px; object-fit: cover; }
+        .live-msg-video { max-width: 100%; max-height: 150px; border-radius: 6px; background: #000; }
+        .live-msg-audio { width: 100%; height: 28px; }
+        .cmd-quick-grid { display: flex; flex-wrap: wrap; gap: 4px; }
         .cmd-chip-btn {
-            background: rgba(212, 175, 55, 0.16);
+            background: rgba(212, 175, 55, 0.14);
             color: var(--gold-light);
-            border: 1px solid rgba(212, 175, 55, 0.48);
-            border-radius: 7px;
-            padding: 4px 7px;
-            font-size: 7px;
+            border: 1px solid rgba(212, 175, 55, 0.42);
+            border-radius: 6px;
+            padding: 4px 6px;
+            font-size: 6.5px;
             font-weight: 800;
             cursor: pointer;
         }
@@ -494,7 +487,7 @@
         <div class="home-dock" id="staffPagerDots"></div>
     </main>
 
-    <!-- ⚜️ TAM SAYFA STAFF & GRUP BAZLI BAN/MUTE PORTU -->
+    <!-- ⚜️ STAFF YETKİ PORTU -->
     <div class="fullpage-port port-skin-staff" id="staffModal">
         <div class="fullpage-header">
             <div class="fullpage-title">⚜️ Yetkili Matrisi • Ban / Mute</div>
@@ -519,16 +512,16 @@
                 <select id="permTargetGroupSelect" onchange="renderStaffPermissionCards()">
                     <option value="0">🌐 Tüm Gruplar (Global Yetki)</option>
                 </select>
-                <div id="permLastActionBanner" style="font-size:8px; color:var(--success); font-weight:800;">
+                <div id="permLastActionBanner" style="font-size:7.5px; color:var(--success); font-weight:800;">
                     Durum: Hazır — Yetki butonuna bastığınızda değişiklik veritabanına işlenir ve anında güncellenir.
                 </div>
             </div>
 
-            <div id="staffListContainer" style="display:flex; flex-direction:column; gap:8px;"></div>
+            <div id="staffListContainer" style="display:flex; flex-direction:column; gap:7px;"></div>
         </div>
     </div>
 
-    <!-- 🛡️ TAM SAYFA GRUPLAR PORTU -->
+    <!-- 🛡️ GRUPLAR PORTU -->
     <div class="fullpage-port port-skin-groups" id="groupsModal">
         <div class="fullpage-header">
             <div class="fullpage-title">🛡️ Yörünge Grupları</div>
@@ -542,11 +535,11 @@
             </div>
 
             <input type="text" id="groupSearchInput" placeholder="Grup adı veya ID ile ara..." oninput="filterGroupsList()">
-            <div id="groupsListContainer" style="display:flex; flex-direction:column; gap:8px;"></div>
+            <div id="groupsListContainer" style="display:flex; flex-direction:column; gap:7px;"></div>
         </div>
     </div>
 
-    <!-- 🛡️ TAM SAYFA GRUP DETAY PORTU -->
+    <!-- 🛡️ GRUP DETAY PORTU -->
     <div class="fullpage-port sub-port port-skin-groups" id="groupDetailModal">
         <div class="fullpage-header">
             <div class="fullpage-title" id="groupDetailHeaderTitle">🛡️ GRUP DETAYI</div>
@@ -589,7 +582,7 @@
                         <input type="text" id="liveChatBtnText" placeholder="Buton metni (ops.)" style="margin-bottom:0;">
                         <input type="text" id="liveChatBtnUrl" placeholder="Buton linki (ops.)" style="margin-bottom:0;">
                     </div>
-                    <label style="display:flex; align-items:center; gap:6px; font-size:8px; color:var(--gold-light); font-weight:800;">
+                    <label style="display:flex; align-items:center; gap:6px; font-size:7.5px; color:var(--gold-light); font-weight:800;">
                         <input type="checkbox" id="liveChatPinChk" style="width:auto; margin:0;"> Gruba Sabitle (Pin)
                     </label>
                     <button class="gold-btn" onclick="sendGroupLiveMessage(this)">Gruba Canlı Gönder 🚀</button>
@@ -688,7 +681,7 @@
         </div>
     </div>
 
-    <!-- 📜 TAM SAYFA LOGLAR PORTU -->
+    <!-- 📜 GENEL LOG PORTU -->
     <div class="fullpage-port port-skin-logs" id="logsModal">
         <div class="fullpage-header">
             <div class="fullpage-title">📜 Canlı Genel Loglar</div>
