@@ -12,7 +12,7 @@
             --gold-base: #d4af37;
             --gold-light: #f8ecbe;
             --gold-dim: rgba(212, 175, 55, 0.22);
-            --glass-panel: rgba(24, 17, 6, 0.92);
+            --glass-panel: rgba(24, 17, 6, 0.86);
             --glass-icon: rgba(34, 24, 9, 0.88);
             --danger: #ff4757;
             --success: #2ed573;
@@ -50,6 +50,7 @@
             align-items: center;
             padding: 10px 14px;
             background: var(--glass-panel);
+            backdrop-filter: blur(12px);
             border-radius: 14px;
             border: 1.5px solid var(--border-gold);
             flex-shrink: 0;
@@ -92,6 +93,7 @@
             width: 100%;
             max-width: 390px;
             background: var(--glass-panel);
+            backdrop-filter: blur(12px);
             border: 1.5px solid var(--border-gold);
             border-radius: 14px;
             padding: 11px 14px;
@@ -99,10 +101,35 @@
             align-items: center;
             justify-content: space-between;
             flex-shrink: 0;
+            gap: 10px;
         }
         .widget-info h3 { font-size: 10px; color: var(--gold-light); font-weight: 900; text-transform: uppercase; }
         .widget-info p { font-size: 8px; color: var(--text-muted); margin-top: 2px; }
-        .widget-status-dot { width: 8px; height: 8px; background: var(--success); border-radius: 50%; box-shadow: 0 0 10px var(--success); }
+        .live-sensor-cluster {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 7.5px;
+            font-weight: 800;
+            color: var(--gold-light);
+            background: rgba(12, 8, 3, 0.82);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            padding: 5px 8px;
+            border-radius: 999px;
+            flex-shrink: 0;
+        }
+        .widget-status-dot {
+            width: 7px;
+            height: 7px;
+            background: var(--success);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--success);
+            animation: sensorPulse 1.6s infinite ease-in-out;
+        }
+        @keyframes sensorPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.35); opacity: 0.55; }
+        }
 
         .pager-viewport {
             width: 100%;
@@ -135,22 +162,28 @@
         .app-icon-card { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; width: 100%; transition: transform 0.12s ease; }
         .app-icon-card:active { transform: scale(0.92); }
         .app-icon-box {
-            width: 56px;
-            height: 56px;
-            background: var(--glass-icon);
-            border-radius: 15px;
+            width: 58px;
+            height: 58px;
+            background:
+                linear-gradient(160deg, rgba(248, 236, 190, 0.14), rgba(14, 9, 3, 0.72)),
+                var(--glass-icon);
+            backdrop-filter: blur(8px);
+            border-radius: 16px;
             border: 1.5px solid var(--border-gold);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 22px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(248, 236, 190, 0.28);
+            position: relative;
+            overflow: hidden;
         }
 
         .empty-plus-card { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; pointer-events: none; }
         .empty-plus-box {
-            width: 56px;
-            height: 56px;
-            border-radius: 15px;
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
             background: rgba(212, 175, 55, 0.05);
             border: 1.5px dashed rgba(212, 175, 55, 0.3);
             display: flex;
@@ -199,6 +232,27 @@
         }
         .fullpage-port.sub-port { z-index: 180; }
         .fullpage-port.open { display: flex; }
+
+        /* FULLSCREEN PROPORTIONAL INTERFACE BACKGROUNDS */
+        .port-skin-staff .fullpage-body {
+            background:
+                linear-gradient(180deg, rgba(6, 4, 2, 0.62) 0%, rgba(8, 5, 2, 0.78) 55%, rgba(5, 3, 1, 0.90) 100%),
+                url('/static/ui_staff_yetki.jpg') center / 100% 100% no-repeat,
+                linear-gradient(160deg, #1b1306 0%, #0d0802 100%);
+        }
+        .port-skin-groups .fullpage-body {
+            background:
+                linear-gradient(180deg, rgba(6, 4, 2, 0.62) 0%, rgba(8, 5, 2, 0.78) 55%, rgba(5, 3, 1, 0.90) 100%),
+                url('/static/ui_gruplar.jpg') center / 100% 100% no-repeat,
+                linear-gradient(160deg, #1b1306 0%, #0d0802 100%);
+        }
+        .port-skin-logs .fullpage-body {
+            background:
+                linear-gradient(180deg, rgba(6, 4, 2, 0.64) 0%, rgba(8, 5, 2, 0.80) 55%, rgba(5, 3, 1, 0.92) 100%),
+                url('/static/ui_genel_log.jpg') center / 100% 100% no-repeat,
+                linear-gradient(160deg, #1b1306 0%, #0d0802 100%);
+        }
+
         .fullpage-header {
             padding: 12px 16px;
             background: linear-gradient(90deg, rgba(42, 29, 8, 0.96), rgba(24, 16, 5, 0.98));
@@ -222,11 +276,40 @@
             cursor: pointer;
             flex-shrink: 0;
         }
-        .fullpage-body { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; -webkit-overflow-scrolling: touch; }
+        .fullpage-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* LIVE SENSOR TELEMETRY STRIP IN PORTS */
+        .telemetry-sensor-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            background: rgba(14, 9, 3, 0.78);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(212, 175, 55, 0.42);
+            border-radius: 12px;
+            padding: 8px 10px;
+        }
+        .sensor-cell {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+        .sensor-lbl { font-size: 6.5px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; }
+        .sensor-val { font-size: 8px; font-weight: 900; color: var(--gold-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .sensor-val.live { color: var(--success); }
 
         input, select, textarea {
             width: 100%;
-            background: linear-gradient(145deg, rgba(44, 30, 9, 0.92), rgba(25, 17, 5, 0.96));
+            background: linear-gradient(145deg, rgba(44, 30, 9, 0.9), rgba(25, 17, 5, 0.95));
             border: 1.5px solid rgba(212, 175, 55, 0.62);
             border-radius: 10px;
             padding: 10px 12px;
@@ -239,6 +322,14 @@
         }
         input::placeholder, textarea::placeholder { color: rgba(248, 236, 190, 0.48); font-weight: 500; }
         select option { background: #221706; color: var(--gold-light); }
+
+        input[type="range"] {
+            padding: 4px 0;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            accent-color: var(--gold-base);
+        }
 
         .gold-btn {
             width: 100%;
@@ -276,7 +367,8 @@
         .modal-tab-content.active { display: flex; }
 
         .staff-card-box {
-            background: linear-gradient(145deg, rgba(36, 25, 8, 0.92), rgba(20, 14, 4, 0.96));
+            background: linear-gradient(145deg, rgba(32, 22, 7, 0.86), rgba(16, 11, 3, 0.90));
+            backdrop-filter: blur(8px);
             border: 1.5px solid var(--border-gold);
             border-radius: 12px;
             padding: 11px;
@@ -288,16 +380,23 @@
         .staff-card-name { font-size: 9.5px; font-weight: 900; color: var(--gold-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .staff-card-sub { font-size: 7.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .status-pill-row { display: flex; flex-wrap: wrap; gap: 6px; font-size: 7.5px; font-weight: 800; }
-        .status-chip { padding: 4px 8px; border-radius: 7px; border: 1px solid rgba(212,175,55,0.4); background: rgba(24,17,5,0.9); }
+        .status-chip { padding: 4px 8px; border-radius: 7px; border: 1px solid rgba(212,175,55,0.4); background: rgba(24,17,5,0.88); }
         .status-chip.on { color: var(--success); border-color: rgba(46,213,115,0.55); }
         .status-chip.off { color: var(--danger); border-color: rgba(255,71,87,0.55); }
 
         .perm-btn-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-        .log-item { background: rgba(26, 18, 6, 0.92); border-left: 3px solid var(--gold-base); padding: 8px 10px; border-radius: 8px; font-size: 8px; border: 1px solid rgba(212,175,55,0.35); display: flex; flex-direction: column; gap: 3px; cursor: pointer; }
-        .group-card { background: linear-gradient(145deg, rgba(38, 27, 9, 0.9), rgba(22, 15, 5, 0.95)); border: 1.5px solid var(--border-gold); border-radius: 12px; padding: 11px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; gap: 8px; }
+        .log-item { background: rgba(22, 15, 5, 0.86); backdrop-filter: blur(6px); border-left: 3px solid var(--gold-base); padding: 8px 10px; border-radius: 8px; font-size: 8px; border: 1px solid rgba(212,175,55,0.35); display: flex; flex-direction: column; gap: 3px; cursor: pointer; }
+        .group-card { background: linear-gradient(145deg, rgba(34, 24, 8, 0.86), rgba(18, 12, 4, 0.90)); backdrop-filter: blur(8px); border: 1.5px solid var(--border-gold); border-radius: 12px; padding: 11px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; gap: 8px; }
         .group-meta { display: flex; align-items: center; gap: 10px; overflow: hidden; flex: 1; min-width: 0; }
         .group-avatar { width: 34px; height: 34px; border-radius: 50%; background: #171004; border: 1.5px solid var(--gold-base); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .group-title { font-size: 9.5px; font-weight: 800; color: var(--gold-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        .eq-wave-row { display: flex; align-items: flex-end; gap: 3px; height: 16px; }
+        .eq-wave-bar { width: 4px; height: 6px; border-radius: 2px; background: var(--gold-base); transition: height 0.16s ease; }
+        .eq-wave-row.playing .eq-wave-bar:nth-child(1) { height: 14px; }
+        .eq-wave-row.playing .eq-wave-bar:nth-child(2) { height: 9px; }
+        .eq-wave-row.playing .eq-wave-bar:nth-child(3) { height: 16px; }
+        .eq-wave-row.playing .eq-wave-bar:nth-child(4) { height: 11px; }
 
         .toast-popup {
             position: fixed;
@@ -339,7 +438,11 @@
                 <h3>Otonom Kalkan Aktif</h3>
                 <p id="widgetGroupCount">Yörünge taranıyor...</p>
             </div>
-            <div class="widget-status-dot"></div>
+            <div class="live-sensor-cluster">
+                <span class="widget-status-dot"></span>
+                <span id="liveClockSensor">--:--:--</span>
+                <span id="liveAudioSensor">🎵 %75</span>
+            </div>
         </div>
 
         <div class="pager-viewport" id="staffPagerViewport">
@@ -350,12 +453,18 @@
     </main>
 
     <!-- ⚜️ TAM SAYFA STAFF & GRUP BAZLI BAN/MUTE PORTU -->
-    <div class="fullpage-port" id="staffModal">
+    <div class="fullpage-port port-skin-staff" id="staffModal">
         <div class="fullpage-header">
             <div class="fullpage-title">⚜️ Yetkili Matrisi • Ban / Mute</div>
             <button class="fullpage-exit-btn" onclick="closePort('staffModal')">ÇIKIŞ</button>
         </div>
         <div class="fullpage-body">
+            <div class="telemetry-sensor-bar">
+                <div class="sensor-cell"><span class="sensor-lbl">Sensör</span><span class="sensor-val live" id="staffSensorState">AKTİF</span></div>
+                <div class="sensor-cell"><span class="sensor-lbl">Kayıtlı Staff</span><span class="sensor-val" id="staffSensorCount">0</span></div>
+                <div class="sensor-cell"><span class="sensor-lbl">Nabız</span><span class="sensor-val" id="staffSensorClock">--:--</span></div>
+            </div>
+
             <div class="staff-card-box">
                 <div class="staff-card-name">Yeni Muhafız / Yönetici Ekle</div>
                 <input type="text" id="staffInputId" placeholder="Kullanıcı ID veya @username">
@@ -378,27 +487,38 @@
     </div>
 
     <!-- 🛡️ TAM SAYFA GRUPLAR PORTU -->
-    <div class="fullpage-port" id="groupsModal">
+    <div class="fullpage-port port-skin-groups" id="groupsModal">
         <div class="fullpage-header">
             <div class="fullpage-title">🛡️ Yörünge Grupları</div>
             <button class="fullpage-exit-btn" onclick="closePort('groupsModal')">ÇIKIŞ</button>
         </div>
         <div class="fullpage-body">
+            <div class="telemetry-sensor-bar">
+                <div class="sensor-cell"><span class="sensor-lbl">Canlı Hat</span><span class="sensor-val live">SENKRON</span></div>
+                <div class="sensor-cell"><span class="sensor-lbl">Aktif Grup</span><span class="sensor-val" id="groupsSensorCount">0</span></div>
+                <div class="sensor-cell"><span class="sensor-lbl">Son Tarama</span><span class="sensor-val" id="groupsSensorClock">--:--</span></div>
+            </div>
+
             <input type="text" id="groupSearchInput" placeholder="Grup adı veya ID ile ara..." oninput="filterGroupsList()">
             <div id="groupsListContainer" style="display:flex; flex-direction:column; gap:8px;"></div>
         </div>
     </div>
 
     <!-- 🛡️ TAM SAYFA GRUP DETAY PORTU -->
-    <div class="fullpage-port sub-port" id="groupDetailModal">
+    <div class="fullpage-port sub-port port-skin-groups" id="groupDetailModal">
         <div class="fullpage-header">
             <div class="fullpage-title" id="groupDetailHeaderTitle">🛡️ GRUP DETAYI</div>
             <button class="fullpage-exit-btn" onclick="closePort('groupDetailModal')">ÇIKIŞ</button>
         </div>
         <div class="fullpage-body">
             <div class="staff-card-box">
-                <div class="staff-card-name" id="groupDetailName">-</div>
-                <div class="staff-card-sub" id="groupDetailId">ID: -</div>
+                <div class="staff-card-top">
+                    <div style="min-width:0;">
+                        <div class="staff-card-name" id="groupDetailName">-</div>
+                        <div class="staff-card-sub" id="groupDetailId">ID: -</div>
+                    </div>
+                    <div class="live-sensor-cluster"><span class="widget-status-dot"></span><span>CANLI</span></div>
+                </div>
             </div>
 
             <div class="modal-tabs">
@@ -432,13 +552,65 @@
         </div>
     </div>
 
+    <!-- 🎵 AYRI LOBİ MÜZİĞİ PORTU -->
+    <div class="fullpage-port" id="musicModal">
+        <div class="fullpage-header">
+            <div class="fullpage-title">🎵 Lobi Müziği • Canlı Ses Portu</div>
+            <button class="fullpage-exit-btn" onclick="closePort('musicModal')">ÇIKIŞ</button>
+        </div>
+        <div class="fullpage-body">
+            <div class="telemetry-sensor-bar">
+                <div class="sensor-cell"><span class="sensor-lbl">Akış</span><span class="sensor-val live" id="musicSensorStatus">HAZIR</span></div>
+                <div class="sensor-cell"><span class="sensor-lbl">Ses Seviyesi</span><span class="sensor-val" id="musicSensorVol">%75</span></div>
+                <div class="sensor-cell"><span class="sensor-lbl">Tekrar</span><span class="sensor-val" id="musicSensorLoop">AÇIK</span></div>
+            </div>
+
+            <div class="staff-card-box">
+                <div class="staff-card-top">
+                    <div style="min-width:0; flex:1;">
+                        <div class="staff-card-name" id="musicTrackTitle">Lobi Parçası Seçilmedi</div>
+                        <div class="staff-card-sub" id="musicTrackMeta">MP3 yükleyerek tüm ekranlarda kesintisiz yayınla</div>
+                    </div>
+                    <div class="eq-wave-row" id="musicEqBars">
+                        <span class="eq-wave-bar"></span>
+                        <span class="eq-wave-bar"></span>
+                        <span class="eq-wave-bar"></span>
+                        <span class="eq-wave-bar"></span>
+                    </div>
+                </div>
+
+                <input type="file" id="lobbyMp3FileInput" accept="audio/*,.mp3" onchange="handleLobbyMp3Upload(this)">
+
+                <div class="perm-btn-pair">
+                    <button class="gold-btn" onclick="toggleLobbyMusicPlay()">▶ / ⏸ Çal - Duraklat</button>
+                    <button class="gold-btn" id="lobbyLoopBtn" onclick="toggleLobbyMusicLoop()">🔁 Tekrar: Açık</button>
+                </div>
+
+                <div style="margin-top:4px;">
+                    <div class="staff-card-top" style="margin-bottom:2px;">
+                        <span class="staff-card-name">Ses Ayarı (Canlı Senkron)</span>
+                        <span class="staff-card-name" id="lobbyVolPercentLabel">%75</span>
+                    </div>
+                    <input type="range" id="lobbyVolumeSlider" min="0" max="100" value="75" oninput="applyLobbyVolume(this.value)">
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- 📜 TAM SAYFA LOGLAR PORTU -->
-    <div class="fullpage-port" id="logsModal">
+    <div class="fullpage-port port-skin-logs" id="logsModal">
         <div class="fullpage-header">
             <div class="fullpage-title">📜 Canlı Genel Loglar</div>
             <button class="fullpage-exit-btn" onclick="closePort('logsModal')">ÇIKIŞ</button>
         </div>
-        <div class="fullpage-body" id="globalLogsContainer"></div>
+        <div class="fullpage-body">
+            <div class="telemetry-sensor-bar">
+                <div class="sensor-cell"><span class="sensor-lbl">Denetim</span><span class="sensor-val live">CANLI</span></div>
+                <div class="sensor-cell"><span class="sensor-lbl">Kayıt Sayısı</span><span class="sensor-val" id="logsSensorCount">0</span></div>
+                <div class="sensor-cell"><span class="sensor-lbl">Saat</span><span class="sensor-val" id="logsSensorClock">--:--</span></div>
+            </div>
+            <div id="globalLogsContainer" style="display:flex; flex-direction:column; gap:6px;"></div>
+        </div>
     </div>
 
     <script>
@@ -454,6 +626,183 @@
         let currentStaffPage = 0;
         let activeDetailGroupId = 0;
         let activeDetailGroupTitle = "";
+
+        /* LOBBY MUSIC STATE & LIVE SYNC MIDDLEWARE */
+        const LOBBY_MUSIC_KEY = "gg_lobby_music_sync_v1";
+        const lobbyAudio = new Audio();
+        let lobbyMusicState = {
+            title: "Lobi Parçası Seçilmedi",
+            src: "",
+            volume: 0.75,
+            playing: false,
+            loop: true,
+            updatedAt: Date.now()
+        };
+        let musicChannel = null;
+        try {
+            if ("BroadcastChannel" in window) {
+                musicChannel = new BroadcastChannel("gg_lobby_music_channel");
+                musicChannel.onmessage = (ev) => {
+                    if (ev && ev.data) syncLobbyMusicFromRemote(ev.data, false);
+                };
+            }
+        } catch (e) {}
+
+        function loadSavedLobbyMusic() {
+            try {
+                const raw = localStorage.getItem(LOBBY_MUSIC_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    lobbyMusicState = { ...lobbyMusicState, ...parsed };
+                }
+            } catch (e) {}
+            lobbyAudio.volume = Math.max(0, Math.min(1, Number(lobbyMusicState.volume ?? 0.75)));
+            lobbyAudio.loop = Boolean(lobbyMusicState.loop ?? true);
+            if (lobbyMusicState.src && lobbyAudio.src !== lobbyMusicState.src) {
+                lobbyAudio.src = lobbyMusicState.src;
+            }
+            updateLobbyMusicUI();
+            if (lobbyMusicState.playing && lobbyMusicState.src) {
+                lobbyAudio.play().catch(() => {});
+            }
+        }
+
+        function broadcastLobbyMusicState(pushLocal = true) {
+            lobbyMusicState.updatedAt = Date.now();
+            if (pushLocal) {
+                try { localStorage.setItem(LOBBY_MUSIC_KEY, JSON.stringify(lobbyMusicState)); } catch (e) {}
+                try { if (musicChannel) musicChannel.postMessage(lobbyMusicState); } catch (e) {}
+            }
+            updateLobbyMusicUI();
+        }
+
+        function syncLobbyMusicFromRemote(remoteState, applyPlay = true) {
+            if (!remoteState) return;
+            const prevSrc = lobbyMusicState.src;
+            lobbyMusicState = { ...lobbyMusicState, ...remoteState };
+            lobbyAudio.volume = Math.max(0, Math.min(1, Number(lobbyMusicState.volume ?? 0.75)));
+            lobbyAudio.loop = Boolean(lobbyMusicState.loop ?? true);
+            if (lobbyMusicState.src && lobbyMusicState.src !== prevSrc) {
+                lobbyAudio.src = lobbyMusicState.src;
+            }
+            if (applyPlay) {
+                if (lobbyMusicState.playing && lobbyAudio.src) {
+                    lobbyAudio.play().catch(() => {});
+                } else if (!lobbyMusicState.playing) {
+                    lobbyAudio.pause();
+                }
+            }
+            updateLobbyMusicUI();
+        }
+
+        function updateLobbyMusicUI() {
+            const pct = Math.round((lobbyMusicState.volume ?? 0.75) * 100);
+            const isPlaying = Boolean(lobbyMusicState.playing && !lobbyAudio.paused);
+            const isLoop = Boolean(lobbyMusicState.loop);
+
+            const slider = document.getElementById('lobbyVolumeSlider');
+            if (slider && Number(slider.value) !== pct) slider.value = pct;
+
+            const pctLabel = document.getElementById('lobbyVolPercentLabel');
+            if (pctLabel) pctLabel.innerText = `%${pct}`;
+
+            const sensorVol = document.getElementById('musicSensorVol');
+            if (sensorVol) sensorVol.innerText = `%${pct}`;
+
+            const liveAudioSensor = document.getElementById('liveAudioSensor');
+            if (liveAudioSensor) liveAudioSensor.innerText = `🎵 ${isPlaying ? '▶' : '⏸'} %${pct}`;
+
+            const titleEl = document.getElementById('musicTrackTitle');
+            if (titleEl) titleEl.innerText = lobbyMusicState.title || "Lobi Parçası Seçilmedi";
+
+            const statusEl = document.getElementById('musicSensorStatus');
+            if (statusEl) statusEl.innerText = isPlaying ? "ÇALIYOR" : "BEKLEMEDE";
+
+            const loopLabel = document.getElementById('musicSensorLoop');
+            if (loopLabel) loopLabel.innerText = isLoop ? "AÇIK" : "KAPALI";
+
+            const loopBtn = document.getElementById('lobbyLoopBtn');
+            if (loopBtn) loopBtn.innerText = `🔁 Tekrar: ${isLoop ? 'Açık' : 'Kapalı'}`;
+
+            const eqRow = document.getElementById('musicEqBars');
+            if (eqRow) eqRow.classList.toggle('playing', isPlaying);
+        }
+
+        function handleLobbyMp3Upload(inputEl) {
+            const file = inputEl && inputEl.files && inputEl.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                if (!ev.target || !ev.target.result) return;
+                lobbyMusicState.title = file.name;
+                lobbyMusicState.src = String(ev.target.result);
+                lobbyMusicState.playing = true;
+                lobbyAudio.src = lobbyMusicState.src;
+                lobbyAudio.loop = Boolean(lobbyMusicState.loop);
+                lobbyAudio.volume = Number(lobbyMusicState.volume ?? 0.75);
+                lobbyAudio.play().catch(() => {});
+                broadcastLobbyMusicState(true);
+                showToast(`🎵 Lobi müziği yüklendi: ${file.name}`);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function toggleLobbyMusicPlay() {
+            if (!lobbyAudio.src && lobbyMusicState.src) {
+                lobbyAudio.src = lobbyMusicState.src;
+            }
+            if (!lobbyAudio.src) {
+                return showToast("⚠️ Önce bir MP3 dosyası seçin.");
+            }
+            if (lobbyAudio.paused) {
+                lobbyAudio.volume = Number(lobbyMusicState.volume ?? 0.75);
+                lobbyAudio.loop = Boolean(lobbyMusicState.loop);
+                lobbyAudio.play().catch(() => {});
+                lobbyMusicState.playing = true;
+            } else {
+                lobbyAudio.pause();
+                lobbyMusicState.playing = false;
+            }
+            broadcastLobbyMusicState(true);
+        }
+
+        function toggleLobbyMusicLoop() {
+            lobbyMusicState.loop = !Boolean(lobbyMusicState.loop);
+            lobbyAudio.loop = lobbyMusicState.loop;
+            broadcastLobbyMusicState(true);
+            showToast(`🔁 Lobi müziği tekrarı: ${lobbyMusicState.loop ? 'Açık' : 'Kapalı'}`);
+        }
+
+        function applyLobbyVolume(rawVal) {
+            const pct = Math.max(0, Math.min(100, Number(rawVal || 0)));
+            const vol = pct / 100;
+            lobbyMusicState.volume = vol;
+            lobbyAudio.volume = vol;
+            broadcastLobbyMusicState(true);
+        }
+
+        window.addEventListener("storage", (ev) => {
+            if (ev.key === LOBBY_MUSIC_KEY && ev.newValue) {
+                try { syncLobbyMusicFromRemote(JSON.parse(ev.newValue), true); } catch (e) {}
+            }
+        });
+
+        /* LIVE SENSOR TELEMETRY CLOCK */
+        function tickLiveSensors() {
+            const now = new Date();
+            const fullClock = now.toTimeString().slice(0, 8);
+            const shortClock = now.toTimeString().slice(0, 5);
+            const c1 = document.getElementById('liveClockSensor');
+            const c2 = document.getElementById('staffSensorClock');
+            const c3 = document.getElementById('groupsSensorClock');
+            const c4 = document.getElementById('logsSensorClock');
+            if (c1) c1.innerText = fullClock;
+            if (c2) c2.innerText = shortClock;
+            if (c3) c3.innerText = shortClock;
+            if (c4) c4.innerText = shortClock;
+            updateLobbyMusicUI();
+        }
+        setInterval(tickLiveSensors, 1000);
 
         let staffSoundOn = true;
         let sAudioCtx = null;
@@ -485,6 +834,7 @@
         const STAFF_APPS = [
             { id: 'staff', icon: '⚜️', label: 'Staff & Yetki', action: () => openPort('staffModal') },
             { id: 'groups', icon: '🛡️', label: 'Gruplar', action: () => openPort('groupsModal') },
+            { id: 'music', icon: '🎵', label: 'Lobi Müziği', action: () => openPort('musicModal') },
             { id: 'logs', icon: '📜', label: 'Loglar', action: () => openPort('logsModal') },
             { id: 'sync', icon: '🔄', label: 'Yenile', action: () => { loadAllGroups(); showToast("🔄 Güncellendi"); } }
         ];
@@ -559,9 +909,11 @@
         function openPort(id) {
             playStaffSfx('tap');
             document.getElementById(id).classList.add('open');
+            tickLiveSensors();
             if (id === 'staffModal') loadStaffAndGroupPerms();
             if (id === 'groupsModal') loadAllGroups();
             if (id === 'logsModal') loadGlobalLogs();
+            if (id === 'musicModal') updateLobbyMusicUI();
         }
         function closePort(id) {
             playStaffSfx('tap');
@@ -597,7 +949,10 @@
             try {
                 const res = await fetch('/api/groups');
                 globalGroupsCache = await res.json();
-                document.getElementById('widgetGroupCount').innerText = globalGroupsCache.length + " Yörünge Grubu Aktif";
+                const cnt = (globalGroupsCache || []).length;
+                document.getElementById('widgetGroupCount').innerText = cnt + " Yörünge Grubu Aktif";
+                const gSensor = document.getElementById('groupsSensorCount');
+                if (gSensor) gSensor.innerText = String(cnt);
                 renderGroupsCards(globalGroupsCache);
 
                 const sel = document.getElementById('permTargetGroupSelect');
@@ -619,7 +974,7 @@
                         <div class="group-avatar">🛡️</div>
                         <div style="min-width:0;">
                             <div class="group-title">${g.title}</div>
-                            <div class="staff-card-sub">ID: ${g.chat_id}</div>
+                            <div class="staff-card-sub">ID: ${g.chat_id} • Canlı Hat</div>
                         </div>
                     </div>
                     <div style="font-size:8px; color:var(--gold-light); font-weight:900; flex-shrink:0;">AÇ ›</div>
@@ -735,6 +1090,8 @@
                 body: JSON.stringify({ user_id: user.id, chat_id: 0 })
             });
             staffCache = await res.json();
+            const sSensor = document.getElementById('staffSensorCount');
+            if (sSensor) sSensor.innerText = String((staffCache || []).length);
             renderStaffPermissionCards();
         }
 
@@ -849,11 +1206,15 @@
         async function loadGlobalLogs() {
             const res = await fetch('/api/logs?filter=all&limit=50');
             const logs = await res.json();
+            const lSensor = document.getElementById('logsSensorCount');
+            if (lSensor) lSensor.innerText = String((logs || []).length);
             document.getElementById('globalLogsContainer').innerHTML = (logs || []).map(l =>
                 `<div class="log-item" style="cursor:default;"><b>[${l.action_type}]</b><span>@${l.username} • ${l.details || ''}</span></div>`
             ).join('') || '<div class="log-item" style="cursor:default;">Log yok.</div>';
         }
 
+        loadSavedLobbyMusic();
+        tickLiveSensors();
         buildStaffPages();
         verifyAccess();
     </script>
