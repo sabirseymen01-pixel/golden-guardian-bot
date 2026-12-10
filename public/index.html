@@ -12,13 +12,13 @@
             --gold-base: #d4af37;
             --gold-light: #f8ecbe;
             --gold-dim: rgba(212, 175, 55, 0.22);
-            --glass-panel: rgba(24, 17, 6, 0.84);
-            --glass-icon: rgba(34, 24, 9, 0.86);
+            --glass-panel: rgba(24, 17, 6, 0.78);
+            --glass-icon: rgba(30, 21, 8, 0.72);
             --danger: #ff4757;
             --success: #2ed573;
             --text-main: #f5f6fa;
             --text-muted: #c9bfa7;
-            --border-gold: rgba(212, 175, 55, 0.52);
+            --border-gold: rgba(212, 175, 55, 0.56);
         }
         * {
             box-sizing: border-box;
@@ -35,8 +35,12 @@
             background-color: var(--obsidian);
             color: var(--text-main);
         }
+
+        /* TRANSPARENT HOME SCREEN BACKDROP WITH /static/ui_ana_ekran.jpg */
         body {
             background:
+                linear-gradient(180deg, rgba(6, 4, 2, 0.42) 0%, rgba(8, 5, 2, 0.56) 55%, rgba(5, 3, 1, 0.74) 100%),
+                url('/static/ui_ana_ekran.jpg') center / cover no-repeat,
                 radial-gradient(circle at 50% 12%, rgba(212, 175, 55, 0.28) 0%, transparent 58%),
                 linear-gradient(145deg, #0d0903 0%, #040201 100%);
             display: flex;
@@ -44,6 +48,7 @@
             justify-content: space-between;
             padding: 12px;
         }
+
         .spring-header {
             display: flex;
             justify-content: space-between;
@@ -55,6 +60,7 @@
             border: 1.5px solid var(--border-gold);
             flex-shrink: 0;
             gap: 8px;
+            z-index: 5;
         }
         .brand-title { font-size: 11px; font-weight: 900; color: var(--gold-light); letter-spacing: 2px; }
         .header-right { display: flex; align-items: center; gap: 6px; }
@@ -85,15 +91,17 @@
             justify-content: center;
             align-items: center;
             gap: 12px;
-            padding: 4px;
+            padding: 6px;
             width: 100%;
             overflow: hidden;
+            position: relative;
+            z-index: 4;
         }
         .system-widget {
             width: 100%;
             max-width: 390px;
-            background: var(--glass-panel);
-            backdrop-filter: blur(12px);
+            background: rgba(18, 12, 4, 0.54);
+            backdrop-filter: blur(10px);
             border: 1.5px solid var(--border-gold);
             border-radius: 14px;
             padding: 11px 14px;
@@ -112,7 +120,7 @@
             font-size: 7.5px;
             font-weight: 800;
             color: var(--gold-light);
-            background: rgba(12, 8, 3, 0.78);
+            background: rgba(12, 8, 3, 0.68);
             border: 1px solid rgba(212, 175, 55, 0.35);
             padding: 5px 8px;
             border-radius: 999px;
@@ -159,47 +167,98 @@
             justify-items: center;
             padding: 4px;
         }
-        .app-icon-card { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; width: 100%; transition: transform 0.12s ease; }
+
+        /* APP STORE STYLE LAYERED APPLICATION ICONS */
+        .app-icon-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.12s ease;
+        }
         .app-icon-card:active { transform: scale(0.92); }
         .app-icon-box {
-            width: 58px;
-            height: 58px;
+            width: 62px;
+            height: 62px;
+            border-radius: 17px;
             background:
-                linear-gradient(160deg, rgba(248, 236, 190, 0.14), rgba(14, 9, 3, 0.72)),
+                linear-gradient(180deg, rgba(255, 248, 220, 0.26) 0%, rgba(212, 175, 55, 0.08) 42%, rgba(8, 5, 2, 0.76) 100%),
+                url('/static/ui_ana_ekran.jpg') center / cover no-repeat,
                 var(--glass-icon);
             backdrop-filter: blur(8px);
-            border-radius: 16px;
-            border: 1.5px solid var(--border-gold);
+            border: 1.5px solid rgba(248, 236, 190, 0.68);
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            font-size: 22px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(248, 236, 190, 0.28);
             position: relative;
             overflow: hidden;
+            box-shadow:
+                0 10px 22px rgba(0, 0, 0, 0.65),
+                inset 0 1.5px 1px rgba(255, 250, 230, 0.45),
+                inset 0 -4px 10px rgba(0, 0, 0, 0.6);
+        }
+        .app-icon-box::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 18%, rgba(255, 250, 230, 0.34), transparent 58%);
+            pointer-events: none;
+        }
+        .app-icon-glyph {
+            font-size: 23px;
+            line-height: 1;
+            z-index: 2;
+            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.85));
+        }
+        .app-icon-subtag {
+            margin-top: 2px;
+            font-size: 5.5px;
+            font-weight: 900;
+            letter-spacing: 0.6px;
+            color: var(--gold-light);
+            background: rgba(8, 5, 2, 0.72);
+            border: 1px solid rgba(212, 175, 55, 0.42);
+            padding: 1px 4px;
+            border-radius: 4px;
+            z-index: 2;
+            text-transform: uppercase;
         }
 
-        .empty-plus-card { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; pointer-events: none; }
+        .empty-plus-card { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 100%; pointer-events: none; }
         .empty-plus-box {
-            width: 58px;
-            height: 58px;
-            border-radius: 16px;
-            background: rgba(212, 175, 55, 0.05);
-            border: 1.5px dashed rgba(212, 175, 55, 0.3);
+            width: 62px;
+            height: 62px;
+            border-radius: 17px;
+            background: rgba(12, 8, 3, 0.34);
+            border: 1.5px dashed rgba(248, 236, 190, 0.34);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 20px;
             font-weight: 300;
-            color: rgba(248, 236, 190, 0.45);
+            color: rgba(248, 236, 190, 0.5);
         }
-        .app-label { font-size: 8px; font-weight: 800; color: var(--text-main); text-align: center; max-width: 92px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .app-label {
+            font-size: 8px;
+            font-weight: 800;
+            color: var(--gold-light);
+            text-align: center;
+            max-width: 94px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+        }
 
         .home-dock {
             width: 100%;
             max-width: 390px;
             height: 34px;
-            background: rgba(28, 20, 7, 0.82);
+            background: rgba(18, 12, 4, 0.62);
+            backdrop-filter: blur(10px);
             border-radius: 17px;
             border: 1.5px solid var(--border-gold);
             margin: 0 auto;
@@ -208,6 +267,7 @@
             justify-content: center;
             gap: 8px;
             flex-shrink: 0;
+            z-index: 5;
         }
         .dock-dot {
             width: 7px;
@@ -233,20 +293,22 @@
         .fullpage-port.sub-port { z-index: 180; }
         .fullpage-port.open { display: flex; }
 
-        /* CLEAN ARTWORK BACKDROP WITHOUT HEAVY OVERLAYS */
         .port-skin-staff .fullpage-body {
-            background:
-                url('/static/ui_staff_yetki.jpg') top center / 100% auto no-repeat,
-                #050302;
+            background: url('/static/ui_staff_yetki.jpg') top center / 100% auto no-repeat, #050302;
         }
         .port-skin-groups .fullpage-body {
-            background:
-                url('/static/ui_gruplar.jpg') top center / 100% auto no-repeat,
-                #050302;
+            background: url('/static/ui_gruplar.jpg') top center / 100% auto no-repeat, #050302;
         }
         .port-skin-logs .fullpage-body {
+            background: url('/static/ui_genel_log.jpg') top center / 100% auto no-repeat, #050302;
+        }
+        .port-skin-music .fullpage-body {
+            background: url('/static/ui_muzik.jpg') top center / 100% auto no-repeat, #050302;
+        }
+        .port-skin-yt .fullpage-body {
             background:
-                url('/static/ui_genel_log.jpg') top center / 100% auto no-repeat,
+                linear-gradient(180deg, rgba(6, 4, 2, 0.56) 0%, rgba(8, 5, 2, 0.82) 100%),
+                url('/static/ui_ana_ekran.jpg') top center / 100% auto no-repeat,
                 #050302;
         }
 
@@ -279,33 +341,33 @@
             padding: 14px;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
             -webkit-overflow-scrolling: touch;
         }
 
-        /* SUBTLE LIVE SENSOR STRIP */
+        .artwork-top-spacer {
+            height: 215px;
+            flex-shrink: 0;
+            pointer-events: none;
+        }
+
         .telemetry-sensor-bar {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 6px;
-            background: rgba(12, 8, 2, 0.42);
+            background: rgba(12, 8, 2, 0.64);
             border: 1px solid rgba(212, 175, 55, 0.36);
             border-radius: 10px;
             padding: 6px 9px;
         }
-        .sensor-cell {
-            display: flex;
-            flex-direction: column;
-            gap: 1px;
-            min-width: 0;
-        }
+        .sensor-cell { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
         .sensor-lbl { font-size: 6px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; }
         .sensor-val { font-size: 7.5px; font-weight: 900; color: var(--gold-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .sensor-val.live { color: var(--success); }
 
         input, select, textarea {
             width: 100%;
-            background: rgba(14, 9, 3, 0.56);
+            background: rgba(14, 9, 3, 0.74);
             border: 1.2px solid rgba(212, 175, 55, 0.55);
             border-radius: 9px;
             padding: 8px 11px;
@@ -318,16 +380,11 @@
         input::placeholder, textarea::placeholder { color: rgba(248, 236, 190, 0.5); font-weight: 500; }
         select option { background: #181004; color: var(--gold-light); }
 
-        input[type="range"] {
-            padding: 4px 0;
-            background: transparent;
-            border: none;
-            accent-color: var(--gold-base);
-        }
+        input[type="range"] { padding: 4px 0; background: transparent; border: none; accent-color: var(--gold-base); }
 
         .gold-btn {
             width: 100%;
-            background: linear-gradient(135deg, rgba(248, 236, 190, 0.92) 0%, rgba(212, 175, 55, 0.92) 100%);
+            background: linear-gradient(135deg, rgba(248, 236, 190, 0.95) 0%, rgba(212, 175, 55, 0.95) 100%);
             color: #140d02;
             border: none;
             padding: 8px 11px;
@@ -344,7 +401,7 @@
         .modal-tabs { display: flex; gap: 5px; overflow-x: auto; flex-shrink: 0; }
         .modal-tab {
             flex: 1;
-            background: rgba(16, 11, 3, 0.52);
+            background: rgba(16, 11, 3, 0.72);
             border: 1.2px solid rgba(212, 175, 55, 0.4);
             color: var(--text-muted);
             padding: 6px 6px;
@@ -360,9 +417,8 @@
         .modal-tab-content { display: none; flex-direction: column; gap: 7px; }
         .modal-tab-content.active { display: flex; }
 
-        /* LIGHTWEIGHT SLOT CONTAINERS THAT LET ARTWORK SHOW THROUGH */
         .staff-card-box {
-            background: rgba(14, 9, 3, 0.44);
+            background: rgba(14, 9, 3, 0.66);
             border: 1px solid rgba(212, 175, 55, 0.42);
             border-radius: 11px;
             padding: 9px 10px;
@@ -374,30 +430,104 @@
         .staff-card-name { font-size: 9px; font-weight: 900; color: var(--gold-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .staff-card-sub { font-size: 7px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .status-pill-row { display: flex; flex-wrap: wrap; gap: 5px; font-size: 7px; font-weight: 800; }
-        .status-chip { padding: 3px 7px; border-radius: 6px; border: 1px solid rgba(212,175,55,0.35); background: rgba(12, 8, 2, 0.52); }
+        .status-chip { padding: 3px 7px; border-radius: 6px; border: 1px solid rgba(212,175,55,0.35); background: rgba(12, 8, 2, 0.72); }
         .status-chip.on { color: var(--success); border-color: rgba(46,213,115,0.5); }
         .status-chip.off { color: var(--danger); border-color: rgba(255,71,87,0.5); }
 
         .perm-btn-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-        .log-item { background: rgba(14, 9, 3, 0.46); border-left: 2.5px solid var(--gold-base); padding: 7px 9px; border-radius: 8px; font-size: 7.5px; border: 1px solid rgba(212,175,55,0.3); display: flex; flex-direction: column; gap: 2px; cursor: pointer; }
-        .group-card { background: rgba(14, 9, 3, 0.46); border: 1px solid rgba(212, 175, 55, 0.42); border-radius: 11px; padding: 9px 10px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; gap: 8px; }
+        .log-item { background: rgba(14, 9, 3, 0.68); border-left: 2.5px solid var(--gold-base); padding: 7px 9px; border-radius: 8px; font-size: 7.5px; border: 1px solid rgba(212,175,55,0.3); display: flex; flex-direction: column; gap: 2px; cursor: pointer; }
+        .group-card { background: rgba(14, 9, 3, 0.68); border: 1px solid rgba(212, 175, 55, 0.42); border-radius: 11px; padding: 9px 10px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; gap: 8px; }
         .group-meta { display: flex; align-items: center; gap: 9px; overflow: hidden; flex: 1; min-width: 0; }
-        .group-avatar { width: 32px; height: 32px; border-radius: 50%; background: rgba(14, 9, 3, 0.65); border: 1.2px solid var(--gold-base); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 14px; }
+        .group-avatar { width: 32px; height: 32px; border-radius: 50%; background: rgba(14, 9, 3, 0.78); border: 1.2px solid var(--gold-base); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 14px; }
         .group-title { font-size: 9px; font-weight: 800; color: var(--gold-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+        /* YT IDENTITY CARDS GRID & EXPANDED EDITOR */
+        .yt-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+        .yt-id-thumb {
+            background: rgba(16, 11, 3, 0.76);
+            border: 1.3px solid rgba(212, 175, 55, 0.52);
+            border-radius: 11px;
+            padding: 7px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            transition: transform 0.12s ease, border-color 0.12s ease;
+        }
+        .yt-id-thumb:active { transform: scale(0.97); }
+        .yt-id-thumb.active { border-color: var(--gold-light); box-shadow: 0 0 12px rgba(212, 175, 55, 0.35); }
+        .yt-thumb-media {
+            width: 100%;
+            height: 82px;
+            border-radius: 8px;
+            object-fit: cover;
+            background: #090602;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+        }
+        .yt-expanded-stage {
+            background: rgba(12, 8, 2, 0.86);
+            border: 1.5px solid var(--gold-light);
+            border-radius: 12px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+        .yt-stage-media-wrap {
+            width: 100%;
+            max-height: 220px;
+            border-radius: 9px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            background: #050302;
+        }
+        .yt-stage-media-wrap img,
+        .yt-stage-media-wrap video {
+            width: 100%;
+            max-height: 220px;
+            display: block;
+            object-fit: contain;
+        }
+        .yt-field-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            background: rgba(24, 17, 6, 0.72);
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            border-radius: 7px;
+            padding: 5px 8px;
+            font-size: 7.5px;
+        }
+        .yt-del-mini {
+            background: rgba(255, 71, 87, 0.22);
+            color: #ff9aa2;
+            border: 1px solid rgba(255, 71, 87, 0.5);
+            border-radius: 6px;
+            padding: 2px 6px;
+            font-size: 6.5px;
+            font-weight: 800;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
         .live-chat-feed {
-            max-height: 210px;
+            max-height: 190px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
             gap: 5px;
             padding: 7px;
             border-radius: 9px;
-            background: rgba(10, 7, 2, 0.48);
+            background: rgba(10, 7, 2, 0.72);
             border: 1px solid rgba(212, 175, 55, 0.3);
         }
         .live-msg-bubble {
-            background: rgba(20, 14, 5, 0.56);
+            background: rgba(20, 14, 5, 0.78);
             border: 1px solid rgba(212, 175, 55, 0.25);
             border-radius: 8px;
             padding: 6px 8px;
@@ -406,17 +536,14 @@
             flex-direction: column;
             gap: 3px;
         }
-        .live-msg-bubble.outgoing {
-            border-color: rgba(46, 213, 115, 0.45);
-            background: rgba(16, 28, 12, 0.52);
-        }
+        .live-msg-bubble.outgoing { border-color: rgba(46, 213, 115, 0.45); background: rgba(16, 28, 12, 0.72); }
         .live-msg-head { display: flex; justify-content: space-between; font-size: 6.5px; font-weight: 800; color: var(--gold-light); }
         .live-msg-img { max-width: 100%; max-height: 140px; border-radius: 6px; object-fit: cover; }
         .live-msg-video { max-width: 100%; max-height: 150px; border-radius: 6px; background: #000; }
         .live-msg-audio { width: 100%; height: 28px; }
         .cmd-quick-grid { display: flex; flex-wrap: wrap; gap: 4px; }
         .cmd-chip-btn {
-            background: rgba(212, 175, 55, 0.14);
+            background: rgba(212, 175, 55, 0.16);
             color: var(--gold-light);
             border: 1px solid rgba(212, 175, 55, 0.42);
             border-radius: 6px;
@@ -487,6 +614,80 @@
         <div class="home-dock" id="staffPagerDots"></div>
     </main>
 
+    <!-- 🪪 YT KİMLİK KARTLARI, DÜZENLEYİCİ & SÜRELİ YAYIN PORTU -->
+    <div class="fullpage-port port-skin-yt" id="ytCardsModal">
+        <div class="fullpage-header">
+            <div class="fullpage-title">🪪 YT Kimlik Kartları • Yayın &amp; Editör</div>
+            <button class="fullpage-exit-btn" onclick="closePort('ytCardsModal')">ÇIKIŞ</button>
+        </div>
+        <div class="fullpage-body">
+            <div class="telemetry-sensor-bar">
+                <div class="sensor-cell"><span class="sensor-lbl">YT Kart</span><span class="sensor-val live" id="ytSensorCount">0</span></div>
+                <div class="sensor-cell"><span class="sensor-lbl">Zamanlayıcı</span><span class="sensor-val" id="ytSensorTimer">KAPALI</span></div>
+                <div class="sensor-cell"><span class="sensor-lbl">Kesintisiz Mod</span><span class="sensor-val live">AÇIK</span></div>
+            </div>
+
+            <!-- YENİ YT KİMLİK KARTI EKLEME -->
+            <div class="staff-card-box">
+                <div class="staff-card-name">Yeni YT Kimlik Kartı Oluştur (Fotoğraf veya Video)</div>
+                <input type="text" id="newYtTitleInput" placeholder="YT Kart Başlığı / İsim">
+                <input type="text" id="newYtLinesInput" placeholder="Kart yazıları (virgülle ayır: Unvan, Görev, Not)">
+                <input type="file" id="newYtMediaFile" accept="image/*,video/*,.mp4,.mov,.webm,.jpg,.jpeg,.png,.webp">
+                <button class="gold-btn" onclick="createYtIdentityCard(this)">YT Kartı Ekle 🪪</button>
+            </div>
+
+            <!-- KART LİSTESİ (TIKLAYINCA BÜYÜÜR VE DÜZENLENİR) -->
+            <div class="staff-card-box">
+                <div class="staff-card-name">YT Kartları (Büyütmek ve Düzenlemek İçin Tıkla)</div>
+                <div class="yt-cards-grid" id="ytCardsGrid"></div>
+            </div>
+
+            <!-- BÜYÜTÜLMÜŞ KART & CANLI DÜZENLEYİCİ -->
+            <div class="yt-expanded-stage" id="ytExpandedStage" style="display:none;">
+                <div class="staff-card-top">
+                    <div class="staff-card-name" id="ytStageTitle">Seçili YT Kartı</div>
+                    <button class="yt-del-mini" onclick="deleteActiveYtCard()">Kartı Sil</button>
+                </div>
+                <div class="yt-stage-media-wrap" id="ytStageMediaWrap"></div>
+
+                <input type="text" id="ytEditTitleInput" placeholder="Kart başlığı..." oninput="updateActiveYtTitle(this.value)">
+                <input type="file" id="ytReplaceMediaFile" accept="image/*,video/*,.mp4,.mov,.webm,.jpg,.jpeg,.png,.webp" onchange="replaceActiveYtMedia(this)">
+
+                <div style="display:flex; gap:6px;">
+                    <input type="text" id="ytNewLineInput" placeholder="Yeni yazı satırı ekle..." style="margin-bottom:0;">
+                    <button class="gold-btn" style="width:auto; padding:7px 10px;" onclick="addActiveYtLine()">+ Yazı</button>
+                </div>
+
+                <div id="ytStageLinesList" style="display:flex; flex-direction:column; gap:4px;"></div>
+            </div>
+
+            <!-- ÖZEL DUYURU KARTI & GRUP BAZLI SÜRELİ PAYLAŞIM (DAKİKA) -->
+            <div class="staff-card-box">
+                <div class="staff-card-name">Özel Duyuru Kartı (YT Kartlarından Önce Atılır)</div>
+                <input type="text" id="specialIntroTitle" placeholder="Özel Kart Başlığı (Örn: ⚜️ YT KİMLİK YAYINI)">
+                <input type="text" id="specialIntroMsg" placeholder="Özel Kart Mesajı...">
+                <input type="file" id="specialIntroMediaFile" accept="image/*,video/*,.mp4,.mov,.webm,.jpg,.jpeg,.png,.webp" onchange="handleSpecialIntroMedia(this)">
+                <div class="staff-card-sub" id="specialIntroMediaLabel">Özel kart medyası: Seçilmedi (Fotoğraf veya Video)</div>
+            </div>
+
+            <div class="staff-card-box">
+                <div class="staff-card-name">Grup Seçimi &amp; Süreli Paylaşım (Dakika)</div>
+                <select id="ytTargetGroupSelect">
+                    <option value="0">🌐 Tüm Gruplar</option>
+                </select>
+                <div class="perm-btn-pair">
+                    <input type="number" id="ytScheduleMinsInput" min="1" value="15" placeholder="Kaç dakikada bir?" style="margin-bottom:0;">
+                    <button class="gold-btn" onclick="publishYtBatchNow(this)">Şimdi Paylaş 🚀</button>
+                </div>
+                <div class="perm-btn-pair">
+                    <button class="gold-btn" id="ytTimerToggleBtn" onclick="toggleYtIntervalSchedule()">⏱ Süreli Yayını Başlat</button>
+                    <button class="gold-btn" onclick="saveYtSuiteState(true)">Kaydet 💾</button>
+                </div>
+                <div class="staff-card-sub" id="ytScheduleStatusText">Video yüklendiğinde ses ve görüntü kesintisiz ve kapatılamaz şekilde gruba iletilir.</div>
+            </div>
+        </div>
+    </div>
+
     <!-- ⚜️ STAFF YETKİ PORTU -->
     <div class="fullpage-port port-skin-staff" id="staffModal">
         <div class="fullpage-header">
@@ -494,6 +695,8 @@
             <button class="fullpage-exit-btn" onclick="closePort('staffModal')">ÇIKIŞ</button>
         </div>
         <div class="fullpage-body">
+            <div class="artwork-top-spacer"></div>
+
             <div class="telemetry-sensor-bar">
                 <div class="sensor-cell"><span class="sensor-lbl">Sensör</span><span class="sensor-val live" id="staffSensorState">AKTİF</span></div>
                 <div class="sensor-cell"><span class="sensor-lbl">Kayıtlı Staff</span><span class="sensor-val" id="staffSensorCount">0</span></div>
@@ -528,6 +731,8 @@
             <button class="fullpage-exit-btn" onclick="closePort('groupsModal')">ÇIKIŞ</button>
         </div>
         <div class="fullpage-body">
+            <div class="artwork-top-spacer"></div>
+
             <div class="telemetry-sensor-bar">
                 <div class="sensor-cell"><span class="sensor-lbl">Canlı Hat</span><span class="sensor-val live">SENKRON</span></div>
                 <div class="sensor-cell"><span class="sensor-lbl">Aktif Grup</span><span class="sensor-val" id="groupsSensorCount">0</span></div>
@@ -637,12 +842,14 @@
     </div>
 
     <!-- 🎵 AYRI LOBİ MÜZİĞİ PORTU -->
-    <div class="fullpage-port" id="musicModal">
+    <div class="fullpage-port port-skin-music" id="musicModal">
         <div class="fullpage-header">
             <div class="fullpage-title">🎵 Lobi Müziği • Canlı Ses Portu</div>
             <button class="fullpage-exit-btn" onclick="closePort('musicModal')">ÇIKIŞ</button>
         </div>
         <div class="fullpage-body">
+            <div class="artwork-top-spacer"></div>
+
             <div class="telemetry-sensor-bar">
                 <div class="sensor-cell"><span class="sensor-lbl">Akış</span><span class="sensor-val live" id="musicSensorStatus">HAZIR</span></div>
                 <div class="sensor-cell"><span class="sensor-lbl">Ses Seviyesi</span><span class="sensor-val" id="musicSensorVol">%75</span></div>
@@ -688,6 +895,8 @@
             <button class="fullpage-exit-btn" onclick="closePort('logsModal')">ÇIKIŞ</button>
         </div>
         <div class="fullpage-body">
+            <div class="artwork-top-spacer"></div>
+
             <div class="telemetry-sensor-bar">
                 <div class="sensor-cell"><span class="sensor-lbl">Denetim</span><span class="sensor-val live">CANLI</span></div>
                 <div class="sensor-cell"><span class="sensor-lbl">Kayıt Sayısı</span><span class="sensor-val" id="logsSensorCount">0</span></div>
@@ -718,6 +927,379 @@
                 .replace(/</g, "&lt;")
                 .replace(/>/g, "&gt;")
                 .replace(/"/g, "&quot;");
+        }
+
+        function readFileAsDataUrl(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (ev) => resolve(String((ev.target && ev.target.result) || ""));
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function dataUrlToBlob(dataUrl) {
+            const arr = dataUrl.split(',');
+            const mimeMatch = arr[0].match(/:(.*?);/);
+            const mime = mimeMatch ? mimeMatch[1] : 'application/octet-stream';
+            const bstr = atob(arr[1]);
+            let n = bstr.length;
+            const u8arr = new Uint8Array(n);
+            while (n--) u8arr[n] = bstr.charCodeAt(n);
+            return new Blob([u8arr], { type: mime });
+        }
+
+        /* YT IDENTITY CARDS, EXPANDED EDITOR & TIMED BROADCAST */
+        const YT_SUITE_KEY = "gg_yt_identity_suite_v1";
+        let ytSuiteState = {
+            cards: [],
+            activeCardId: null,
+            introTitle: "⚜️ YT KİMLİK KARTLARI YAYINI",
+            introMsg: "Sıradaki YT kimlik kartları kesintisiz yayınlanıyor.",
+            introMediaSrc: "",
+            introMediaKind: "",
+            introMediaName: "",
+            minutes: 15,
+            timerRunning: false
+        };
+        let ytIntervalHandle = null;
+
+        function loadYtSuiteState() {
+            try {
+                const raw = localStorage.getItem(YT_SUITE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    ytSuiteState = { ...ytSuiteState, ...parsed };
+                }
+            } catch (e) {}
+
+            const tInp = document.getElementById('specialIntroTitle');
+            const mInp = document.getElementById('specialIntroMsg');
+            const minInp = document.getElementById('ytScheduleMinsInput');
+            const lbl = document.getElementById('specialIntroMediaLabel');
+            if (tInp) tInp.value = ytSuiteState.introTitle || "";
+            if (mInp) mInp.value = ytSuiteState.introMsg || "";
+            if (minInp) minInp.value = String(ytSuiteState.minutes || 15);
+            if (lbl && ytSuiteState.introMediaName) {
+                lbl.innerText = `Özel kart medyası: ${ytSuiteState.introMediaName} (${ytSuiteState.introMediaKind || 'medya'})`;
+            }
+
+            if (!ytSuiteState.activeCardId && ytSuiteState.cards.length) {
+                ytSuiteState.activeCardId = ytSuiteState.cards[0].id;
+            }
+            renderYtCardsSuite();
+            syncYtTimerUi();
+            if (ytSuiteState.timerRunning) restartYtInterval();
+        }
+
+        function saveYtSuiteState(notify = false) {
+            const tInp = document.getElementById('specialIntroTitle');
+            const mInp = document.getElementById('specialIntroMsg');
+            const minInp = document.getElementById('ytScheduleMinsInput');
+            if (tInp) ytSuiteState.introTitle = tInp.value.trim();
+            if (mInp) ytSuiteState.introMsg = mInp.value.trim();
+            if (minInp) ytSuiteState.minutes = Math.max(1, Number(minInp.value || 15));
+
+            try {
+                localStorage.setItem(YT_SUITE_KEY, JSON.stringify(ytSuiteState));
+                if (notify) showToast("💾 YT kartları ve yayın ayarları kaydedildi");
+            } catch (e) {
+                if (notify) showToast("⚠️ Medya boyutu nedeniyle oturumda tutuldu");
+            }
+            renderYtCardsSuite();
+            syncYtTimerUi();
+        }
+
+        function renderYtMediaPreview(src, kind, continuousLock = false) {
+            if (!src) {
+                return `<div class="staff-card-sub" style="padding:14px; text-align:center;">Fotoğraf veya Video eklenmedi</div>`;
+            }
+            const safeSrc = escapeHtml(src);
+            if (kind === 'video') {
+                const lockAttrs = continuousLock
+                    ? `autoplay loop playsinline disablePictureInPicture controlsList="nodownload noplaybackrate"`
+                    : `autoplay loop playsinline disablePictureInPicture controlsList="nodownload noplaybackrate"`;
+                return `<video src="${safeSrc}" ${lockAttrs} style="width:100%; height:100%;"></video>`;
+            }
+            return `<img src="${safeSrc}" alt="YT Kimlik Kartı">`;
+        }
+
+        function renderYtCardsSuite() {
+            const cntEl = document.getElementById('ytSensorCount');
+            if (cntEl) cntEl.innerText = String((ytSuiteState.cards || []).length);
+
+            const grid = document.getElementById('ytCardsGrid');
+            if (!grid) return;
+
+            if (!ytSuiteState.cards.length) {
+                grid.innerHTML = `<div class="staff-card-sub" style="grid-column:1/-1;">Henüz YT kimlik kartı yok. Yukarıdan fotoğraf veya video ile kart ekle.</div>`;
+            } else {
+                grid.innerHTML = ytSuiteState.cards.map(c => {
+                    const isSel = String(c.id) === String(ytSuiteState.activeCardId);
+                    const previewTag = c.mediaKind === 'video'
+                        ? `<video class="yt-thumb-media" src="${escapeHtml(c.mediaSrc || '')}" autoplay loop playsinline disablePictureInPicture controlsList="nodownload noplaybackrate"></video>`
+                        : `<img class="yt-thumb-media" src="${escapeHtml(c.mediaSrc || '/static/ui_ana_ekran.jpg')}" alt="${escapeHtml(c.title)}">`;
+                    return `
+                        <div class="yt-id-thumb ${isSel ? 'active' : ''}" onclick="selectYtCard('${escapeHtml(c.id)}')">
+                            ${previewTag}
+                            <div class="staff-card-name">${escapeHtml(c.title || 'YT Kart')}</div>
+                            <div class="staff-card-sub">${(c.lines || []).length} satır • ${c.mediaKind === 'video' ? '🎬 Video' : '🖼️ Görsel'}</div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const stage = document.getElementById('ytExpandedStage');
+            const activeCard = (ytSuiteState.cards || []).find(c => String(c.id) === String(ytSuiteState.activeCardId));
+            if (!stage || !activeCard) {
+                if (stage) stage.style.display = 'none';
+                return;
+            }
+
+            stage.style.display = 'flex';
+            document.getElementById('ytStageTitle').innerText = `🔍 Büyütülmüş Kart: ${activeCard.title || 'YT Kart'}`;
+            document.getElementById('ytStageMediaWrap').innerHTML = renderYtMediaPreview(activeCard.mediaSrc, activeCard.mediaKind, true);
+            const editTitle = document.getElementById('ytEditTitleInput');
+            if (editTitle && document.activeElement !== editTitle) {
+                editTitle.value = activeCard.title || '';
+            }
+
+            const linesBox = document.getElementById('ytStageLinesList');
+            const lines = activeCard.lines || [];
+            linesBox.innerHTML = lines.length
+                ? lines.map((lineText, idx) => `
+                    <div class="yt-field-row">
+                        <span style="color:var(--text-main); word-break:break-word;">${escapeHtml(lineText)}</span>
+                        <button type="button" class="yt-del-mini" onclick="removeActiveYtLine(${idx})">Sil</button>
+                    </div>
+                `).join('')
+                : `<div class="staff-card-sub">Kart üzerinde ek yazı yok.</div>`;
+        }
+
+        function selectYtCard(cardId) {
+            playStaffSfx('tap');
+            ytSuiteState.activeCardId = cardId;
+            renderYtCardsSuite();
+        }
+
+        async function createYtIdentityCard(btn) {
+            const titleInp = document.getElementById('newYtTitleInput');
+            const linesInp = document.getElementById('newYtLinesInput');
+            const fileInp = document.getElementById('newYtMediaFile');
+
+            const title = (titleInp ? titleInp.value : '').trim() || `YT Kart #${ytSuiteState.cards.length + 1}`;
+            const rawLines = (linesInp ? linesInp.value : '').trim();
+            const lines = rawLines ? rawLines.split(',').map(x => x.trim()).filter(Boolean) : [];
+            const file = fileInp && fileInp.files && fileInp.files[0];
+
+            let mediaSrc = "";
+            let mediaKind = "image";
+            if (file) {
+                mediaSrc = await readFileAsDataUrl(file);
+                mediaKind = (file.type || "").startsWith("video/") || /\.(mp4|mov|webm|mkv|avi)$/i.test(file.name)
+                    ? "video"
+                    : "image";
+            }
+
+            const newCard = {
+                id: "yt_" + Date.now() + "_" + Math.floor(Math.random() * 999),
+                title,
+                lines,
+                mediaSrc,
+                mediaKind
+            };
+            ytSuiteState.cards.push(newCard);
+            ytSuiteState.activeCardId = newCard.id;
+
+            if (titleInp) titleInp.value = '';
+            if (linesInp) linesInp.value = '';
+            if (fileInp) fileInp.value = '';
+
+            playStaffSfx('ok');
+            saveYtSuiteState(false);
+            showToast(`🪪 YT kartı eklendi: ${title}`);
+        }
+
+        function updateActiveYtTitle(val) {
+            const c = (ytSuiteState.cards || []).find(item => String(item.id) === String(ytSuiteState.activeCardId));
+            if (!c) return;
+            c.title = val;
+            document.getElementById('ytStageTitle').innerText = `🔍 Büyütülmüş Kart: ${val || 'YT Kart'}`;
+            saveYtSuiteState(false);
+        }
+
+        async function replaceActiveYtMedia(inputEl) {
+            const file = inputEl && inputEl.files && inputEl.files[0];
+            if (!file) return;
+            const c = (ytSuiteState.cards || []).find(item => String(item.id) === String(ytSuiteState.activeCardId));
+            if (!c) return;
+            c.mediaSrc = await readFileAsDataUrl(file);
+            c.mediaKind = (file.type || "").startsWith("video/") || /\.(mp4|mov|webm|mkv|avi)$/i.test(file.name)
+                ? "video"
+                : "image";
+            playStaffSfx('ok');
+            saveYtSuiteState(false);
+            showToast("🖼️ YT kart medyası güncellendi");
+        }
+
+        function addActiveYtLine() {
+            const lineInp = document.getElementById('ytNewLineInput');
+            const txt = (lineInp ? lineInp.value : '').trim();
+            if (!txt) return;
+            const c = (ytSuiteState.cards || []).find(item => String(item.id) === String(ytSuiteState.activeCardId));
+            if (!c) return;
+            c.lines = c.lines || [];
+            c.lines.push(txt);
+            if (lineInp) lineInp.value = '';
+            playStaffSfx('ok');
+            saveYtSuiteState(false);
+        }
+
+        function removeActiveYtLine(idx) {
+            const c = (ytSuiteState.cards || []).find(item => String(item.id) === String(ytSuiteState.activeCardId));
+            if (!c || !Array.isArray(c.lines)) return;
+            c.lines.splice(idx, 1);
+            playStaffSfx('tap');
+            saveYtSuiteState(false);
+        }
+
+        function deleteActiveYtCard() {
+            const idx = (ytSuiteState.cards || []).findIndex(item => String(item.id) === String(ytSuiteState.activeCardId));
+            if (idx < 0) return;
+            ytSuiteState.cards.splice(idx, 1);
+            ytSuiteState.activeCardId = ytSuiteState.cards[0] ? ytSuiteState.cards[0].id : null;
+            playStaffSfx('tap');
+            saveYtSuiteState(false);
+            showToast("🗑️ YT kartı silindi");
+        }
+
+        async function handleSpecialIntroMedia(inputEl) {
+            const file = inputEl && inputEl.files && inputEl.files[0];
+            if (!file) return;
+            ytSuiteState.introMediaSrc = await readFileAsDataUrl(file);
+            ytSuiteState.introMediaKind = (file.type || "").startsWith("video/") || /\.(mp4|mov|webm|mkv|avi)$/i.test(file.name)
+                ? "video"
+                : "image";
+            ytSuiteState.introMediaName = file.name;
+            const lbl = document.getElementById('specialIntroMediaLabel');
+            if (lbl) lbl.innerText = `Özel kart medyası: ${file.name} (${ytSuiteState.introMediaKind})`;
+            saveYtSuiteState(false);
+        }
+
+        async function postCardToTargetGroup(targetChatId, titleText, bodyLines, mediaSrc, mediaKind, isSpecialIntro = false) {
+            const fd = new FormData();
+            fd.append("user_id", String(user.id));
+            fd.append("chat_id", String(targetChatId));
+            fd.append("text", (titleText ? `${titleText}\n` : "") + (bodyLines || []).map(l => `• ${l}`).join("\n"));
+            fd.append("pin", isSpecialIntro ? "true" : "false");
+
+            if (mediaSrc && mediaSrc.startsWith("data:")) {
+                const ext = mediaKind === "video" ? "mp4" : "jpg";
+                const blob = dataUrlToBlob(mediaSrc);
+                fd.append("media_file", blob, `${isSpecialIntro ? "ozel_kart" : "yt_kart"}.${ext}`);
+            }
+
+            await fetch('/api/group/live-chat/send', { method: 'POST', body: fd });
+            if (isSpecialIntro) {
+                try {
+                    await fetch('/api/group/command', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            user_id: user.id,
+                            chat_id: Number(targetChatId),
+                            command: `/duyuru ${(titleText || "Özel Kart")} - ${(bodyLines || []).join(" | ")}`
+                        })
+                    });
+                } catch (e) {}
+            }
+        }
+
+        async function publishYtBatchNow(btn) {
+            if (!ytSuiteState.cards.length) return alert("Önce en az bir YT kimlik kartı ekleyin.");
+            const sel = document.getElementById('ytTargetGroupSelect');
+            const chosenCid = Number((sel && sel.value) || 0);
+            const targetIds = chosenCid === 0
+                ? (globalGroupsCache || []).map(g => Number(g.chat_id))
+                : [chosenCid];
+
+            if (!targetIds.length) return alert("Hedef grup bulunamadı.");
+            if (btn) btn.disabled = true;
+
+            try {
+                saveYtSuiteState(false);
+                const introTitle = ytSuiteState.introTitle || "⚜️ YT KİMLİK KARTLARI";
+                const introLines = ytSuiteState.introMsg ? [ytSuiteState.introMsg] : ["YT kartları sırayla paylaşılıyor."];
+
+                for (const cid of targetIds) {
+                    /* 1) ÖZEL KART ÖNCE ATILIR */
+                    await postCardToTargetGroup(
+                        cid,
+                        introTitle,
+                        introLines,
+                        ytSuiteState.introMediaSrc,
+                        ytSuiteState.introMediaKind,
+                        true
+                    );
+                    /* 2) ARDINDAN TÜM YT KARTLARI SIRAYLA ATILIR */
+                    for (const card of ytSuiteState.cards) {
+                        await postCardToTargetGroup(
+                            cid,
+                            `🪪 ${card.title || "YT Kimlik Kartı"}`,
+                            card.lines || [],
+                            card.mediaSrc,
+                            card.mediaKind,
+                            false
+                        );
+                    }
+                }
+                playStaffSfx('ok');
+                showToast("🚀 Özel kart ve YT kimlik kartları gruba iletildi!");
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        function syncYtTimerUi() {
+            const tSensor = document.getElementById('ytSensorTimer');
+            const btn = document.getElementById('ytTimerToggleBtn');
+            const statusTxt = document.getElementById('ytScheduleStatusText');
+            const mins = Math.max(1, Number(ytSuiteState.minutes || 15));
+            if (tSensor) {
+                tSensor.innerText = ytSuiteState.timerRunning ? `${mins} DK AKTİF` : "KAPALI";
+                tSensor.classList.toggle('live', Boolean(ytSuiteState.timerRunning));
+            }
+            if (btn) {
+                btn.innerText = ytSuiteState.timerRunning ? "⏹ Süreli Yayını Durdur" : "⏱ Süreli Yayını Başlat";
+            }
+            if (statusTxt) {
+                statusTxt.innerText = ytSuiteState.timerRunning
+                    ? `Aktif: Her ${mins} dakikada özel kart + YT kartları gruba gönderiliyor.`
+                    : `Ayarlı aralık: ${mins} dakika • Video kartlar kesintisiz yayınlanır.`;
+            }
+        }
+
+        function restartYtInterval() {
+            if (ytIntervalHandle) {
+                clearInterval(ytIntervalHandle);
+                ytIntervalHandle = null;
+            }
+            if (!ytSuiteState.timerRunning) return;
+            const mins = Math.max(1, Number(ytSuiteState.minutes || 15));
+            ytIntervalHandle = setInterval(() => {
+                publishYtBatchNow(null).catch(() => {});
+            }, mins * 60 * 1000);
+        }
+
+        function toggleYtIntervalSchedule() {
+            saveYtSuiteState(false);
+            ytSuiteState.timerRunning = !Boolean(ytSuiteState.timerRunning);
+            restartYtInterval();
+            saveYtSuiteState(false);
+            playStaffSfx('ok');
+            showToast(ytSuiteState.timerRunning
+                ? `⏱ Süreli YT yayını her ${ytSuiteState.minutes} dakikada bir başlatıldı`
+                : "⏹ Süreli YT yayını durduruldu");
         }
 
         /* LOBBY MUSIC STATE & LIVE SYNC MIDDLEWARE */
@@ -925,11 +1507,12 @@
         }
 
         const STAFF_APPS = [
-            { id: 'staff', icon: '⚜️', label: 'Staff & Yetki', action: () => openPort('staffModal') },
-            { id: 'groups', icon: '🛡️', label: 'Gruplar', action: () => openPort('groupsModal') },
-            { id: 'music', icon: '🎵', label: 'Lobi Müziği', action: () => openPort('musicModal') },
-            { id: 'logs', icon: '📜', label: 'Loglar', action: () => openPort('logsModal') },
-            { id: 'sync', icon: '🔄', label: 'Yenile', action: () => { loadAllGroups(); showToast("🔄 Güncellendi"); } }
+            { id: 'staff', icon: '⚜️', tag: 'YETKİ', label: 'Staff & Yetki', action: () => openPort('staffModal') },
+            { id: 'groups', icon: '🛡️', tag: 'AĞ', label: 'Gruplar', action: () => openPort('groupsModal') },
+            { id: 'yt', icon: '🪪', tag: 'YT KART', label: 'YT Kartları', action: () => openPort('ytCardsModal') },
+            { id: 'music', icon: '🎵', tag: 'LOBİ', label: 'Lobi Müziği', action: () => openPort('musicModal') },
+            { id: 'logs', icon: '📜', tag: 'SİCİL', label: 'Loglar', action: () => openPort('logsModal') },
+            { id: 'sync', icon: '🔄', tag: 'SENK', label: 'Yenile', action: () => { loadAllGroups(); showToast("🔄 Güncellendi"); } }
         ];
 
         function buildStaffPages() {
@@ -943,8 +1526,11 @@
                 const slice = STAFF_APPS.slice(p * perPage, (p + 1) * perPage);
                 let cellsHtml = slice.map((app, idx) => `
                     <div class="app-icon-card" onclick="runStaffApp(${p * perPage + idx})">
-                        <div class="app-icon-box">${app.icon}</div>
-                        <div class="app-label">${app.label}</div>
+                        <div class="app-icon-box">
+                            <span class="app-icon-glyph">${app.icon}</span>
+                            <span class="app-icon-subtag">${escapeHtml(app.tag)}</span>
+                        </div>
+                        <div class="app-label">${escapeHtml(app.label)}</div>
                     </div>
                 `).join('');
 
@@ -1027,6 +1613,7 @@
             if (id === 'groupsModal') loadAllGroups();
             if (id === 'logsModal') loadGlobalLogs();
             if (id === 'musicModal') updateLobbyMusicUI();
+            if (id === 'ytCardsModal') { loadAllGroups(); renderYtCardsSuite(); }
         }
         function closePort(id) {
             playStaffSfx('tap');
@@ -1070,12 +1657,20 @@
                 if (gSensor) gSensor.innerText = String(cnt);
                 renderGroupsCards(globalGroupsCache);
 
+                const groupOpts = `<option value="0">🌐 Tüm Gruplar (Global)</option>` +
+                    (globalGroupsCache || []).map(g => `<option value="${g.chat_id}">🛡️ ${escapeHtml(g.title)}</option>`).join('');
+
                 const sel = document.getElementById('permTargetGroupSelect');
                 if (sel) {
                     const prev = sel.value || "0";
-                    sel.innerHTML = `<option value="0">🌐 Tüm Gruplar (Global Yetki)</option>` +
-                        (globalGroupsCache || []).map(g => `<option value="${g.chat_id}">🛡️ ${g.title}</option>`).join('');
+                    sel.innerHTML = groupOpts;
                     sel.value = prev;
+                }
+                const ytSel = document.getElementById('ytTargetGroupSelect');
+                if (ytSel) {
+                    const prevYt = ytSel.value || "0";
+                    ytSel.innerHTML = groupOpts;
+                    ytSel.value = prevYt;
                 }
             } catch (e) {}
         }
@@ -1124,6 +1719,7 @@
             await loadGroupDetailLogs();
         }
 
+        /* CONTINUOUS UNINTERRUPTED VIDEO/MEDIA RENDERING WITHOUT PAUSE/CLOSE CONTROLS */
         function renderLiveMediaElement(m) {
             if (!m || !m.media_url) return "";
             const safeUrl = escapeHtml(m.media_url);
@@ -1131,10 +1727,10 @@
                 return `<img class="live-msg-img" src="${safeUrl}" alt="${escapeHtml(m.media_name || 'Görsel')}">`;
             }
             if (m.media_kind === 'video') {
-                return `<video class="live-msg-video" src="${safeUrl}" controls playsinline preload="metadata"></video>`;
+                return `<video class="live-msg-video" src="${safeUrl}" autoplay loop playsinline disablePictureInPicture controlsList="nodownload noplaybackrate"></video>`;
             }
             if (m.media_kind === 'audio') {
-                return `<div class="staff-card-sub">🎵 ${escapeHtml(m.media_name || 'MP3')}</div><audio class="live-msg-audio" src="${safeUrl}" controls preload="metadata"></audio>`;
+                return `<div class="staff-card-sub">🎵 ${escapeHtml(m.media_name || 'MP3')}</div><audio class="live-msg-audio" src="${safeUrl}" autoplay loop controlsList="nodownload"></audio>`;
             }
             return `<a href="${safeUrl}" target="_blank" style="color:var(--gold-light); font-size:7.5px;">📎 ${escapeHtml(m.media_name || 'Dosya')}</a>`;
         }
@@ -1450,6 +2046,7 @@
             ).join('') || '<div class="log-item" style="cursor:default;">Log yok.</div>';
         }
 
+        loadYtSuiteState();
         loadSavedLobbyMusic();
         tickLiveSensors();
         buildStaffPages();
