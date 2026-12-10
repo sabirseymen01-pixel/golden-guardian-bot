@@ -1,29 +1,33 @@
-import os
 import asyncio
-import logging
+import base64
 import hashlib
-from datetime import datetime
+import io
+import logging
+import mimetypes
+import os
+import re
 from contextlib import asynccontextmanager
+from datetime import datetime
 from typing import Optional
 
+import httpx
+import uvicorn
+from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
-import uvicorn
-import httpx
-from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup, WebAppInfo, ChatPermissions
+from telegram import ChatPermissions, InlineKeyboardButton, InlineKeyboardMarkup, Update, WebAppInfo
+from telegram.error import Conflict
 from telegram.ext import (
     ApplicationBuilder,
-    CommandHandler,
-    MessageHandler,
-    ContextTypes,
     ChatMemberHandler,
+    CommandHandler,
+    ContextTypes,
+    MessageHandler,
     filters,
 )
 from telegram.request import HTTPXRequest
-from telegram.error import Conflict
-from apscheduler.schedulers.asyncio import AsyncIOScheduler
 
 import database
 
@@ -40,17 +44,123 @@ FOUNDER_ID = (os.environ.get("FOUNDER_ID") or (config and getattr(config, "FOUND
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PUBLIC_DIR = os.path.join(BASE_DIR, "public")
+LIVE_MEDIA_DIR = (os.environ.get("GG_LIVE_MEDIA_DIR") or "/tmp/gg_live_media").strip()
 
 scheduler = AsyncIOScheduler()
 tg_application = None
 
 _group_meta_cache: dict[int, float] = {}
+_live_chat_memory: dict[int, list[dict]] = {}
+_live_media_memory: dict[str, dict] = {}
+_yt_suite_by_group: dict[int, dict] = {}
 GROUP_CACHE_TTL_SEC = 300.0
 
 
 def log_event(level: str, message: str):
     timestamp = datetime.now().strftime("%H:%M:%S")
     print(f"[{timestamp}] [{level}] {message}", flush=True)
+
+
+def _safe_media_filename(raw_name: str) -> str:
+    base = os.path.basename(raw_name or "media.bin")
+    cleaned = re.sub(r"[^A-Za-z0-9._-]", "_", base)
+    return cleaned[:120] or "media.bin"
+
+
+def _detect_media_kind(filename: str, content_type: str = "") -> str:
+    ct = (content_type or "").lower()
+    ext = os.path.splitext((filename or "").lower())[1]
+    if ct.startswith("image/") or ext in {".jpg", ".jpeg", ".png", ".webp", ".gif"}:
+        return "photo"
+    if ct.startswith("video/") or ext in {".mp4", ".mov", ".mkv", ".webm", ".avi"}:
+        return "video"
+    if ct.startswith("audio/") or ext in {".mp3", ".ogg", ".wav", ".m4a", ".aac", ".flac"}:
+        return "audio"
+    return "document"
+
+
+def _store_live_media(raw_bytes: bytes, filename: str, content_type: str = "") -> dict:
+    os.makedirs(LIVE_MEDIA_DIR, exist_ok=True)
+    safe_name = _safe_media_filename(filename)
+    ts_ms = int(datetime.now().timestamp() * 1000)
+    media_id = f"ggm_{ts_ms}_{hashlib.md5(safe_name.encode()).hexdigest()[:8]}"
+    stored_name = f"{media_id}_{safe_name}"
+    file_path = os.path.join(LIVE_MEDIA_DIR, stored_name)
+    with open(file_path, "wb") as f:
+        f.write(raw_bytes)
+
+    guessed_ct = content_type or (mimetypes.guess_type(safe_name)[0] or "application/octet-stream")
+    kind = _detect_media_kind(safe_name, guessed_ct)
+    record = {
+        "media_id": media_id,
+        "filename": safe_name,
+        "stored_name": stored_name,
+        "file_path": file_path,
+        "content_type": guessed_ct,
+        "kind": kind,
+        "url": f"/api/group/media/{media_id}",
+        "bytes": raw_bytes,
+    }
+    _live_media_memory[media_id] = record
+    if hasattr(database, "save_group_live_media"):
+        try:
+            database.save_group_live_media(media_id, raw_bytes, guessed_ct, safe_name)
+        except Exception:
+            pass
+    return record
+
+
+def _load_media_bytes_from_src(media_src: str) -> tuple[bytes, str, str]:
+    src = str(media_src or "").strip()
+    if not src:
+        return b"", "", ""
+    if src.startswith("data:"):
+        header, b64_data = src.split(",", 1)
+        m = re.search(r"data:([^;]+);base64", header)
+        ct = m.group(1) if m else "application/octet-stream"
+        ext = mimetypes.guess_extension(ct) or (".mp4" if ct.startswith("video/") else ".jpg")
+        raw = base64.b64decode(b64_data)
+        return raw, ct, f"media{ext}"
+    if "/api/group/media/" in src:
+        mid = src.rsplit("/", 1)[-1].split("?")[0]
+        rec = _live_media_memory.get(mid)
+        if rec and rec.get("bytes"):
+            return bytes(rec["bytes"]), rec.get("content_type", "application/octet-stream"), rec.get("filename", "media.bin")
+        if hasattr(database, "get_group_live_media"):
+            try:
+                db_rec = database.get_group_live_media(mid)
+                if db_rec and db_rec.get("bytes"):
+                    return bytes(db_rec["bytes"]), db_rec.get("content_type", "application/octet-stream"), db_rec.get("filename", "media.bin")
+            except Exception:
+                pass
+    return b"", "", ""
+
+
+def _append_live_chat_item(chat_id: int, item: dict):
+    cid = int(chat_id)
+    if cid not in _live_chat_memory:
+        _live_chat_memory[cid] = []
+    _live_chat_memory[cid].append(item)
+    if len(_live_chat_memory[cid]) > 150:
+        _live_chat_memory[cid] = _live_chat_memory[cid][-150:]
+    if hasattr(database, "save_group_live_message"):
+        try:
+            database.save_group_live_message(cid, item)
+        except Exception:
+            pass
+
+
+def _get_live_chat_items(chat_id: int, limit: int = 80) -> list[dict]:
+    cid = int(chat_id)
+    lim = max(1, min(200, int(limit or 80)))
+    if hasattr(database, "get_group_live_messages"):
+        try:
+            db_items = database.get_group_live_messages(cid, lim)
+            if isinstance(db_items, list) and db_items:
+                return db_items[-lim:]
+        except Exception:
+            pass
+    return _live_chat_memory.get(cid, [])[-lim:]
 
 
 def _extract_reply_video_id(reply) -> Optional[str]:
@@ -103,9 +213,98 @@ async def track_bot_group_join(update: Update, context: ContextTypes.DEFAULT_TYP
         await _refresh_group_info_if_needed(context.bot, chat.id, chat.title or "Yeni Grup", force=True)
 
 
+async def _deliver_card_to_group(bot, chat_id: int, title: str, lines: list[str], media_src: str = "", media_kind: str = "", pin_it: bool = False):
+    cid = int(chat_id)
+    composed = ((title + "\n") if title else "") + "\n".join(f"• {str(x).strip()}" for x in (lines or []) if str(x).strip())
+    raw_bytes, ct, fname = _load_media_bytes_from_src(media_src)
+    stored_media_url = ""
+    detected_kind = media_kind or ""
+
+    if raw_bytes:
+        rec = _store_live_media(raw_bytes, fname or "kart_medya", ct)
+        stored_media_url = rec["url"]
+        detected_kind = rec["kind"]
+
+    sent_msg = None
+    if bot:
+        try:
+            if raw_bytes:
+                stream = io.BytesIO(raw_bytes)
+                stream.name = fname or "kart_medya"
+                if detected_kind == "video":
+                    sent_msg = await bot.send_video(chat_id=cid, video=stream, caption=composed or None)
+                elif detected_kind == "audio":
+                    sent_msg = await bot.send_audio(chat_id=cid, audio=stream, caption=composed or None, title=fname)
+                elif detected_kind == "photo":
+                    sent_msg = await bot.send_photo(chat_id=cid, photo=stream, caption=composed or None)
+                else:
+                    sent_msg = await bot.send_document(chat_id=cid, document=stream, caption=composed or None)
+            elif composed:
+                sent_msg = await bot.send_message(chat_id=cid, text=composed)
+            if pin_it and sent_msg:
+                try:
+                    await bot.pin_chat_message(chat_id=cid, message_id=sent_msg.message_id, disable_notification=False)
+                except Exception:
+                    pass
+        except Exception as e:
+            logger.error(f"Kart gönderim hatası ({cid}): {e}")
+
+    _append_live_chat_item(
+        cid,
+        {
+            "id": f"yt_{cid}_{int(datetime.now().timestamp() * 1000)}_{hashlib.md5((title or 'c').encode()).hexdigest()[:5]}",
+            "chat_id": cid,
+            "sender": "📢 Özel Kart (Sabitlendi)" if pin_it else "🪪 YT Kimlik Kartı",
+            "sender_id": 0,
+            "direction": "outgoing",
+            "text": composed,
+            "media_kind": detected_kind,
+            "media_url": stored_media_url,
+            "media_name": fname,
+            "pinned": bool(pin_it),
+            "timestamp": datetime.now().strftime("%H:%M:%S"),
+        },
+    )
+
+
+async def run_yt_cards_broadcast_job(chat_id: int, suite_payload: dict):
+    current_bot = tg_application.bot if (tg_application and tg_application.bot) else None
+    cid = int(chat_id)
+    target_ids = [g["chat_id"] for g in database.get_bot_groups()] if cid == 0 else [cid]
+    if not target_ids:
+        return
+
+    intro_title = str(suite_payload.get("introTitle") or "⚜️ YT KİMLİK KARTLARI YAYINI").strip()
+    intro_msg = str(suite_payload.get("introMsg") or "YT kimlik kartları paylaşılıyor.").strip()
+    intro_media_src = str(suite_payload.get("introMediaSrc") or "").strip()
+    intro_media_kind = str(suite_payload.get("introMediaKind") or "").strip()
+    cards = suite_payload.get("cards") or []
+
+    for tid in target_ids:
+        # 1) Önce özel duyuru kartı gönderilir
+        await _deliver_card_to_group(
+            current_bot,
+            tid,
+            intro_title,
+            [intro_msg] if intro_msg else [],
+            intro_media_src,
+            intro_media_kind,
+            pin_it=True,
+        )
+        # 2) Ardından tüm YT kartları sırayla paylaşılır
+        for card in cards:
+            c_title = f"🪪 {str(card.get('title') or 'YT Kimlik Kartı').strip()}"
+            c_lines = card.get("lines") or []
+            c_src = str(card.get("mediaSrc") or "").strip()
+            c_kind = str(card.get("mediaKind") or "").strip()
+            await _deliver_card_to_group(current_bot, tid, c_title, c_lines, c_src, c_kind, pin_it=False)
+        database.log_action(tid, "YT_CARDS_BROADCAST", 0, "GoldenGuardian", f"{len(cards)} YT kartı paylaşıldı.")
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     global tg_application
+    os.makedirs(LIVE_MEDIA_DIR, exist_ok=True)
     database.init_db()
     if not scheduler.running:
         scheduler.start()
@@ -183,6 +382,15 @@ def _is_founder_id(user_id: int) -> bool:
     return bool(FOUNDER_ID) and str(int(user_id)) == str(FOUNDER_ID).strip()
 
 
+def _has_staff_access(user_id: int, chat_id: int = 0) -> bool:
+    if _is_founder_id(user_id):
+        return True
+    try:
+        return bool(database.is_authorized_staff(user_id, chat_id))
+    except TypeError:
+        return bool(database.is_authorized_staff(user_id))
+
+
 @app.get("/health")
 async def health_check():
     return HTMLResponse("GOLDEN_ENTERPRISE_FASTAPI_OK")
@@ -200,6 +408,480 @@ async def proxy_image(url: str):
         return Response(status_code=404)
     except Exception:
         return Response(status_code=500)
+
+
+@app.get("/api/group/media/{media_id}")
+async def api_group_media(media_id: str):
+    clean_id = re.sub(r"[^A-Za-z0-9_-]", "", media_id or "")
+    rec = _live_media_memory.get(clean_id)
+    if rec:
+        if rec.get("file_path") and os.path.isfile(rec["file_path"]):
+            return FileResponse(rec["file_path"], media_type=rec.get("content_type") or "application/octet-stream", filename=rec.get("filename"))
+        if rec.get("bytes"):
+            return Response(content=rec["bytes"], media_type=rec.get("content_type") or "application/octet-stream")
+
+    if os.path.isdir(LIVE_MEDIA_DIR):
+        for fname in os.listdir(LIVE_MEDIA_DIR):
+            if fname.startswith(clean_id + "_"):
+                fpath = os.path.join(LIVE_MEDIA_DIR, fname)
+                if os.path.isfile(fpath):
+                    ctype = mimetypes.guess_type(fname)[0] or "application/octet-stream"
+                    return FileResponse(fpath, media_type=ctype, filename=fname)
+
+    if hasattr(database, "get_group_live_media"):
+        try:
+            db_rec = database.get_group_live_media(clean_id)
+            if db_rec and db_rec.get("bytes"):
+                return Response(content=bytes(db_rec["bytes"]), media_type=db_rec.get("content_type") or "application/octet-stream")
+        except Exception:
+            pass
+    return Response(status_code=404)
+
+
+@app.get("/api/group/live-chat")
+async def api_group_live_chat(chat_id: int, limit: int = 80):
+    try:
+        messages = _get_live_chat_items(int(chat_id), limit=int(limit))
+        return JSONResponse({"success": True, "chat_id": int(chat_id), "messages": messages})
+    except Exception as e:
+        return JSONResponse({"success": False, "error": str(e), "messages": []})
+
+
+@app.post("/api/group/live-chat/send")
+async def api_group_live_chat_send(request: Request):
+    content_type = (request.headers.get("content-type") or "").lower()
+    user_id = 0
+    chat_id = 0
+    text = ""
+    btn_text = ""
+    btn_url = ""
+    pin_msg = False
+    raw_bytes = b""
+    upload_name = ""
+    upload_ct = ""
+
+    try:
+        if "application/json" in content_type:
+            data = await request.json()
+            user_id = int(data.get("user_id", 0) or 0)
+            chat_id = int(data.get("chat_id", 0) or 0)
+            text = str(data.get("text", "") or "").strip()
+            btn_text = str(data.get("btn_text", "") or "").strip()
+            btn_url = str(data.get("btn_url", "") or "").strip()
+            pin_msg = bool(data.get("pin", False))
+        else:
+            form = await request.form()
+            user_id = int(str(form.get("user_id", "0") or "0").strip() or 0)
+            chat_id = int(str(form.get("chat_id", "0") or "0").strip() or 0)
+            text = str(form.get("text", "") or "").strip()
+            btn_text = str(form.get("btn_text", "") or "").strip()
+            btn_url = str(form.get("btn_url", "") or "").strip()
+            pin_msg = str(form.get("pin", "") or "").lower() in {"1", "true", "yes", "on"}
+            f_item = form.get("media_file") or form.get("file")
+            if f_item is not None and getattr(f_item, "filename", ""):
+                upload_name = f_item.filename
+                upload_ct = getattr(f_item, "content_type", "") or ""
+                raw_bytes = await f_item.read()
+    except Exception as e:
+        return {"success": False, "error": f"İstek okunamadı: {e}"}
+
+    if not chat_id:
+        return {"success": False, "error": "Grup seçilmedi (chat_id eksik)."}
+    if not _has_staff_access(user_id, chat_id):
+        return {"success": False, "error": "Yetkisiz!"}
+    if not text and not raw_bytes:
+        return {"success": False, "error": "Mesaj veya dosya (görsel/video/MP3) girin."}
+    if len(raw_bytes) > 25 * 1024 * 1024:
+        return {"success": False, "error": "Dosya boyutu 25 MB sınırını aşıyor."}
+
+    media_rec = _store_live_media(raw_bytes, upload_name, upload_ct) if (raw_bytes and upload_name) else None
+
+    reply_markup = None
+    if btn_text and btn_url:
+        clean_url = btn_url
+        if not clean_url.startswith(("http://", "https://", "tg://")):
+            clean_url = "https://" + clean_url
+        reply_markup = InlineKeyboardMarkup([[InlineKeyboardButton(text=btn_text, url=clean_url)]])
+
+    tg_sent = False
+    if tg_application and tg_application.bot:
+        try:
+            bot = tg_application.bot
+            if media_rec:
+                kind = media_rec["kind"]
+                f_stream = io.BytesIO(raw_bytes)
+                f_stream.name = media_rec["filename"]
+                if kind == "photo":
+                    sent = await bot.send_photo(chat_id=chat_id, photo=f_stream, caption=text or None, reply_markup=reply_markup)
+                elif kind == "video":
+                    sent = await bot.send_video(chat_id=chat_id, video=f_stream, caption=text or None, reply_markup=reply_markup)
+                elif kind == "audio":
+                    sent = await bot.send_audio(chat_id=chat_id, audio=f_stream, caption=text or None, title=media_rec["filename"], reply_markup=reply_markup)
+                else:
+                    sent = await bot.send_document(chat_id=chat_id, document=f_stream, caption=text or None, reply_markup=reply_markup)
+                if pin_msg and sent:
+                    try:
+                        await bot.pin_chat_message(chat_id=chat_id, message_id=sent.message_id, disable_notification=False)
+                    except Exception:
+                        pass
+                tg_sent = True
+            elif text:
+                sent = await bot.send_message(chat_id=chat_id, text=text, reply_markup=reply_markup)
+                if pin_msg and sent:
+                    try:
+                        await bot.pin_chat_message(chat_id=chat_id, message_id=sent.message_id, disable_notification=False)
+                    except Exception:
+                        pass
+                tg_sent = True
+        except Exception as e:
+            logger.error(f"Canlı grup mesajı gönderilemedi ({chat_id}): {e}")
+            return {"success": False, "error": f"Telegram grubuna gönderilemedi: {e}"}
+
+    msg_item = {
+        "id": f"msg_{int(datetime.now().timestamp() * 1000)}",
+        "chat_id": chat_id,
+        "sender": "Panel / Yönetim",
+        "sender_id": user_id,
+        "direction": "outgoing",
+        "text": text,
+        "media_kind": media_rec["kind"] if media_rec else "",
+        "media_url": media_rec["url"] if media_rec else "",
+        "media_name": media_rec["filename"] if media_rec else "",
+        "btn_text": btn_text,
+        "btn_url": btn_url,
+        "pinned": pin_msg,
+        "tg_sent": tg_sent,
+        "timestamp": datetime.now().strftime("%H:%M:%S"),
+    }
+    _append_live_chat_item(chat_id, msg_item)
+    database.log_action(chat_id, "LIVE_CHAT_SEND", user_id, "Panel", f"Canlı gönderim: {(text or upload_name)[:40]}")
+    return {"success": True, "message": msg_item, "messages": _get_live_chat_items(chat_id)}
+
+
+@app.post("/api/group/command")
+async def api_group_command(request: Request):
+    content_type = (request.headers.get("content-type") or "").lower()
+    user_id = 0
+    chat_id = 0
+    raw_cmd = ""
+    raw_bytes = b""
+    upload_name = ""
+    upload_ct = ""
+
+    try:
+        if "application/json" in content_type:
+            data = await request.json()
+            user_id = int(data.get("user_id", 0) or 0)
+            chat_id = int(data.get("chat_id", 0) or 0)
+            raw_cmd = str(data.get("command", "") or "").strip()
+        else:
+            form = await request.form()
+            user_id = int(str(form.get("user_id", "0") or "0").strip() or 0)
+            chat_id = int(str(form.get("chat_id", "0") or "0").strip() or 0)
+            raw_cmd = str(form.get("command", "") or "").strip()
+            f_item = form.get("media_file") or form.get("file")
+            if f_item is not None and getattr(f_item, "filename", ""):
+                upload_name = f_item.filename
+                upload_ct = getattr(f_item, "content_type", "") or ""
+                raw_bytes = await f_item.read()
+    except Exception as e:
+        return {"success": False, "error": f"Komut isteği okunamadı: {e}"}
+
+    if not chat_id:
+        return {"success": False, "error": "Grup seçilmedi (chat_id eksik)."}
+    if not _has_staff_access(user_id, chat_id):
+        return {"success": False, "error": "Yetkisiz!"}
+    if not raw_cmd:
+        return {"success": False, "error": "Komut boş olamaz."}
+
+    normalized = raw_cmd if raw_cmd.startswith("/") else f"/{raw_cmd}"
+    parts = normalized.split(maxsplit=1)
+    cmd_name = parts[0][1:].split("@")[0].lower()
+    arg_str = parts[1].strip() if len(parts) > 1 else ""
+
+    media_rec = _store_live_media(raw_bytes, upload_name, upload_ct) if (raw_bytes and upload_name) else None
+    bot = tg_application.bot if (tg_application and tg_application.bot) else None
+
+    if cmd_name == "welcome":
+        if not arg_str:
+            return {"success": False, "error": "Kullanım: /welcome <mesaj>"}
+        database.update_group_setting(chat_id, "welcome_msg", arg_str)
+        database.log_action(chat_id, "CMD_WELCOME", user_id, "Panel", arg_str[:50])
+        return {"success": True, "summary": "✅ Hoş geldin mesajı güncellendi."}
+
+    if cmd_name == "butonmetni":
+        if not arg_str:
+            return {"success": False, "error": "Kullanım: /butonmetni <yazı>"}
+        database.update_group_setting(chat_id, "btn_text", arg_str)
+        database.log_action(chat_id, "CMD_BTN_TEXT", user_id, "Panel", arg_str[:40])
+        return {"success": True, "summary": "✅ Hoş geldin buton metni güncellendi."}
+
+    if cmd_name == "butonlinki":
+        if not arg_str:
+            return {"success": False, "error": "Kullanım: /butonlinki <url>"}
+        database.update_group_setting(chat_id, "btn_url", arg_str)
+        database.log_action(chat_id, "CMD_BTN_URL", user_id, "Panel", arg_str[:60])
+        return {"success": True, "summary": "✅ Hoş geldin buton linki güncellendi."}
+
+    if cmd_name == "duyurubutonmetni":
+        if not arg_str:
+            return {"success": False, "error": "Kullanım: /duyurubutonmetni <yazı>"}
+        database.update_group_setting(chat_id, "announcement_btn_text", arg_str)
+        database.log_action(chat_id, "CMD_ANN_BTN_TEXT", user_id, "Panel", arg_str[:40])
+        return {"success": True, "summary": "✅ Varsayılan duyuru buton metni güncellendi."}
+
+    if cmd_name == "duyurubutonlinki":
+        if not arg_str:
+            return {"success": False, "error": "Kullanım: /duyurubutonlinki <url>"}
+        database.update_group_setting(chat_id, "announcement_btn_url", arg_str)
+        database.log_action(chat_id, "CMD_ANN_BTN_URL", user_id, "Panel", arg_str[:60])
+        return {"success": True, "summary": "✅ Varsayılan duyuru buton linki güncellendi."}
+
+    if cmd_name == "duyuru":
+        def_settings = database.get_announcement_settings(chat_id)
+        btn_text = def_settings.get("announcement_btn_text", def_settings.get("btn_text", ""))
+        btn_url = def_settings.get("announcement_btn_url", def_settings.get("btn_url", ""))
+        msg_text = arg_str
+        if "|" in arg_str:
+            segs = [s.strip() for s in arg_str.split("|")]
+            msg_text = segs[0]
+            if len(segs) > 1 and segs[1]:
+                btn_text = segs[1]
+            if len(segs) > 2 and segs[2]:
+                btn_url = segs[2]
+        if not msg_text and not media_rec:
+            return {"success": False, "error": "Duyuru metni veya medya belirtin."}
+
+        reply_markup = None
+        if btn_text and btn_url:
+            clean_url = btn_url if btn_url.startswith(("http://", "https://", "tg://")) else f"https://{btn_url}"
+            reply_markup = InlineKeyboardMarkup([[InlineKeyboardButton(text=btn_text, url=clean_url)]])
+
+        if bot:
+            if media_rec:
+                f_stream = io.BytesIO(raw_bytes)
+                f_stream.name = media_rec["filename"]
+                if media_rec["kind"] == "video":
+                    sent = await bot.send_video(chat_id=chat_id, video=f_stream, caption=msg_text or None, reply_markup=reply_markup)
+                elif media_rec["kind"] == "audio":
+                    sent = await bot.send_audio(chat_id=chat_id, audio=f_stream, caption=msg_text or None, title=media_rec["filename"], reply_markup=reply_markup)
+                elif media_rec["kind"] == "photo":
+                    sent = await bot.send_photo(chat_id=chat_id, photo=f_stream, caption=msg_text or None, reply_markup=reply_markup)
+                else:
+                    sent = await bot.send_document(chat_id=chat_id, document=f_stream, caption=msg_text or None, reply_markup=reply_markup)
+            else:
+                sent = await bot.send_message(chat_id=chat_id, text=msg_text, reply_markup=reply_markup)
+            if sent:
+                try:
+                    await bot.pin_chat_message(chat_id=chat_id, message_id=sent.message_id, disable_notification=False)
+                except Exception:
+                    pass
+
+        database.save_template_db(chat_id, "announcement", f"Panel Duyuru: {(msg_text or upload_name)[:24]}", msg_text, media_rec["url"] if media_rec else "", btn_text, btn_url, 0)
+        _append_live_chat_item(
+            chat_id,
+            {
+                "id": f"ann_{int(datetime.now().timestamp() * 1000)}",
+                "chat_id": chat_id,
+                "sender": "📢 Duyuru (Sabitlendi)",
+                "sender_id": user_id,
+                "direction": "outgoing",
+                "text": msg_text,
+                "media_kind": media_rec["kind"] if media_rec else "",
+                "media_url": media_rec["url"] if media_rec else "",
+                "media_name": media_rec["filename"] if media_rec else "",
+                "btn_text": btn_text,
+                "btn_url": btn_url,
+                "pinned": True,
+                "timestamp": datetime.now().strftime("%H:%M:%S"),
+            },
+        )
+        database.log_action(chat_id, "CMD_DUYURU", user_id, "Panel", (msg_text or upload_name)[:50])
+        return {"success": True, "summary": "📌 Duyuru gruba gönderildi ve sabitlendi."}
+
+    if cmd_name == "zamanladur" or (cmd_name == "zamanla" and arg_str.lower().startswith("dur")):
+        job_to_remove = database.get_latest_scheduled_job(chat_id)
+        if not job_to_remove:
+            return {"success": False, "error": "Aktif zamanlanmış görev bulunamadı."}
+        try:
+            scheduler.remove_job(job_to_remove["job_id"])
+        except Exception:
+            pass
+        database.remove_scheduled_job_db(job_to_remove["job_id"])
+        database.log_action(chat_id, "CMD_ZAMANLADUR", user_id, "Panel", "Zamanlı görev durduruldu.")
+        return {"success": True, "summary": "🛑 Zamanlanmış duyuru durduruldu."}
+
+    if cmd_name == "zamanla":
+        btn_text, btn_url, minutes, msg_text = "", "", 0, ""
+        if "|" in arg_str:
+            segs = [s.strip() for s in arg_str.split("|")]
+            if not segs or not segs[0].isdigit():
+                return {"success": False, "error": "Dakika sayısal olmalıdır."}
+            minutes = int(segs[0])
+            msg_text = segs[1] if len(segs) > 1 else ""
+            btn_text = segs[2] if len(segs) > 2 else ""
+            btn_url = segs[3] if len(segs) > 3 else ""
+        else:
+            segs = arg_str.split(maxsplit=1)
+            if not segs or not segs[0].isdigit():
+                return {"success": False, "error": "Kullanım: /zamanla <dakika> <mesaj>"}
+            minutes = int(segs[0])
+            msg_text = segs[1] if len(segs) > 1 else ""
+
+        if minutes < 1:
+            return {"success": False, "error": "Dakika en az 1 olmalıdır."}
+
+        sched_settings = database.get_announcement_settings(chat_id)
+        if not btn_text:
+            btn_text = sched_settings.get("scheduled_btn_text", "")
+        if not btn_url:
+            btn_url = sched_settings.get("scheduled_btn_url", "")
+
+        media_url = media_rec["url"] if media_rec else ""
+        job_id = hashlib.md5(f"{chat_id}_{minutes}_{msg_text[:20]}_{media_url[-12:]}".encode()).hexdigest()
+        scheduler.add_job(
+            send_periodic_announcement,
+            "interval",
+            minutes=minutes,
+            args=[bot, chat_id, msg_text, btn_text, btn_url, media_url],
+            id=job_id,
+            replace_existing=True,
+        )
+        database.save_scheduled_job(job_id, chat_id, minutes, msg_text, btn_text, btn_url, media_url)
+        database.save_template_db(chat_id, "schedule", f"Panel Zamanlı ({minutes}dk)", msg_text, media_url, btn_text, btn_url, minutes)
+        database.log_action(chat_id, "CMD_ZAMANLA", user_id, "Panel", f"Her {minutes} dk başlatıldı.")
+        return {"success": True, "summary": f"⏰ Her {minutes} dakikada bir çalışacak duyuru başlatıldı."}
+
+    if cmd_name in {"defol", "undefol", "itaat", "unitaat", "uyari", "warn", "unuyari", "unwarn"}:
+        if not arg_str:
+            return {"success": False, "error": f"Hedef kullanıcı belirtin: /{cmd_name} <kullanıcı>"}
+        clean_target = arg_str.split()[0].lstrip("@").lower()
+        target_id = (
+            int(clean_target)
+            if clean_target.isdigit() or (clean_target.startswith("-") and clean_target[1:].isdigit())
+            else (database.get_user_id_by_username(chat_id, clean_target) or database.get_user_id_by_username(0, clean_target))
+        )
+        if not target_id:
+            return {"success": False, "error": f"@{clean_target} için kullanıcı ID bulunamadı."}
+
+        if cmd_name in {"uyari", "warn"}:
+            w_cnt = database.add_warning(target_id)
+            if w_cnt >= 3:
+                if bot:
+                    try:
+                        await bot.ban_chat_member(chat_id=chat_id, user_id=target_id)
+                    except Exception:
+                        pass
+                database.reset_warnings(target_id)
+                database.log_action(chat_id, "CMD_AUTO_BAN", user_id, clean_target, "3 uyarı ile banlandı.")
+                return {"success": True, "summary": f"🚫 @{clean_target} 3 uyarıya ulaştı ve banlandı."}
+            database.log_action(chat_id, "CMD_WARN", user_id, clean_target, f"Uyarı ({w_cnt}/3)")
+            return {"success": True, "summary": f"⚠️ @{clean_target} uyarıldı ({w_cnt}/3)."}
+
+        if cmd_name in {"unuyari", "unwarn"}:
+            database.reset_warnings(target_id)
+            database.log_action(chat_id, "CMD_UNWARN", user_id, clean_target, "Uyarılar sıfırlandı.")
+            return {"success": True, "summary": f"✅ @{clean_target} uyarıları sıfırlandı."}
+
+        act_map = {"defol": "ban", "undefol": "unban", "itaat": "mute", "unitaat": "unmute"}
+        mapped_act = act_map[cmd_name]
+        if bot:
+            if mapped_act == "ban":
+                await bot.ban_chat_member(chat_id=chat_id, user_id=target_id)
+            elif mapped_act == "unban":
+                await bot.unban_chat_member(chat_id=chat_id, user_id=target_id, only_if_banned=True)
+            elif mapped_act == "mute":
+                await bot.restrict_chat_member(chat_id=chat_id, user_id=target_id, permissions=ChatPermissions(can_send_messages=False))
+            elif mapped_act == "unmute":
+                await bot.restrict_chat_member(
+                    chat_id=chat_id,
+                    user_id=target_id,
+                    permissions=ChatPermissions(
+                        can_send_messages=True,
+                        can_send_polls=True,
+                        can_send_other_messages=True,
+                        can_add_web_page_previews=True,
+                    ),
+                )
+        database.log_action(chat_id, f"CMD_{mapped_act.upper()}", user_id, clean_target, f"ID: {target_id}")
+        return {"success": True, "summary": f"✅ /{cmd_name} komutu @{clean_target} için uygulandı."}
+
+    return {"success": False, "error": f"Bilinmeyen komut: /{cmd_name}"}
+
+
+@app.post("/api/yt-cards/save")
+async def api_yt_cards_save(request: Request):
+    try:
+        data = await request.json()
+        user_id = int(data.get("user_id", 0) or 0)
+        chat_id = int(data.get("chat_id", 0) or 0)
+        if not _has_staff_access(user_id, chat_id):
+            return {"success": False, "error": "Yetkisiz!"}
+        _yt_suite_by_group[chat_id] = {
+            "cards": data.get("cards") or [],
+            "introTitle": str(data.get("introTitle") or "⚜️ YT KİMLİK KARTLARI YAYINI"),
+            "introMsg": str(data.get("introMsg") or ""),
+            "introMediaSrc": str(data.get("introMediaSrc") or ""),
+            "introMediaKind": str(data.get("introMediaKind") or ""),
+            "minutes": max(1, int(data.get("minutes") or 15)),
+        }
+        return {"success": True}
+    except Exception as e:
+        return {"success": False, "error": str(e)}
+
+
+@app.post("/api/yt-cards/publish")
+async def api_yt_cards_publish(request: Request):
+    try:
+        data = await request.json()
+        user_id = int(data.get("user_id", 0) or 0)
+        chat_id = int(data.get("chat_id", 0) or 0)
+        if not _has_staff_access(user_id, chat_id):
+            return {"success": False, "error": "Yetkisiz!"}
+        payload = data.get("suite") or _yt_suite_by_group.get(chat_id) or {}
+        _yt_suite_by_group[chat_id] = {**payload, "minutes": max(1, int(payload.get("minutes") or 15))}
+        await run_yt_cards_broadcast_job(chat_id, _yt_suite_by_group[chat_id])
+        return {"success": True}
+    except Exception as e:
+        return {"success": False, "error": str(e)}
+
+
+@app.post("/api/yt-cards/schedule")
+async def api_yt_cards_schedule(request: Request):
+    try:
+        data = await request.json()
+        user_id = int(data.get("user_id", 0) or 0)
+        chat_id = int(data.get("chat_id", 0) or 0)
+        enabled = bool(data.get("enabled", True))
+        minutes = max(1, int(data.get("minutes") or 15))
+        if not _has_staff_access(user_id, chat_id):
+            return {"success": False, "error": "Yetkisiz!"}
+
+        job_id = f"yt_suite_job_{chat_id}"
+        try:
+            scheduler.remove_job(job_id)
+        except Exception:
+            pass
+
+        if enabled:
+            payload = data.get("suite") or _yt_suite_by_group.get(chat_id) or {}
+            payload = {**payload, "minutes": minutes}
+            _yt_suite_by_group[chat_id] = payload
+            scheduler.add_job(
+                run_yt_cards_broadcast_job,
+                "interval",
+                minutes=minutes,
+                args=[chat_id, payload],
+                id=job_id,
+                replace_existing=True,
+            )
+            database.log_action(chat_id, "YT_SCHEDULE_START", user_id, "Panel", f"Her {minutes} dk YT kart yayını başlatıldı.")
+            return {"success": True, "enabled": True, "minutes": minutes}
+
+        database.log_action(chat_id, "YT_SCHEDULE_STOP", user_id, "Panel", "YT kart süreli yayını durduruldu.")
+        return {"success": True, "enabled": False, "minutes": minutes}
+    except Exception as e:
+        return {"success": False, "error": str(e)}
 
 
 @app.get("/api/stats")
@@ -645,6 +1327,21 @@ async def send_periodic_announcement(bot, chat_id, text, btn_text, btn_url, medi
                 reply_markup = InlineKeyboardMarkup([[InlineKeyboardButton(text=btn_text, url=clean_url)]])
 
         media_str = str(media_url or "").strip()
+        if media_str.startswith("/api/group/media/"):
+            raw_bytes, ct, fname = _load_media_bytes_from_src(media_str)
+            if raw_bytes:
+                stream = io.BytesIO(raw_bytes)
+                stream.name = fname or "media.bin"
+                kind = _detect_media_kind(fname, ct)
+                if kind == "video":
+                    await current_bot.send_video(chat_id=chat_id, video=stream, caption=text or None, reply_markup=reply_markup)
+                elif kind == "audio":
+                    await current_bot.send_audio(chat_id=chat_id, audio=stream, caption=text or None, title=fname, reply_markup=reply_markup)
+                elif kind == "photo":
+                    await current_bot.send_photo(chat_id=chat_id, photo=stream, caption=text or None, reply_markup=reply_markup)
+                else:
+                    await current_bot.send_document(chat_id=chat_id, document=stream, caption=text or None, reply_markup=reply_markup)
+                return
         if media_str.startswith("video:"):
             video_file_id = media_str.split(":", 1)[1].strip()
             await current_bot.send_video(chat_id=chat_id, video=video_file_id, caption=text or None, reply_markup=reply_markup)
@@ -1155,11 +1852,63 @@ COMMAND_MAP = {
 
 
 async def master_message_router(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    if not update.message:
+    msg = update.message
+    if not msg:
         return
     user, chat, chat_id = update.effective_user, update.effective_chat, update.effective_chat.id
     if chat and chat.type in ["group", "supergroup"]:
         await _refresh_group_info_if_needed(context.bot, chat_id, chat.title or "Grup", force=False)
+
+        sender_label = (
+            f"@{user.username}"
+            if (user and user.username)
+            else ((user.full_name if user else "") or "Üye")
+        )
+        txt = msg.text or msg.caption or ""
+        m_kind = ""
+        m_url = ""
+        m_name = ""
+
+        try:
+            if msg.photo and BOT_TOKEN:
+                f_obj = await context.bot.get_file(msg.photo[-1].file_id)
+                m_kind = "photo"
+                m_url = f"https://api.telegram.org/file/bot{BOT_TOKEN}/{f_obj.file_path}"
+                m_name = "photo.jpg"
+            elif msg.video and BOT_TOKEN:
+                f_obj = await context.bot.get_file(msg.video.file_id)
+                m_kind = "video"
+                m_url = f"https://api.telegram.org/file/bot{BOT_TOKEN}/{f_obj.file_path}"
+                m_name = msg.video.file_name or "video.mp4"
+            elif msg.audio and BOT_TOKEN:
+                f_obj = await context.bot.get_file(msg.audio.file_id)
+                m_kind = "audio"
+                m_url = f"https://api.telegram.org/file/bot{BOT_TOKEN}/{f_obj.file_path}"
+                m_name = msg.audio.file_name or msg.audio.title or "audio.mp3"
+            elif msg.document and BOT_TOKEN:
+                f_obj = await context.bot.get_file(msg.document.file_id)
+                m_kind = "document"
+                m_url = f"https://api.telegram.org/file/bot{BOT_TOKEN}/{f_obj.file_path}"
+                m_name = msg.document.file_name or "dosya"
+        except Exception:
+            pass
+
+        if txt or m_url:
+            _append_live_chat_item(
+                chat_id,
+                {
+                    "id": f"tg_{chat_id}_{msg.message_id}",
+                    "chat_id": chat_id,
+                    "sender": sender_label,
+                    "sender_id": user.id if user else 0,
+                    "direction": "incoming",
+                    "text": txt,
+                    "media_kind": m_kind,
+                    "media_url": m_url,
+                    "media_name": m_name,
+                    "timestamp": datetime.now().strftime("%H:%M:%S"),
+                },
+            )
 
     if user and user.username:
         database.save_user(chat_id, user.id, user.username.lower())
