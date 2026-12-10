@@ -23,10 +23,46 @@ event_votes_col = db["event_votes"]
 suspicious_col = db["ai_suspicious_activity"]
 live_messages_col = db["group_live_messages"]
 live_media_col = db["group_live_media"]
+yt_suites_col = db["yt_card_suites"]
 
 
 def _now_str() -> str:
     return datetime.datetime.now().strftime("%d.%m.%Y %H:%M:%S")
+
+
+def save_yt_suite_db(chat_id: int, payload: dict):
+    try:
+        cid = int(chat_id or 0)
+        doc = {
+            "chat_id": cid,
+            "cards": payload.get("cards") or [],
+            "introTitle": str(payload.get("introTitle") or "⚜️ YT KİMLİK KARTLARI YAYINI"),
+            "introMsg": str(payload.get("introMsg") or ""),
+            "introMediaSrc": str(payload.get("introMediaSrc") or ""),
+            "introMediaKind": str(payload.get("introMediaKind") or ""),
+            "minutes": max(1, int(payload.get("minutes") or 15)),
+            "timerRunning": bool(payload.get("timerRunning", False)),
+            "updated_at": _now_str(),
+        }
+        yt_suites_col.update_one({"chat_id": cid}, {"$set": doc}, upsert=True)
+        return True
+    except Exception:
+        return False
+
+
+def get_yt_suite_db(chat_id: int) -> Optional[dict]:
+    try:
+        cid = int(chat_id or 0)
+        return yt_suites_col.find_one({"chat_id": cid}, {"_id": 0})
+    except Exception:
+        return None
+
+
+def get_all_yt_suites_db() -> list:
+    try:
+        return list(yt_suites_col.find({}, {"_id": 0}))
+    except Exception:
+        return []
 
 
 def save_group_live_message(chat_id: int, item: dict):
@@ -129,6 +165,7 @@ def init_db():
         event_votes_col.create_index([("event_id", 1), ("user_id", 1)], unique=True)
         live_messages_col.create_index([("chat_id", 1), ("id", 1)])
         live_media_col.create_index("media_id", unique=True)
+        yt_suites_col.create_index("chat_id", unique=True)
     except Exception:
         pass
 
