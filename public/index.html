@@ -14,7 +14,7 @@
             --gold-light: #f8ecbe;
             --gold-glow: rgba(212, 175, 55, 0.25);
             --glass-bg: rgba(24, 18, 10, 0.72);
-            --glass-card: rgba(30, 22, 12, 0.65);
+            --glass-card: rgba(22, 16, 9, 0.64);
             --border-subtle: rgba(248, 236, 190, 0.16);
             --border-gold: rgba(212, 175, 55, 0.48);
             --success: #2ed573;
@@ -166,7 +166,7 @@
         .hud-metric-val { font-size: 14px; font-weight: 900; color: var(--gold-light); display: block; }
         .hud-metric-lbl { font-size: 7.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-top: 2px; display: block; }
 
-        /* GERÇEK MOBİL UYGULAMA İKONLARI (SENİN GÖRSELLERİN İKONLARIN İÇİNDE) */
+        /* MOBİL UYGULAMA İKONLARI */
         .app-grid-wrap {
             flex: 1;
             display: flex;
@@ -278,15 +278,13 @@
             color: var(--gold-light);
         }
 
-        /* TAM EKRAN MODERN UYGULAMA PENCERELERİ (ARKA PLAN LOGO KARMAŞASI YOK!) */
+        /* TAM EKRAN CAMSI UYGULAMA PENCERELERİ (ANA EKRAN İLE AYNI CAMSI ARKA PLAN DERİNLİĞİ) */
         .fullpage-port {
             position: fixed;
             inset: 0;
             width: 100vw;
             height: 100vh;
-            background:
-                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14), transparent 55%),
-                linear-gradient(180deg, #0e0b07 0%, #080604 100%);
+            background-color: var(--bg-dark);
             z-index: 120;
             display: none;
             flex-direction: column;
@@ -299,10 +297,42 @@
             to { opacity: 1; transform: scale(1); }
         }
 
+        .port-skin-staff {
+            background:
+                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.18), transparent 60%),
+                linear-gradient(180deg, rgba(9, 7, 5, 0.72) 0%, rgba(9, 7, 5, 0.86) 60%, rgba(6, 4, 2, 0.96) 100%),
+                url('/static/ui_staff_yetki.jpg') center / cover no-repeat;
+        }
+        .port-skin-groups {
+            background:
+                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.18), transparent 60%),
+                linear-gradient(180deg, rgba(9, 7, 5, 0.72) 0%, rgba(9, 7, 5, 0.86) 60%, rgba(6, 4, 2, 0.96) 100%),
+                url('/static/ui_gruplar.jpg') center / cover no-repeat;
+        }
+        .port-skin-yt {
+            background:
+                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.18), transparent 60%),
+                linear-gradient(180deg, rgba(9, 7, 5, 0.72) 0%, rgba(9, 7, 5, 0.86) 60%, rgba(6, 4, 2, 0.96) 100%),
+                url('/static/ui_ana_ekran.jpg') center / cover no-repeat;
+        }
+        .port-skin-music {
+            background:
+                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.18), transparent 60%),
+                linear-gradient(180deg, rgba(9, 7, 5, 0.72) 0%, rgba(9, 7, 5, 0.86) 60%, rgba(6, 4, 2, 0.96) 100%),
+                url('/static/ui_muzik.jpg') center / cover no-repeat;
+        }
+        .port-skin-logs {
+            background:
+                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.18), transparent 60%),
+                linear-gradient(180deg, rgba(9, 7, 5, 0.72) 0%, rgba(9, 7, 5, 0.86) 60%, rgba(6, 4, 2, 0.96) 100%),
+                url('/static/ui_genel_log.jpg') center / cover no-repeat;
+        }
+
         .fullpage-header {
             padding: 12px 14px;
-            background: rgba(20, 15, 9, 0.92);
-            backdrop-filter: blur(16px);
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -333,7 +363,7 @@
             flex-shrink: 0;
         }
 
-        /* TÜM EKRANA YAYILAN FERAH UYGULAMA GÖVDESİ */
+        /* TÜM EKRANA YAYILAN FERAH CAMSI UYGULAMA GÖVDESİ */
         .fullpage-body {
             flex: 1;
             overflow-y: auto;
@@ -351,6 +381,8 @@
             grid-template-columns: repeat(3, 1fr);
             gap: 8px;
             background: var(--glass-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border: 1px solid var(--border-subtle);
             border-radius: 14px;
             padding: 9px 10px;
@@ -364,6 +396,8 @@
         .touch-action-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; flex-shrink: 0; }
         .touch-zone-btn {
             background: var(--glass-card);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border: 1px solid var(--border-subtle);
             color: var(--text-muted);
             border-radius: 12px;
@@ -384,6 +418,8 @@
 
         .app-card {
             background: var(--glass-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border: 1px solid var(--border-subtle);
             border-radius: 16px;
             padding: 12px;
@@ -394,7 +430,9 @@
 
         input, select, textarea {
             width: 100%;
-            background: rgba(10, 8, 5, 0.78);
+            background: rgba(10, 8, 5, 0.65);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             border: 1px solid var(--border-gold);
             border-radius: 11px;
             padding: 10px 12px;
@@ -405,7 +443,7 @@
         }
         input::placeholder, textarea::placeholder { color: rgba(248, 236, 190, 0.45); }
         select option { background: #16110a; color: var(--gold-light); }
-        input[type="range"] { padding: 4px 0; background: transparent; border: none; accent-color: var(--gold-primary); }
+        input[type="range"] { padding: 4px 0; background: transparent; border: none; accent-color: var(--gold-primary); backdrop-filter: none; }
 
         .gold-btn {
             width: 100%;
@@ -428,6 +466,8 @@
         .modal-tab {
             flex: 1;
             background: var(--glass-card);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border: 1px solid var(--border-subtle);
             color: var(--text-muted);
             padding: 8px 6px;
@@ -446,13 +486,15 @@
         .staff-card-name { font-size: 11.5px; font-weight: 800; color: var(--gold-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .staff-card-sub { font-size: 9px; color: var(--text-muted); }
         .status-pill-row { display: flex; flex-wrap: wrap; gap: 6px; font-size: 9px; font-weight: 800; }
-        .status-chip { padding: 4px 9px; border-radius: 8px; border: 1px solid var(--border-subtle); background: rgba(10, 8, 5, 0.7); }
+        .status-chip { padding: 4px 9px; border-radius: 8px; border: 1px solid var(--border-subtle); background: rgba(10, 8, 5, 0.65); }
         .status-chip.on { color: var(--success); border-color: rgba(46,213,115,0.45); }
         .status-chip.off { color: var(--danger); border-color: rgba(255,71,87,0.45); }
 
         .perm-btn-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
         .log-item {
             background: var(--glass-card);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border-left: 3px solid var(--gold-primary);
             padding: 9px 11px;
             border-radius: 10px;
@@ -466,6 +508,8 @@
         }
         .group-card {
             background: var(--glass-card);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border: 1px solid var(--border-subtle);
             border-radius: 14px;
             padding: 11px 12px;
@@ -495,6 +539,8 @@
         .yt-cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
         .yt-id-thumb {
             background: var(--glass-card);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border: 1px solid var(--border-subtle);
             border-radius: 13px;
             padding: 7px;
@@ -503,10 +549,12 @@
             gap: 5px;
             cursor: pointer;
         }
-        .yt-id-thumb.active { border-color: var(--gold-primary); background: rgba(212, 175, 55, 0.12); }
+        .yt-id-thumb.active { border-color: var(--gold-primary); background: rgba(212, 175, 55, 0.16); }
         .yt-thumb-media { width: 100%; height: 84px; border-radius: 9px; object-fit: cover; background: #070503; }
         .yt-expanded-stage {
             background: var(--glass-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border: 1px solid var(--border-gold);
             border-radius: 16px;
             padding: 12px;
@@ -528,7 +576,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            background: rgba(12, 9, 5, 0.72);
+            background: rgba(12, 9, 5, 0.65);
             border: 1px solid var(--border-subtle);
             border-radius: 9px;
             padding: 7px 10px;
@@ -556,11 +604,13 @@
             gap: 6px;
             padding: 9px;
             border-radius: 13px;
-            background: rgba(10, 8, 5, 0.75);
+            background: rgba(10, 8, 5, 0.62);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border: 1px solid var(--border-subtle);
         }
         .live-msg-bubble {
-            background: rgba(28, 21, 12, 0.85);
+            background: rgba(28, 21, 12, 0.78);
             border: 1px solid var(--border-subtle);
             border-radius: 10px;
             padding: 8px 10px;
@@ -569,7 +619,7 @@
             flex-direction: column;
             gap: 4px;
         }
-        .live-msg-bubble.outgoing { border-color: rgba(46, 213, 115, 0.4); background: rgba(16, 30, 14, 0.75); }
+        .live-msg-bubble.outgoing { border-color: rgba(46, 213, 115, 0.4); background: rgba(16, 30, 14, 0.72); }
         .live-msg-head { display: flex; justify-content: space-between; font-size: 8px; font-weight: 800; color: var(--gold-light); }
         .live-msg-img { max-width: 100%; max-height: 140px; border-radius: 8px; object-fit: cover; }
         .live-msg-video { max-width: 100%; max-height: 150px; border-radius: 8px; background: #000; }
@@ -592,7 +642,7 @@
             align-items: center;
             gap: 12px;
             padding: 10px;
-            background: rgba(10, 8, 5, 0.65);
+            background: rgba(10, 8, 5, 0.58);
             border-radius: 14px;
             border: 1px solid var(--border-subtle);
         }
@@ -699,7 +749,7 @@
     </nav>
 
     <!-- 🪪 YT KİMLİK KARTLARI UYGULAMA EKRANI -->
-    <div class="fullpage-port" id="ytCardsModal">
+    <div class="fullpage-port port-skin-yt" id="ytCardsModal">
         <div class="fullpage-header">
             <div class="port-header-left">
                 <div class="port-mini-icon" style="background-image:url('/static/ui_ana_ekran.jpg')"></div>
@@ -776,7 +826,7 @@
     </div>
 
     <!-- ⚜️ STAFF YETKİ UYGULAMA EKRANI -->
-    <div class="fullpage-port" id="staffModal">
+    <div class="fullpage-port port-skin-staff" id="staffModal">
         <div class="fullpage-header">
             <div class="port-header-left">
                 <div class="port-mini-icon" style="background-image:url('/static/ui_staff_yetki.jpg')"></div>
@@ -829,7 +879,7 @@
     </div>
 
     <!-- 🛡️ GRUPLAR UYGULAMA EKRANI -->
-    <div class="fullpage-port" id="groupsModal">
+    <div class="fullpage-port port-skin-groups" id="groupsModal">
         <div class="fullpage-header">
             <div class="port-header-left">
                 <div class="port-mini-icon" style="background-image:url('/static/ui_gruplar.jpg')"></div>
@@ -850,7 +900,7 @@
     </div>
 
     <!-- 🛡️ GRUP DETAY UYGULAMA EKRANI -->
-    <div class="fullpage-port sub-port" id="groupDetailModal">
+    <div class="fullpage-port sub-port port-skin-groups" id="groupDetailModal">
         <div class="fullpage-header">
             <div class="port-header-left">
                 <div class="port-mini-icon" style="background-image:url('/static/ui_gruplar.jpg')"></div>
@@ -945,7 +995,7 @@
     </div>
 
     <!-- 🎵 LOBİ MÜZİĞİ UYGULAMA EKRANI -->
-    <div class="fullpage-port" id="musicModal">
+    <div class="fullpage-port port-skin-music" id="musicModal">
         <div class="fullpage-header">
             <div class="port-header-left">
                 <div class="port-mini-icon" style="background-image:url('/static/ui_muzik.jpg')"></div>
@@ -994,7 +1044,7 @@
     </div>
 
     <!-- 📜 GENEL LOG UYGULAMA EKRANI -->
-    <div class="fullpage-port" id="logsModal">
+    <div class="fullpage-port port-skin-logs" id="logsModal">
         <div class="fullpage-header">
             <div class="port-header-left">
                 <div class="port-mini-icon" style="background-image:url('/static/ui_genel_log.jpg')"></div>
@@ -1555,7 +1605,6 @@
             if (staffSoundOn) playStaffSfx('tap');
         }
 
-        /* ANA EKRAN UYGULAMA İKONLARI: SENİN GÖRSELLERİN BU SİMGELERİN İÇİNDE! */
         const STAFF_APPS = [
             { id: 'staff', skin: '/static/ui_staff_yetki.jpg', badge: '⚜️', label: 'Staff & Yetki', action: () => openPort('staffModal') },
             { id: 'groups', skin: '/static/ui_gruplar.jpg', badge: '🛡️', label: 'Gruplar', action: () => openPort('groupsModal') },
