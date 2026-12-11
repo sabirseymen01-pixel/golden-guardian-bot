@@ -4,27 +4,29 @@
     <meta charset="UTF-8">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>GOLDEN STAFF | App &amp; Touch Suite</title>
+    <title>GOLDEN STAFF | Enterprise App Suite</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
         :root {
-            --obsidian: #060402;
-            --gold-base: #d4af37;
+            --bg-dark: #090705;
+            --bg-surface: #120e09;
+            --gold-primary: #d4af37;
             --gold-light: #f8ecbe;
-            --gold-dim: rgba(212, 175, 55, 0.2);
-            --glass-panel: rgba(22, 15, 5, 0.64);
-            --glass-card: rgba(20, 14, 5, 0.52);
-            --danger: #ff4757;
+            --gold-glow: rgba(212, 175, 55, 0.25);
+            --glass-bg: rgba(24, 18, 10, 0.72);
+            --glass-card: rgba(30, 22, 12, 0.65);
+            --border-subtle: rgba(248, 236, 190, 0.16);
+            --border-gold: rgba(212, 175, 55, 0.48);
             --success: #2ed573;
-            --text-main: #f7f8fc;
-            --text-muted: #d6cbb2;
-            --border-gold: rgba(248, 236, 190, 0.58);
+            --danger: #ff4757;
+            --text-main: #f8f9fa;
+            --text-muted: #b8ae99;
         }
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
             -webkit-tap-highlight-color: transparent;
             touch-action: manipulation;
         }
@@ -32,572 +34,593 @@
             height: 100vh;
             width: 100vw;
             overflow: hidden;
-            background-color: var(--obsidian);
+            background-color: var(--bg-dark);
             color: var(--text-main);
         }
 
-        /* CAMSI ANA EKRAN ARKA PLANI */
+        /* ANA EKRAN: YUMUŞATILMIŞ CAMSI ATMOSFER */
         body {
             background:
-                radial-gradient(circle at 50% 10%, rgba(248, 236, 190, 0.16), transparent 55%),
-                linear-gradient(180deg, rgba(8, 5, 2, 0.34) 0%, rgba(12, 8, 3, 0.46) 55%, rgba(6, 4, 2, 0.68) 100%),
-                url('/static/ui_ana_ekran.jpg') center / cover no-repeat,
-                #060402;
+                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.18), transparent 60%),
+                linear-gradient(180deg, rgba(9, 7, 5, 0.72) 0%, rgba(9, 7, 5, 0.86) 60%, rgba(6, 4, 2, 0.96) 100%),
+                url('/static/ui_ana_ekran.jpg') center / cover no-repeat;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            padding: 10px 10px 8px 10px;
+            padding: 12px 12px 10px 12px;
         }
 
+        /* ÜST PROFİL & DURUM ÇUBUĞU */
         .app-topbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 8px 12px;
-            background: var(--glass-panel);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border-radius: 16px;
-            border: 1.5px solid var(--border-gold);
+            padding: 10px 14px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 18px;
+            border: 1px solid var(--border-gold);
             flex-shrink: 0;
-            gap: 8px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-            z-index: 10;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
         }
-        .profile-cluster { display: flex; align-items: center; gap: 8px; min-width: 0; }
+        .profile-cluster { display: flex; align-items: center; gap: 10px; min-width: 0; }
         .profile-avatar {
-            width: 30px;
-            height: 30px;
-            border-radius: 10px;
-            background: linear-gradient(145deg, var(--gold-light), var(--gold-base));
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold-primary));
             color: #140d02;
             font-weight: 900;
-            font-size: 12px;
+            font-size: 15px;
             display: flex;
             align-items: center;
             justify-content: center;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.35);
             flex-shrink: 0;
         }
-        .profile-meta { display: flex; flex-direction: column; min-width: 0; }
-        .profile-name { font-size: 9.5px; font-weight: 900; color: var(--gold-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .profile-sub { display: flex; align-items: center; gap: 5px; font-size: 7px; color: var(--text-muted); font-weight: 700; }
+        .profile-meta { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+        .profile-name { font-size: 12px; font-weight: 800; color: var(--gold-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .profile-sub { display: flex; align-items: center; gap: 6px; font-size: 9px; color: var(--text-muted); font-weight: 700; }
         .level-tag {
-            background: rgba(212, 175, 55, 0.22);
-            border: 1px solid rgba(248, 236, 190, 0.45);
+            background: rgba(212, 175, 55, 0.2);
+            border: 1px solid var(--border-gold);
             color: var(--gold-light);
-            padding: 1px 5px;
-            border-radius: 5px;
-            font-size: 6.5px;
-            font-weight: 900;
+            padding: 1px 6px;
+            border-radius: 6px;
+            font-size: 8px;
+            font-weight: 800;
         }
 
-        .topbar-controls { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+        .topbar-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
         .live-pill {
             display: flex;
             align-items: center;
-            gap: 5px;
-            background: rgba(10, 7, 2, 0.52);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(248, 236, 190, 0.34);
-            padding: 4px 8px;
+            gap: 6px;
+            background: rgba(12, 9, 5, 0.75);
+            border: 1px solid var(--border-subtle);
+            padding: 6px 10px;
             border-radius: 999px;
-            font-size: 7px;
-            font-weight: 800;
+            font-size: 9px;
+            font-weight: 700;
             color: var(--gold-light);
         }
         .status-led {
-            width: 6px;
-            height: 6px;
+            width: 7px;
+            height: 7px;
             border-radius: 50%;
             background: var(--success);
             box-shadow: 0 0 8px var(--success);
-            animation: pulseLed 1.6s infinite ease-in-out;
-        }
-        @keyframes pulseLed {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.35); opacity: 0.55; }
         }
         .icon-action-btn {
-            background: var(--gold-dim);
+            background: rgba(212, 175, 55, 0.16);
             color: var(--gold-light);
             border: 1px solid var(--border-gold);
-            border-radius: 9px;
-            padding: 5px 8px;
-            font-size: 8px;
-            font-weight: 900;
+            border-radius: 11px;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
             cursor: pointer;
         }
 
+        /* ANA EKRAN İÇERİK ALANI */
         .homescreen-main {
             flex: 1;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 10px;
-            padding: 6px 0;
+            gap: 12px;
+            padding: 10px 0;
             width: 100%;
-            max-width: 420px;
+            max-width: 440px;
             margin: 0 auto;
             overflow: hidden;
         }
 
         .hud-stats-card {
             background: var(--glass-card);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1.2px solid var(--border-gold);
-            border-radius: 18px;
-            padding: 9px 11px;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 12px 14px;
             display: flex;
             flex-direction: column;
-            gap: 7px;
+            gap: 10px;
             flex-shrink: 0;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
         }
         .hud-title-row { display: flex; justify-content: space-between; align-items: center; }
-        .hud-title-row h3 { font-size: 9px; font-weight: 900; color: var(--gold-light); letter-spacing: 0.8px; text-transform: uppercase; }
-        .hud-title-row span { font-size: 7px; color: var(--text-muted); font-weight: 800; }
-        .hud-metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+        .hud-title-row h3 { font-size: 11px; font-weight: 800; color: var(--gold-light); letter-spacing: 0.6px; text-transform: uppercase; }
+        .hud-title-row span { font-size: 9px; color: var(--success); font-weight: 700; }
+        .hud-metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
         .hud-metric-box {
-            background: rgba(12, 8, 3, 0.42);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(248, 236, 190, 0.28);
-            border-radius: 11px;
-            padding: 5px 4px;
+            background: rgba(10, 8, 4, 0.55);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 8px 4px;
             text-align: center;
         }
-        .hud-metric-val { font-size: 9.5px; font-weight: 900; color: var(--gold-light); display: block; }
-        .hud-metric-lbl { font-size: 5.5px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; }
+        .hud-metric-val { font-size: 14px; font-weight: 900; color: var(--gold-light); display: block; }
+        .hud-metric-lbl { font-size: 7.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-top: 2px; display: block; }
 
-        /* SADE, CAMSI VE UYGULAMA İKONU GÖRÜNÜMLÜ SİMGELER */
+        /* GERÇEK MOBİL UYGULAMA İKONLARI (SENİN GÖRSELLERİN İKONLARIN İÇİNDE) */
         .app-grid-wrap {
             flex: 1;
             display: flex;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
         }
         .app-tiles-grid {
             width: 100%;
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            padding: 2px;
+            gap: 16px 12px;
+            padding: 4px;
         }
         .game-app-card {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 5px;
+            gap: 7px;
             cursor: pointer;
-            transition: transform 0.12s ease;
+            transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1);
         }
-        .game-app-card:active { transform: scale(0.92); }
+        .game-app-card:active { transform: scale(0.9); }
 
-        .inner-app-screen {
-            width: 78px;
-            height: 78px;
-            border-radius: 21px;
+        .app-icon-squircle {
+            width: 82px;
+            height: 82px;
+            border-radius: 22px;
             background-position: center;
             background-size: cover;
             background-repeat: no-repeat;
-            border: 1.5px solid rgba(248, 236, 190, 0.78);
+            border: 1.5px solid rgba(248, 236, 190, 0.72);
             position: relative;
             overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
             box-shadow:
-                0 10px 22px rgba(0, 0, 0, 0.55),
-                inset 0 1.5px 1px rgba(255, 250, 230, 0.55);
+                0 12px 24px rgba(0, 0, 0, 0.65),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.45);
         }
-        /* Camsı katman ve üst parlaklık */
-        .inner-app-screen::before {
+        .app-icon-squircle::after {
             content: "";
             position: absolute;
             inset: 0;
-            background:
-                linear-gradient(155deg, rgba(255, 249, 224, 0.24) 0%, rgba(20, 14, 5, 0.22) 55%, rgba(8, 5, 2, 0.52) 100%);
-            backdrop-filter: blur(2px);
-            -webkit-backdrop-filter: blur(2px);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.22) 0%, transparent 45%, rgba(0, 0, 0, 0.35) 100%);
             pointer-events: none;
         }
-        .inner-center-glyph {
-            position: relative;
-            z-index: 2;
-            width: 44px;
-            height: 44px;
-            border-radius: 14px;
-            background: rgba(14, 9, 3, 0.48);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border: 1px solid rgba(248, 236, 190, 0.45);
+        .app-icon-badge {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(10, 8, 4, 0.82);
+            backdrop-filter: blur(6px);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-light);
+            font-size: 11px;
+            width: 22px;
+            height: 22px;
+            border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 22px;
-            line-height: 1;
-            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.65));
-        }
-        /* En altta sade tek durum çizgisi */
-        .inner-status-line {
-            position: absolute;
-            bottom: 6px;
-            left: 16px;
-            right: 16px;
-            height: 3px;
-            border-radius: 999px;
-            background: rgba(248, 236, 190, 0.25);
             z-index: 2;
-            overflow: hidden;
         }
-        .inner-status-line > i {
-            display: block;
-            height: 100%;
-            width: 72%;
-            background: linear-gradient(90deg, var(--gold-base), var(--gold-light));
-        }
-
         .game-app-label {
-            font-size: 8px;
-            font-weight: 800;
-            color: var(--gold-light);
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-main);
             text-align: center;
             max-width: 96px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
         }
 
-        /* ALT SEKME ÇUBUĞU */
+        /* ALT NAVİGASYON ÇUBUĞU */
         .app-bottom-tabs {
             width: 100%;
-            max-width: 420px;
+            max-width: 440px;
             margin: 0 auto;
-            background: var(--glass-panel);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1.5px solid var(--border-gold);
-            border-radius: 17px;
-            padding: 5px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--border-gold);
+            border-radius: 20px;
+            padding: 6px;
             display: grid;
             grid-template-columns: repeat(5, 1fr);
             gap: 4px;
             flex-shrink: 0;
-            z-index: 15;
         }
         .bottom-tab-btn {
             background: transparent;
             border: 1px solid transparent;
-            border-radius: 12px;
-            padding: 5px 2px;
+            border-radius: 14px;
+            padding: 6px 2px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 2px;
+            gap: 3px;
             color: var(--text-muted);
-            font-size: 6.5px;
-            font-weight: 800;
+            font-size: 8.5px;
+            font-weight: 700;
             cursor: pointer;
+            transition: all 0.15s ease;
         }
-        .bottom-tab-btn span:first-child { font-size: 13px; line-height: 1; }
+        .bottom-tab-btn span:first-child { font-size: 16px; line-height: 1; }
         .bottom-tab-btn.active {
-            background: rgba(212, 175, 55, 0.24);
+            background: linear-gradient(180deg, rgba(212, 175, 55, 0.28), rgba(212, 175, 55, 0.12));
             border-color: var(--border-gold);
             color: var(--gold-light);
         }
 
-        /* FERAH UYGULAMA PENCERELERİ */
+        /* TAM EKRAN MODERN UYGULAMA PENCERELERİ (ARKA PLAN LOGO KARMAŞASI YOK!) */
         .fullpage-port {
             position: fixed;
             inset: 0;
             width: 100vw;
             height: 100vh;
-            background: #060402;
+            background:
+                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14), transparent 55%),
+                linear-gradient(180deg, #0e0b07 0%, #080604 100%);
             z-index: 120;
             display: none;
             flex-direction: column;
             overflow: hidden;
         }
         .fullpage-port.sub-port { z-index: 180; }
-        .fullpage-port.open { display: flex; }
-
-        .port-skin-staff .fullpage-body { background: linear-gradient(180deg, rgba(8,5,2,0.34), rgba(8,5,2,0.62)), url('/static/ui_staff_yetki.jpg') center / cover no-repeat, #060402; }
-        .port-skin-groups .fullpage-body { background: linear-gradient(180deg, rgba(8,5,2,0.34), rgba(8,5,2,0.62)), url('/static/ui_gruplar.jpg') center / cover no-repeat, #060402; }
-        .port-skin-logs .fullpage-body { background: linear-gradient(180deg, rgba(8,5,2,0.34), rgba(8,5,2,0.62)), url('/static/ui_genel_log.jpg') center / cover no-repeat, #060402; }
-        .port-skin-music .fullpage-body { background: linear-gradient(180deg, rgba(8,5,2,0.34), rgba(8,5,2,0.62)), url('/static/ui_muzik.jpg') center / cover no-repeat, #060402; }
-        .port-skin-yt .fullpage-body { background: linear-gradient(180deg, rgba(8,5,2,0.34), rgba(8,5,2,0.64)), url('/static/ui_ana_ekran.jpg') center / cover no-repeat, #060402; }
+        .fullpage-port.open { display: flex; animation: appOpenZoom 0.18s ease-out; }
+        @keyframes appOpenZoom {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
 
         .fullpage-header {
-            padding: 9px 14px;
-            background: var(--glass-panel);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
+            padding: 12px 14px;
+            background: rgba(20, 15, 9, 0.92);
+            backdrop-filter: blur(16px);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1.5px solid var(--border-gold);
+            border-bottom: 1px solid var(--border-gold);
             flex-shrink: 0;
-            gap: 8px;
+            gap: 10px;
         }
-        .fullpage-title { font-size: 10px; font-weight: 900; color: var(--gold-light); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .port-header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .port-mini-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            background-size: cover;
+            background-position: center;
+            border: 1px solid var(--border-gold);
+            flex-shrink: 0;
+        }
+        .fullpage-title { font-size: 12px; font-weight: 800; color: var(--gold-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .fullpage-exit-btn {
-            background: linear-gradient(135deg, var(--gold-light), var(--gold-base));
-            color: #120b02;
-            border: none;
-            padding: 5px 11px;
-            border-radius: 8px;
-            font-size: 7.5px;
-            font-weight: 900;
-            text-transform: uppercase;
+            background: rgba(255, 71, 87, 0.16);
+            color: #ff8a95;
+            border: 1px solid rgba(255, 71, 87, 0.45);
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-size: 9px;
+            font-weight: 800;
             cursor: pointer;
+            flex-shrink: 0;
         }
 
+        /* TÜM EKRANA YAYILAN FERAH UYGULAMA GÖVDESİ */
         .fullpage-body {
             flex: 1;
-            overflow: hidden;
-            padding: 10px 12px;
+            overflow-y: auto;
+            padding: 12px;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            gap: 8px;
+            gap: 10px;
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
         }
 
         .telemetry-sensor-bar {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 5px;
-            background: rgba(14, 9, 3, 0.48);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(248, 236, 190, 0.36);
-            border-radius: 11px;
-            padding: 6px 8px;
+            gap: 8px;
+            background: var(--glass-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 9px 10px;
             flex-shrink: 0;
         }
-        .sensor-cell { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-        .sensor-lbl { font-size: 6px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; }
-        .sensor-val { font-size: 7px; font-weight: 900; color: var(--gold-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .sensor-cell { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+        .sensor-lbl { font-size: 7.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+        .sensor-val { font-size: 10px; font-weight: 800; color: var(--gold-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .sensor-val.live { color: var(--success); }
 
-        .touch-zone-panel {
-            background: rgba(16, 11, 4, 0.54);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1.2px solid rgba(248, 236, 190, 0.45);
-            border-radius: 16px;
-            padding: 9px 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-            max-height: 62vh;
-            overflow-y: auto;
-            flex-shrink: 0;
-        }
-        .touch-action-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+        .touch-action-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; flex-shrink: 0; }
         .touch-zone-btn {
-            background: rgba(18, 12, 4, 0.58);
-            border: 1px solid rgba(248, 236, 190, 0.38);
-            color: var(--gold-light);
-            border-radius: 9px;
-            padding: 6px 5px;
-            font-size: 6.8px;
-            font-weight: 900;
-            text-transform: uppercase;
+            background: var(--glass-card);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            border-radius: 12px;
+            padding: 9px 6px;
+            font-size: 9px;
+            font-weight: 800;
             cursor: pointer;
             text-align: center;
+            transition: all 0.15s ease;
         }
-        .touch-zone-btn.active { background: rgba(212, 175, 55, 0.28); border-color: var(--gold-light); }
-        .touch-subview { display: none; flex-direction: column; gap: 6px; }
+        .touch-zone-btn.active {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.28), rgba(212, 175, 55, 0.12));
+            border-color: var(--border-gold);
+            color: var(--gold-light);
+        }
+        .touch-subview { display: none; flex-direction: column; gap: 10px; flex: 1; }
         .touch-subview.active { display: flex; }
+
+        .app-card {
+            background: var(--glass-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
 
         input, select, textarea {
             width: 100%;
-            background: rgba(12, 8, 3, 0.52);
-            border: 1px solid rgba(248, 236, 190, 0.48);
-            border-radius: 9px;
-            padding: 7px 9px;
+            background: rgba(10, 8, 5, 0.78);
+            border: 1px solid var(--border-gold);
+            border-radius: 11px;
+            padding: 10px 12px;
             color: var(--gold-light);
-            font-size: 8px;
-            font-weight: 700;
+            font-size: 11px;
+            font-weight: 600;
             outline: none;
-            margin-bottom: 4px;
         }
-        input::placeholder, textarea::placeholder { color: rgba(248, 236, 190, 0.5); font-weight: 500; }
-        select option { background: #181004; color: var(--gold-light); }
-        input[type="range"] { padding: 2px 0; background: transparent; border: none; accent-color: var(--gold-base); }
+        input::placeholder, textarea::placeholder { color: rgba(248, 236, 190, 0.45); }
+        select option { background: #16110a; color: var(--gold-light); }
+        input[type="range"] { padding: 4px 0; background: transparent; border: none; accent-color: var(--gold-primary); }
 
         .gold-btn {
             width: 100%;
-            background: linear-gradient(135deg, rgba(248, 236, 190, 0.95) 0%, rgba(212, 175, 55, 0.95) 100%);
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-primary) 100%);
             color: #140d02;
             border: none;
-            padding: 7px 10px;
-            border-radius: 9px;
+            padding: 11px 14px;
+            border-radius: 12px;
             font-weight: 900;
-            font-size: 7.5px;
+            font-size: 10.5px;
             cursor: pointer;
             text-transform: uppercase;
+            letter-spacing: 0.4px;
+            box-shadow: 0 4px 14px rgba(212, 175, 55, 0.28);
         }
         .gold-btn:active { transform: scale(0.97); }
-        .gold-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .gold-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
-        .modal-tabs { display: flex; gap: 4px; overflow-x: auto; flex-shrink: 0; }
+        .modal-tabs { display: flex; gap: 6px; overflow-x: auto; flex-shrink: 0; }
         .modal-tab {
             flex: 1;
-            background: rgba(14, 9, 3, 0.54);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(248, 236, 190, 0.36);
+            background: var(--glass-card);
+            border: 1px solid var(--border-subtle);
             color: var(--text-muted);
-            padding: 5px 5px;
-            font-size: 6.5px;
+            padding: 8px 6px;
+            font-size: 9px;
             font-weight: 800;
-            border-radius: 8px;
+            border-radius: 10px;
             text-align: center;
             cursor: pointer;
-            text-transform: uppercase;
             white-space: nowrap;
         }
-        .modal-tab.active { background: rgba(212, 175, 55, 0.25); color: var(--gold-light); border-color: var(--gold-light); }
-        .modal-tab-content { display: none; flex-direction: column; gap: 6px; }
+        .modal-tab.active { background: rgba(212, 175, 55, 0.24); color: var(--gold-light); border-color: var(--border-gold); }
+        .modal-tab-content { display: none; flex-direction: column; gap: 10px; flex: 1; }
         .modal-tab-content.active { display: flex; }
 
-        .staff-card-box {
-            background: rgba(14, 9, 3, 0.46);
-            border: 1px solid rgba(248, 236, 190, 0.34);
-            border-radius: 10px;
-            padding: 7px 9px;
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
         .staff-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-        .staff-card-name { font-size: 8.5px; font-weight: 900; color: var(--gold-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .staff-card-sub { font-size: 7px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .status-pill-row { display: flex; flex-wrap: wrap; gap: 5px; font-size: 7px; font-weight: 800; }
-        .status-chip { padding: 2px 6px; border-radius: 6px; border: 1px solid rgba(248, 236, 190, 0.32); background: rgba(8, 5, 2, 0.52); }
-        .status-chip.on { color: var(--success); border-color: rgba(46,213,115,0.5); }
-        .status-chip.off { color: var(--danger); border-color: rgba(255,71,87,0.5); }
+        .staff-card-name { font-size: 11.5px; font-weight: 800; color: var(--gold-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .staff-card-sub { font-size: 9px; color: var(--text-muted); }
+        .status-pill-row { display: flex; flex-wrap: wrap; gap: 6px; font-size: 9px; font-weight: 800; }
+        .status-chip { padding: 4px 9px; border-radius: 8px; border: 1px solid var(--border-subtle); background: rgba(10, 8, 5, 0.7); }
+        .status-chip.on { color: var(--success); border-color: rgba(46,213,115,0.45); }
+        .status-chip.off { color: var(--danger); border-color: rgba(255,71,87,0.45); }
 
-        .perm-btn-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-        .log-item { background: rgba(14, 9, 3, 0.48); border-left: 2.5px solid var(--gold-base); padding: 6px 8px; border-radius: 8px; font-size: 7px; border: 1px solid rgba(248, 236, 190, 0.26); display: flex; flex-direction: column; gap: 2px; }
-        .group-card { background: rgba(14, 9, 3, 0.48); border: 1px solid rgba(248, 236, 190, 0.36); border-radius: 11px; padding: 8px 9px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; gap: 8px; }
-        .group-meta { display: flex; align-items: center; gap: 8px; overflow: hidden; flex: 1; min-width: 0; }
-        .group-avatar { width: 28px; height: 28px; border-radius: 50%; background: rgba(14, 9, 3, 0.62); border: 1px solid var(--gold-base); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 13px; }
-        .group-title { font-size: 8.5px; font-weight: 800; color: var(--gold-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-        .yt-cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-        .yt-id-thumb {
-            background: rgba(14, 9, 3, 0.54);
-            border: 1px solid rgba(248, 236, 190, 0.4);
+        .perm-btn-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .log-item {
+            background: var(--glass-card);
+            border-left: 3px solid var(--gold-primary);
+            padding: 9px 11px;
             border-radius: 10px;
-            padding: 5px;
+            font-size: 9.5px;
+            border-top: 1px solid var(--border-subtle);
+            border-right: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
             display: flex;
             flex-direction: column;
             gap: 3px;
-            cursor: pointer;
         }
-        .yt-id-thumb.active { border-color: var(--gold-light); }
-        .yt-thumb-media { width: 100%; height: 50px; border-radius: 6px; object-fit: cover; background: #050302; }
-        .yt-expanded-stage {
-            background: rgba(12, 8, 3, 0.68);
-            backdrop-filter: blur(10px);
-            border: 1.2px solid var(--gold-light);
-            border-radius: 11px;
-            padding: 8px;
+        .group-card {
+            background: var(--glass-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 11px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            gap: 10px;
+        }
+        .group-card:active { border-color: var(--border-gold); }
+        .group-meta { display: flex; align-items: center; gap: 10px; overflow: hidden; flex: 1; min-width: 0; }
+        .group-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            background: rgba(212, 175, 55, 0.16);
+            border: 1px solid var(--border-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 16px;
+        }
+        .group-title { font-size: 11px; font-weight: 800; color: var(--gold-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        /* YT KİMLİK KARTLARI FERAH IZGARASI */
+        .yt-cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        .yt-id-thumb {
+            background: var(--glass-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 13px;
+            padding: 7px;
             display: flex;
             flex-direction: column;
             gap: 5px;
+            cursor: pointer;
+        }
+        .yt-id-thumb.active { border-color: var(--gold-primary); background: rgba(212, 175, 55, 0.12); }
+        .yt-thumb-media { width: 100%; height: 84px; border-radius: 9px; object-fit: cover; background: #070503; }
+        .yt-expanded-stage {
+            background: var(--glass-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 16px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
         .yt-stage-media-wrap {
             width: 100%;
-            max-height: 110px;
-            border-radius: 8px;
+            max-height: 180px;
+            border-radius: 11px;
             overflow: hidden;
-            border: 1px solid rgba(248, 236, 190, 0.36);
-            background: #050302;
+            border: 1px solid var(--border-subtle);
+            background: #070503;
         }
-        .yt-stage-media-wrap img, .yt-stage-media-wrap video { width: 100%; max-height: 110px; display: block; object-fit: contain; }
+        .yt-stage-media-wrap img, .yt-stage-media-wrap video { width: 100%; max-height: 180px; display: block; object-fit: contain; }
         .yt-field-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 6px;
-            background: rgba(18, 12, 4, 0.58);
-            border: 1px solid rgba(248, 236, 190, 0.25);
-            border-radius: 6px;
-            padding: 4px 7px;
-            font-size: 7px;
+            gap: 8px;
+            background: rgba(12, 9, 5, 0.72);
+            border: 1px solid var(--border-subtle);
+            border-radius: 9px;
+            padding: 7px 10px;
+            font-size: 9.5px;
         }
         .yt-del-mini {
-            background: rgba(255, 71, 87, 0.25);
-            color: #ffb3ba;
-            border: 1px solid rgba(255, 71, 87, 0.5);
-            border-radius: 5px;
-            padding: 2px 6px;
-            font-size: 6.5px;
+            background: rgba(255, 71, 87, 0.2);
+            color: #ff9aa3;
+            border: 1px solid rgba(255, 71, 87, 0.45);
+            border-radius: 7px;
+            padding: 4px 8px;
+            font-size: 8.5px;
             font-weight: 800;
             cursor: pointer;
             flex-shrink: 0;
         }
 
+        /* CANLI GRUP SOHBETİ */
         .live-chat-feed {
-            max-height: 115px;
+            min-height: 180px;
+            max-height: 240px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 4px;
-            padding: 6px;
-            border-radius: 9px;
-            background: rgba(10, 7, 2, 0.48);
-            border: 1px solid rgba(248, 236, 190, 0.28);
+            gap: 6px;
+            padding: 9px;
+            border-radius: 13px;
+            background: rgba(10, 8, 5, 0.75);
+            border: 1px solid var(--border-subtle);
         }
         .live-msg-bubble {
-            background: rgba(18, 12, 4, 0.58);
-            border: 1px solid rgba(248, 236, 190, 0.24);
-            border-radius: 7px;
-            padding: 5px 7px;
-            font-size: 7px;
+            background: rgba(28, 21, 12, 0.85);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 8px 10px;
+            font-size: 9.5px;
             display: flex;
             flex-direction: column;
-            gap: 3px;
+            gap: 4px;
         }
-        .live-msg-bubble.outgoing { border-color: rgba(46, 213, 115, 0.45); background: rgba(14, 24, 10, 0.5); }
-        .live-msg-head { display: flex; justify-content: space-between; font-size: 6.5px; font-weight: 800; color: var(--gold-light); }
-        .live-msg-img { max-width: 100%; max-height: 105px; border-radius: 6px; object-fit: cover; }
-        .live-msg-video { max-width: 100%; max-height: 115px; border-radius: 6px; background: #000; }
-        .live-msg-audio { width: 100%; height: 26px; }
-        .cmd-quick-grid { display: flex; flex-wrap: wrap; gap: 4px; }
+        .live-msg-bubble.outgoing { border-color: rgba(46, 213, 115, 0.4); background: rgba(16, 30, 14, 0.75); }
+        .live-msg-head { display: flex; justify-content: space-between; font-size: 8px; font-weight: 800; color: var(--gold-light); }
+        .live-msg-img { max-width: 100%; max-height: 140px; border-radius: 8px; object-fit: cover; }
+        .live-msg-video { max-width: 100%; max-height: 150px; border-radius: 8px; background: #000; }
+        .live-msg-audio { width: 100%; height: 32px; }
+        .cmd-quick-grid { display: flex; flex-wrap: wrap; gap: 5px; }
         .cmd-chip-btn {
-            background: rgba(212, 175, 55, 0.16);
+            background: rgba(212, 175, 55, 0.15);
             color: var(--gold-light);
-            border: 1px solid rgba(248, 236, 190, 0.36);
-            border-radius: 6px;
-            padding: 3px 6px;
-            font-size: 6.5px;
-            font-weight: 800;
+            border: 1px solid var(--border-gold);
+            border-radius: 8px;
+            padding: 5px 8px;
+            font-size: 8.5px;
+            font-weight: 700;
             cursor: pointer;
         }
 
-        .eq-wave-row { display: flex; align-items: flex-end; gap: 3px; height: 14px; }
-        .eq-wave-bar { width: 4px; height: 5px; border-radius: 2px; background: var(--gold-base); transition: height 0.16s ease; }
-        .eq-wave-row.playing .eq-wave-bar:nth-child(1) { height: 12px; }
-        .eq-wave-row.playing .eq-wave-bar:nth-child(2) { height: 8px; }
-        .eq-wave-row.playing .eq-wave-bar:nth-child(3) { height: 14px; }
-        .eq-wave-row.playing .eq-wave-bar:nth-child(4) { height: 10px; }
+        /* MÜZİK ÇALAR GÖRSELİ */
+        .music-cover-hero {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            background: rgba(10, 8, 5, 0.65);
+            border-radius: 14px;
+            border: 1px solid var(--border-subtle);
+        }
+        .music-disc-art {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            background: url('/static/ui_muzik.jpg') center / cover no-repeat;
+            border: 1.5px solid var(--border-gold);
+            flex-shrink: 0;
+        }
+        .eq-wave-row { display: flex; align-items: flex-end; gap: 3px; height: 18px; }
+        .eq-wave-bar { width: 4px; height: 6px; border-radius: 2px; background: var(--gold-primary); transition: height 0.16s ease; }
+        .eq-wave-row.playing .eq-wave-bar:nth-child(1) { height: 15px; }
+        .eq-wave-row.playing .eq-wave-bar:nth-child(2) { height: 10px; }
+        .eq-wave-row.playing .eq-wave-bar:nth-child(3) { height: 18px; }
+        .eq-wave-row.playing .eq-wave-bar:nth-child(4) { height: 12px; }
 
         .toast-popup {
             position: fixed;
             top: 16px;
             left: 50%;
             transform: translateX(-50%) translateY(-60px);
-            background: linear-gradient(135deg, var(--gold-light), var(--gold-base));
+            background: linear-gradient(135deg, var(--gold-light), var(--gold-primary));
             color: #120b02;
-            padding: 9px 18px;
-            border-radius: 10px;
-            font-size: 8.5px;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-size: 10px;
             font-weight: 900;
             z-index: 1000;
             opacity: 0;
@@ -614,6 +637,7 @@
 
     <div class="toast-popup" id="toastPopup">⚜️ İŞLEM ONAYLANDI</div>
 
+    <!-- ÜST PROFİL & TELEMETRİ ŞERİDİ -->
     <header class="app-topbar">
         <div class="profile-cluster">
             <div class="profile-avatar" id="profileAvatarInitial">G</div>
@@ -635,6 +659,7 @@
         </div>
     </header>
 
+    <!-- ANA EKRAN: HUD & UYGULAMA İKONLARI -->
     <main class="homescreen-main">
         <div class="hud-stats-card">
             <div class="hud-title-row">
@@ -654,6 +679,7 @@
         </div>
     </main>
 
+    <!-- ALT SEKME ÇUBUĞU -->
     <nav class="app-bottom-tabs">
         <button type="button" class="bottom-tab-btn active" id="btab-home" onclick="activateBottomTab('home')">
             <span>🏠</span><span>Ana</span>
@@ -672,61 +698,71 @@
         </button>
     </nav>
 
-    <!-- 🪪 YT KİMLİK KARTLARI PENCERESİ -->
-    <div class="fullpage-port port-skin-yt" id="ytCardsModal">
+    <!-- 🪪 YT KİMLİK KARTLARI UYGULAMA EKRANI -->
+    <div class="fullpage-port" id="ytCardsModal">
         <div class="fullpage-header">
-            <div class="fullpage-title">🪪 YT Kimlik Kartları • Yayın &amp; Editör</div>
-            <button class="fullpage-exit-btn" onclick="closePort('ytCardsModal')">ÇIKIŞ</button>
+            <div class="port-header-left">
+                <div class="port-mini-icon" style="background-image:url('/static/ui_ana_ekran.jpg')"></div>
+                <div class="fullpage-title">YT Kimlik Kartları</div>
+            </div>
+            <button class="fullpage-exit-btn" onclick="closePort('ytCardsModal')">KAPAT</button>
         </div>
         <div class="fullpage-body">
             <div class="telemetry-sensor-bar">
-                <div class="sensor-cell"><span class="sensor-lbl">YT Kart</span><span class="sensor-val live" id="ytSensorCount">0</span></div>
+                <div class="sensor-cell"><span class="sensor-lbl">Kayıtlı Kart</span><span class="sensor-val live" id="ytSensorCount">0</span></div>
                 <div class="sensor-cell"><span class="sensor-lbl">Zamanlayıcı</span><span class="sensor-val" id="ytSensorTimer">KAPALI</span></div>
-                <div class="sensor-cell"><span class="sensor-lbl">Kesintisiz Mod</span><span class="sensor-val live">AÇIK</span></div>
+                <div class="sensor-cell"><span class="sensor-lbl">Yayın Modu</span><span class="sensor-val live">KESİNTİSİZ</span></div>
             </div>
 
-            <div class="touch-zone-panel">
-                <div class="touch-action-bar">
-                    <button type="button" class="touch-zone-btn active" id="ytzbtn-kartlar" onclick="switchYtZone('kartlar')">Kart &amp; Editör</button>
-                    <button type="button" class="touch-zone-btn" id="ytzbtn-ekle" onclick="switchYtZone('ekle')">Kart Ekle</button>
-                    <button type="button" class="touch-zone-btn" id="ytzbtn-yayin" onclick="switchYtZone('yayin')">Özel Kart &amp; Süre</button>
-                </div>
+            <div class="touch-action-bar">
+                <button type="button" class="touch-zone-btn active" id="ytzbtn-kartlar" onclick="switchYtZone('kartlar')">Kartlar &amp; Editör</button>
+                <button type="button" class="touch-zone-btn" id="ytzbtn-ekle" onclick="switchYtZone('ekle')">Yeni Kart</button>
+                <button type="button" class="touch-zone-btn" id="ytzbtn-yayin" onclick="switchYtZone('yayin')">Özel Kart &amp; Süre</button>
+            </div>
 
-                <div id="ytzone-kartlar" class="touch-subview active">
-                    <div class="yt-cards-grid" id="ytCardsGrid"></div>
-                    <div class="yt-expanded-stage" id="ytExpandedStage" style="display:none;">
-                        <div class="staff-card-top">
-                            <div class="staff-card-name" id="ytStageTitle">Seçili YT Kartı</div>
-                            <button class="yt-del-mini" onclick="deleteActiveYtCard()">Sil</button>
-                        </div>
-                        <div class="yt-stage-media-wrap" id="ytStageMediaWrap"></div>
-                        <input type="text" id="ytEditTitleInput" placeholder="Kart başlığı..." oninput="updateActiveYtTitle(this.value)">
-                        <input type="file" id="ytReplaceMediaFile" accept="image/*,video/*,.mp4,.mov,.webm,.jpg,.jpeg,.png,.webp" onchange="replaceActiveYtMedia(this)">
-                        <div style="display:flex; gap:5px;">
-                            <input type="text" id="ytNewLineInput" placeholder="Yeni yazı satırı ekle..." style="margin-bottom:0;">
-                            <button class="gold-btn" style="width:auto; padding:6px 9px;" onclick="addActiveYtLine()">+ Yazı</button>
-                        </div>
-                        <div id="ytStageLinesList" style="display:flex; flex-direction:column; gap:4px;"></div>
+            <div id="ytzone-kartlar" class="touch-subview active">
+                <div class="yt-cards-grid" id="ytCardsGrid"></div>
+                <div class="yt-expanded-stage" id="ytExpandedStage" style="display:none;">
+                    <div class="staff-card-top">
+                        <div class="staff-card-name" id="ytStageTitle">Seçili YT Kartı</div>
+                        <button class="yt-del-mini" onclick="deleteActiveYtCard()">Kartı Sil</button>
                     </div>
+                    <div class="yt-stage-media-wrap" id="ytStageMediaWrap"></div>
+                    <input type="text" id="ytEditTitleInput" placeholder="Kart başlığı..." oninput="updateActiveYtTitle(this.value)">
+                    <input type="file" id="ytReplaceMediaFile" accept="image/*,video/*,.mp4,.mov,.webm,.jpg,.jpeg,.png,.webp" onchange="replaceActiveYtMedia(this)">
+                    <div style="display:flex; gap:6px;">
+                        <input type="text" id="ytNewLineInput" placeholder="Yeni yazı satırı ekle...">
+                        <button class="gold-btn" style="width:auto; padding:8px 14px;" onclick="addActiveYtLine()">+ Ekle</button>
+                    </div>
+                    <div id="ytStageLinesList" style="display:flex; flex-direction:column; gap:5px;"></div>
                 </div>
+            </div>
 
-                <div id="ytzone-ekle" class="touch-subview">
+            <div id="ytzone-ekle" class="touch-subview">
+                <div class="app-card">
+                    <div class="staff-card-name">Yeni YT Kimlik Kartı Oluştur</div>
                     <input type="text" id="newYtTitleInput" placeholder="YT Kart Başlığı / İsim">
                     <input type="text" id="newYtLinesInput" placeholder="Kart yazıları (virgülle ayır: Unvan, Görev, Not)">
                     <input type="file" id="newYtMediaFile" accept="image/*,video/*,.mp4,.mov,.webm,.jpg,.jpeg,.png,.webp">
                     <button class="gold-btn" onclick="createYtIdentityCard(this)">YT Kartı Ekle 🪪</button>
                 </div>
+            </div>
 
-                <div id="ytzone-yayin" class="touch-subview">
+            <div id="ytzone-yayin" class="touch-subview">
+                <div class="app-card">
+                    <div class="staff-card-name">Özel Duyuru Kartı (YT Kartlarından Önce Atılır)</div>
                     <input type="text" id="specialIntroTitle" placeholder="Özel Kart Başlığı">
                     <input type="text" id="specialIntroMsg" placeholder="Özel Kart Mesajı...">
                     <input type="file" id="specialIntroMediaFile" accept="image/*,video/*,.mp4,.mov,.webm,.jpg,.jpeg,.png,.webp" onchange="handleSpecialIntroMedia(this)">
                     <div class="staff-card-sub" id="specialIntroMediaLabel">Özel kart medyası: Seçilmedi</div>
+                </div>
+                <div class="app-card">
+                    <div class="staff-card-name">Grup Seçimi &amp; Süreli Paylaşım (Dakika)</div>
                     <select id="ytTargetGroupSelect">
                         <option value="0">🌐 Tüm Gruplar</option>
                     </select>
                     <div class="perm-btn-pair">
-                        <input type="number" id="ytScheduleMinsInput" min="1" value="15" placeholder="Dakika" style="margin-bottom:0;">
+                        <input type="number" id="ytScheduleMinsInput" min="1" value="15" placeholder="Dakika">
                         <button class="gold-btn" onclick="publishYtBatchNow(this)">Şimdi Paylaş 🚀</button>
                     </div>
                     <div class="perm-btn-pair">
@@ -739,11 +775,14 @@
         </div>
     </div>
 
-    <!-- ⚜️ STAFF YETKİ PENCERESİ -->
-    <div class="fullpage-port port-skin-staff" id="staffModal">
+    <!-- ⚜️ STAFF YETKİ UYGULAMA EKRANI -->
+    <div class="fullpage-port" id="staffModal">
         <div class="fullpage-header">
-            <div class="fullpage-title">⚜️ Yetkili Matrisi • Ban / Mute</div>
-            <button class="fullpage-exit-btn" onclick="closePort('staffModal')">ÇIKIŞ</button>
+            <div class="port-header-left">
+                <div class="port-mini-icon" style="background-image:url('/static/ui_staff_yetki.jpg')"></div>
+                <div class="fullpage-title">Staff &amp; Yetki Matrisi</div>
+            </div>
+            <button class="fullpage-exit-btn" onclick="closePort('staffModal')">KAPAT</button>
         </div>
         <div class="fullpage-body">
             <div class="telemetry-sensor-bar">
@@ -752,46 +791,51 @@
                 <div class="sensor-cell"><span class="sensor-lbl">Nabız</span><span class="sensor-val" id="staffSensorClock">--:--</span></div>
             </div>
 
-            <div class="touch-zone-panel">
-                <div class="touch-action-bar">
-                    <button type="button" class="touch-zone-btn active" id="szbtn-matris" onclick="switchStaffZone('matris')">Yetki Kontrol</button>
-                    <button type="button" class="touch-zone-btn" id="szbtn-ekle" onclick="switchStaffZone('ekle')">Muhafız Ekle</button>
-                    <button type="button" class="touch-zone-btn" id="szbtn-durum" onclick="switchStaffZone('durum')">Durum Hat</button>
-                </div>
+            <div class="touch-action-bar">
+                <button type="button" class="touch-zone-btn active" id="szbtn-matris" onclick="switchStaffZone('matris')">Yetki Kontrol</button>
+                <button type="button" class="touch-zone-btn" id="szbtn-ekle" onclick="switchStaffZone('ekle')">Muhafız Ekle</button>
+                <button type="button" class="touch-zone-btn" id="szbtn-durum" onclick="switchStaffZone('durum')">Durum Hat</button>
+            </div>
 
-                <div id="szone-matris" class="touch-subview active">
-                    <div class="perm-btn-pair">
-                        <select id="permTargetGroupSelect" onchange="renderSelectedStaffInspector()" style="margin-bottom:0;">
-                            <option value="0">🌐 Tüm Gruplar</option>
-                        </select>
-                        <select id="selectedStaffSelect" onchange="renderSelectedStaffInspector()" style="margin-bottom:0;">
-                            <option value="">Yetkili seçin...</option>
-                        </select>
-                    </div>
-                    <div id="selectedStaffInspector"></div>
+            <div id="szone-matris" class="touch-subview active">
+                <div class="app-card">
+                    <div class="staff-card-name">Grup ve Yetkili Seçimi</div>
+                    <select id="permTargetGroupSelect" onchange="renderSelectedStaffInspector()">
+                        <option value="0">🌐 Tüm Gruplar</option>
+                    </select>
+                    <select id="selectedStaffSelect" onchange="renderSelectedStaffInspector()">
+                        <option value="">Yetkili seçin...</option>
+                    </select>
                 </div>
+                <div id="selectedStaffInspector"></div>
+            </div>
 
-                <div id="szone-ekle" class="touch-subview">
+            <div id="szone-ekle" class="touch-subview">
+                <div class="app-card">
+                    <div class="staff-card-name">Yeni Yetkili / Muhafız Ekle</div>
                     <input type="text" id="staffInputId" placeholder="Kullanıcı ID veya @username">
                     <input type="text" id="staffNameInput" placeholder="Ünvan (Örn: Muhafız)">
                     <button class="gold-btn" onclick="addNewStaff(this)">Yetkiliyi Kaydet 🛡️</button>
                 </div>
+            </div>
 
-                <div id="szone-durum" class="touch-subview">
-                    <div class="staff-card-box">
-                        <div class="staff-card-name">Canlı Yetki Senkronizasyonu</div>
-                        <div id="permLastActionBanner" style="font-size:7.5px; color:var(--success); font-weight:800;">Durum: Hazır</div>
-                    </div>
+            <div id="szone-durum" class="touch-subview">
+                <div class="app-card">
+                    <div class="staff-card-name">Canlı Yetki Senkronizasyonu</div>
+                    <div id="permLastActionBanner" style="font-size:10px; color:var(--success); font-weight:700;">Durum: Hazır</div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- 🛡️ GRUPLAR PENCERESİ -->
-    <div class="fullpage-port port-skin-groups" id="groupsModal">
+    <!-- 🛡️ GRUPLAR UYGULAMA EKRANI -->
+    <div class="fullpage-port" id="groupsModal">
         <div class="fullpage-header">
-            <div class="fullpage-title">🛡️ Yörünge Grupları</div>
-            <button class="fullpage-exit-btn" onclick="closePort('groupsModal')">ÇIKIŞ</button>
+            <div class="port-header-left">
+                <div class="port-mini-icon" style="background-image:url('/static/ui_gruplar.jpg')"></div>
+                <div class="fullpage-title">Yörünge Grupları</div>
+            </div>
+            <button class="fullpage-exit-btn" onclick="closePort('groupsModal')">KAPAT</button>
         </div>
         <div class="fullpage-body">
             <div class="telemetry-sensor-bar">
@@ -800,18 +844,19 @@
                 <div class="sensor-cell"><span class="sensor-lbl">Son Tarama</span><span class="sensor-val" id="groupsSensorClock">--:--</span></div>
             </div>
 
-            <div class="touch-zone-panel">
-                <input type="text" id="groupSearchInput" placeholder="Grup adı veya ID ile ara..." oninput="filterGroupsList()">
-                <div id="groupsListContainer" style="display:flex; flex-direction:column; gap:5px;"></div>
-            </div>
+            <input type="text" id="groupSearchInput" placeholder="Grup adı veya ID ile ara..." oninput="filterGroupsList()">
+            <div id="groupsListContainer" style="display:flex; flex-direction:column; gap:8px;"></div>
         </div>
     </div>
 
-    <!-- 🛡️ GRUP DETAY PENCERESİ -->
-    <div class="fullpage-port sub-port port-skin-groups" id="groupDetailModal">
+    <!-- 🛡️ GRUP DETAY UYGULAMA EKRANI -->
+    <div class="fullpage-port sub-port" id="groupDetailModal">
         <div class="fullpage-header">
-            <div class="fullpage-title" id="groupDetailHeaderTitle">🛡️ GRUP DETAYI</div>
-            <button class="fullpage-exit-btn" onclick="closePort('groupDetailModal')">ÇIKIŞ</button>
+            <div class="port-header-left">
+                <div class="port-mini-icon" style="background-image:url('/static/ui_gruplar.jpg')"></div>
+                <div class="fullpage-title" id="groupDetailHeaderTitle">GRUP DETAYI</div>
+            </div>
+            <button class="fullpage-exit-btn" onclick="closePort('groupDetailModal')">GERİ</button>
         </div>
         <div class="fullpage-body">
             <div class="telemetry-sensor-bar">
@@ -827,23 +872,26 @@
                 <div class="modal-tab" onclick="switchGroupTab('log', event)">Loglar</div>
             </div>
 
-            <div class="touch-zone-panel">
-                <div id="gtab-canli" class="modal-tab-content active">
-                    <div class="live-chat-feed" id="groupLiveChatFeed">
-                        <div class="staff-card-sub">Canlı sohbet bekleniyor...</div>
-                    </div>
+            <div id="gtab-canli" class="modal-tab-content active">
+                <div class="live-chat-feed" id="groupLiveChatFeed">
+                    <div class="staff-card-sub">Canlı sohbet bekleniyor...</div>
+                </div>
+                <div class="app-card">
                     <input type="text" id="liveChatTextInput" placeholder="Gruba mesaj / görsel / video / MP3 gönder...">
                     <input type="file" id="liveChatMediaFile" accept="image/*,video/*,audio/*,.mp3,.mp4,.png,.jpg,.jpeg,.webp,.gif">
                     <div class="perm-btn-pair">
-                        <input type="text" id="liveChatBtnText" placeholder="Buton metni" style="margin-bottom:0;">
-                        <input type="text" id="liveChatBtnUrl" placeholder="Buton linki" style="margin-bottom:0;">
+                        <input type="text" id="liveChatBtnText" placeholder="Buton metni">
+                        <input type="text" id="liveChatBtnUrl" placeholder="Buton linki">
                     </div>
-                    <div class="perm-btn-pair">
-                        <label style="display:flex; align-items:center; gap:5px; font-size:7px; color:var(--gold-light); font-weight:800;">
-                            <input type="checkbox" id="liveChatPinChk" style="width:auto; margin:0;"> Sabitle
+                    <div class="perm-btn-pair" style="align-items:center;">
+                        <label style="display:flex; align-items:center; gap:6px; font-size:9.5px; color:var(--gold-light); font-weight:700;">
+                            <input type="checkbox" id="liveChatPinChk" style="width:auto;"> Mesajı Sabitle
                         </label>
                         <button class="gold-btn" onclick="sendGroupLiveMessage(this)">Gönder 🚀</button>
                     </div>
+                </div>
+                <div class="app-card">
+                    <div class="staff-card-name">Hızlı Komutlar</div>
                     <div class="cmd-quick-grid">
                         <button type="button" class="cmd-chip-btn" onclick="presetGroupCmd('/welcome ')">/welcome</button>
                         <button type="button" class="cmd-chip-btn" onclick="presetGroupCmd('/butonmetni ')">/butonmetni</button>
@@ -863,40 +911,47 @@
                     <input type="text" id="groupCommandInput" placeholder="Komut girin...">
                     <button class="gold-btn" onclick="runGroupCommand(this)">Komutu Uygula ⚡</button>
                 </div>
+            </div>
 
-                <div id="gtab-ayar" class="modal-tab-content">
+            <div id="gtab-ayar" class="modal-tab-content">
+                <div class="app-card">
                     <input type="text" id="grpWelcomeInput" placeholder="Hoş geldin mesajı...">
                     <input type="text" id="grpBtnTextInput" placeholder="Hoş geldin buton metni...">
                     <input type="text" id="grpBtnUrlInput" placeholder="Hoş geldin buton linki...">
                     <button class="gold-btn" onclick="saveGroupDetailSettings(this)">Grup Ayarlarını Kaydet 💾</button>
                 </div>
+            </div>
 
-                <div id="gtab-sablon" class="modal-tab-content">
+            <div id="gtab-sablon" class="modal-tab-content">
+                <div class="app-card">
                     <select id="grpTplTypeSelect">
                         <option value="announcement">Duyuru Şablonu</option>
                         <option value="schedule">Zamanlama Şablonu</option>
                     </select>
                     <div class="perm-btn-pair">
-                        <input type="text" id="grpTplNameInput" placeholder="Şablon Adı" style="margin-bottom:0;">
-                        <input type="number" id="grpTplMinsInput" placeholder="Dakika" value="60" style="margin-bottom:0;">
+                        <input type="text" id="grpTplNameInput" placeholder="Şablon Adı">
+                        <input type="number" id="grpTplMinsInput" placeholder="Dakika" value="60">
                     </div>
                     <textarea id="grpTplMsgInput" rows="2" placeholder="Mesaj metni..."></textarea>
                     <button class="gold-btn" onclick="createGroupTemplate(this)">Şablon Ekle 📝</button>
-                    <div id="groupTemplatesList" style="display:flex; flex-direction:column; gap:5px;"></div>
                 </div>
+                <div id="groupTemplatesList" style="display:flex; flex-direction:column; gap:6px;"></div>
+            </div>
 
-                <div id="gtab-log" class="modal-tab-content">
-                    <div id="groupSpecificLogsList" style="display:flex; flex-direction:column; gap:5px;"></div>
-                </div>
+            <div id="gtab-log" class="modal-tab-content">
+                <div id="groupSpecificLogsList" style="display:flex; flex-direction:column; gap:6px;"></div>
             </div>
         </div>
     </div>
 
-    <!-- 🎵 LOBİ MÜZİĞİ PENCERESİ -->
-    <div class="fullpage-port port-skin-music" id="musicModal">
+    <!-- 🎵 LOBİ MÜZİĞİ UYGULAMA EKRANI -->
+    <div class="fullpage-port" id="musicModal">
         <div class="fullpage-header">
-            <div class="fullpage-title">🎵 Lobi Müziği • Canlı Ses</div>
-            <button class="fullpage-exit-btn" onclick="closePort('musicModal')">ÇIKIŞ</button>
+            <div class="port-header-left">
+                <div class="port-mini-icon" style="background-image:url('/static/ui_muzik.jpg')"></div>
+                <div class="fullpage-title">Lobi Müziği • Canlı Ses</div>
+            </div>
+            <button class="fullpage-exit-btn" onclick="closePort('musicModal')">KAPAT</button>
         </div>
         <div class="fullpage-body">
             <div class="telemetry-sensor-bar">
@@ -905,8 +960,9 @@
                 <div class="sensor-cell"><span class="sensor-lbl">Tekrar</span><span class="sensor-val" id="musicSensorLoop">AÇIK</span></div>
             </div>
 
-            <div class="touch-zone-panel">
-                <div class="staff-card-top">
+            <div class="app-card">
+                <div class="music-cover-hero">
+                    <div class="music-disc-art"></div>
                     <div style="min-width:0; flex:1;">
                         <div class="staff-card-name" id="musicTrackTitle">Lobi Parçası Seçilmedi</div>
                         <div class="staff-card-sub" id="musicTrackMeta">MP3 yükleyerek tüm ekranlarda kesintisiz yayınla</div>
@@ -918,14 +974,17 @@
                         <span class="eq-wave-bar"></span>
                     </div>
                 </div>
+
                 <input type="file" id="lobbyMp3FileInput" accept="audio/*,.mp3" onchange="handleLobbyMp3Upload(this)">
+
                 <div class="perm-btn-pair">
                     <button class="gold-btn" onclick="toggleLobbyMusicPlay()">▶ / ⏸ Çal - Duraklat</button>
                     <button class="gold-btn" id="lobbyLoopBtn" onclick="toggleLobbyMusicLoop()">🔁 Tekrar: Açık</button>
                 </div>
-                <div>
-                    <div class="staff-card-top">
-                        <span class="staff-card-name">Ses Ayarı</span>
+
+                <div style="margin-top:4px;">
+                    <div class="staff-card-top" style="margin-bottom:4px;">
+                        <span class="staff-card-name">Ses Seviyesi</span>
                         <span class="staff-card-name" id="lobbyVolPercentLabel">%75</span>
                     </div>
                     <input type="range" id="lobbyVolumeSlider" min="0" max="100" value="75" oninput="applyLobbyVolume(this.value)">
@@ -934,11 +993,14 @@
         </div>
     </div>
 
-    <!-- 📜 GENEL LOG PENCERESİ -->
-    <div class="fullpage-port port-skin-logs" id="logsModal">
+    <!-- 📜 GENEL LOG UYGULAMA EKRANI -->
+    <div class="fullpage-port" id="logsModal">
         <div class="fullpage-header">
-            <div class="fullpage-title">📜 Canlı Genel Loglar</div>
-            <button class="fullpage-exit-btn" onclick="closePort('logsModal')">ÇIKIŞ</button>
+            <div class="port-header-left">
+                <div class="port-mini-icon" style="background-image:url('/static/ui_genel_log.jpg')"></div>
+                <div class="fullpage-title">Canlı Genel Loglar</div>
+            </div>
+            <button class="fullpage-exit-btn" onclick="closePort('logsModal')">KAPAT</button>
         </div>
         <div class="fullpage-body">
             <div class="telemetry-sensor-bar">
@@ -947,9 +1009,7 @@
                 <div class="sensor-cell"><span class="sensor-lbl">Saat</span><span class="sensor-val" id="logsSensorClock">--:--</span></div>
             </div>
 
-            <div class="touch-zone-panel">
-                <div id="globalLogsContainer" style="display:flex; flex-direction:column; gap:5px;"></div>
-            </div>
+            <div id="globalLogsContainer" style="display:flex; flex-direction:column; gap:7px;"></div>
         </div>
     </div>
 
@@ -1094,7 +1154,7 @@
         }
 
         function renderYtMediaPreview(src, kind) {
-            if (!src) return `<div class="staff-card-sub" style="padding:10px; text-align:center;">Fotoğraf veya Video eklenmedi</div>`;
+            if (!src) return `<div class="staff-card-sub" style="padding:14px; text-align:center;">Fotoğraf veya Video eklenmedi</div>`;
             const safeSrc = escapeHtml(src);
             if (kind === 'video') {
                 return `<video src="${safeSrc}" autoplay loop playsinline disablePictureInPicture controlsList="nodownload noplaybackrate" style="width:100%; height:100%;"></video>`;
@@ -1110,7 +1170,7 @@
             if (!grid) return;
 
             if (!ytSuiteState.cards.length) {
-                grid.innerHTML = `<div class="staff-card-sub" style="grid-column:1/-1;">Henüz YT kartı yok. "Kart Ekle" alanından ekleyebilirsin.</div>`;
+                grid.innerHTML = `<div class="app-card" style="grid-column:1/-1; text-align:center;"><div class="staff-card-sub">Henüz YT kartı yok. Üstteki "Yeni Kart" butonundan ekleyebilirsin.</div></div>`;
             } else {
                 grid.innerHTML = ytSuiteState.cards.map(c => {
                     const isSel = String(c.id) === String(ytSuiteState.activeCardId);
@@ -1495,13 +1555,14 @@
             if (staffSoundOn) playStaffSfx('tap');
         }
 
+        /* ANA EKRAN UYGULAMA İKONLARI: SENİN GÖRSELLERİN BU SİMGELERİN İÇİNDE! */
         const STAFF_APPS = [
-            { id: 'staff', tab: 'staff', skin: '/static/ui_staff_yetki.jpg', icon: '⚜️', bar: '82%', label: 'Staff & Yetki', action: () => openPort('staffModal') },
-            { id: 'groups', tab: 'groups', skin: '/static/ui_gruplar.jpg', icon: '🛡️', bar: '74%', label: 'Gruplar', action: () => openPort('groupsModal') },
-            { id: 'yt', tab: 'yt', skin: '/static/ui_ana_ekran.jpg', icon: '🪪', bar: '90%', label: 'YT Kartları', action: () => openPort('ytCardsModal') },
-            { id: 'music', tab: 'music', skin: '/static/ui_muzik.jpg', icon: '🎵', bar: '66%', label: 'Lobi Müziği', action: () => openPort('musicModal') },
-            { id: 'logs', tab: 'home', skin: '/static/ui_genel_log.jpg', icon: '📜', bar: '88%', label: 'Loglar', action: () => openPort('logsModal') },
-            { id: 'sync', tab: 'home', skin: '/static/ui_ana_ekran.jpg', icon: '🔄', bar: '100%', label: 'Yenile', action: () => { loadAllGroups(); showToast("🔄 Güncellendi"); } }
+            { id: 'staff', skin: '/static/ui_staff_yetki.jpg', badge: '⚜️', label: 'Staff & Yetki', action: () => openPort('staffModal') },
+            { id: 'groups', skin: '/static/ui_gruplar.jpg', badge: '🛡️', label: 'Gruplar', action: () => openPort('groupsModal') },
+            { id: 'yt', skin: '/static/ui_ana_ekran.jpg', badge: '🪪', label: 'YT Kartları', action: () => openPort('ytCardsModal') },
+            { id: 'music', skin: '/static/ui_muzik.jpg', badge: '🎵', label: 'Lobi Müziği', action: () => openPort('musicModal') },
+            { id: 'logs', skin: '/static/ui_genel_log.jpg', badge: '📜', label: 'Loglar', action: () => openPort('logsModal') },
+            { id: 'sync', skin: '/static/ui_ana_ekran.jpg', badge: '🔄', label: 'Yenile', action: () => { loadAllGroups(); showToast("🔄 Güncellendi"); } }
         ];
 
         function buildAppTilesGrid() {
@@ -1509,9 +1570,8 @@
             if (!grid) return;
             grid.innerHTML = STAFF_APPS.map((app, idx) => `
                 <div class="game-app-card" onclick="runStaffApp(${idx})">
-                    <div class="inner-app-screen" style="background-image: url('${escapeHtml(app.skin)}');">
-                        <div class="inner-center-glyph">${app.icon}</div>
-                        <div class="inner-status-line"><i style="width:${escapeHtml(app.bar || '75%')};"></i></div>
+                    <div class="app-icon-squircle" style="background-image: url('${escapeHtml(app.skin)}');">
+                        <span class="app-icon-badge">${app.badge}</span>
                     </div>
                     <div class="game-app-label">${escapeHtml(app.label)}</div>
                 </div>
@@ -1635,7 +1695,7 @@
                             <div class="staff-card-sub">ID: ${g.chat_id} • Canlı Hat</div>
                         </div>
                     </div>
-                    <div style="font-size:7.5px; color:var(--gold-light); font-weight:900;">AÇ ›</div>
+                    <div style="font-size:9px; color:var(--gold-light); font-weight:900;">AÇ ›</div>
                 </div>
             `).join('') || '<div class="log-item">Kayıtlı grup bulunmuyor.</div>';
         }
@@ -1654,7 +1714,7 @@
             playStaffSfx('tap');
             activeDetailGroupId = Number(chatId);
             activeDetailGroupTitle = rawTitle || 'Grup';
-            document.getElementById('groupDetailHeaderTitle').innerText = `🛡️ ${activeDetailGroupTitle}`;
+            document.getElementById('groupDetailHeaderTitle').innerText = activeDetailGroupTitle;
             document.getElementById('groupDetailName').innerText = activeDetailGroupTitle;
             document.getElementById('groupDetailId').innerText = String(activeDetailGroupId);
             document.getElementById('groupDetailModal').classList.add('open');
@@ -1669,7 +1729,7 @@
             if (m.media_kind === 'photo') return `<img class="live-msg-img" src="${safeUrl}" alt="${escapeHtml(m.media_name || 'Görsel')}">`;
             if (m.media_kind === 'video') return `<video class="live-msg-video" src="${safeUrl}" autoplay loop playsinline disablePictureInPicture controlsList="nodownload noplaybackrate"></video>`;
             if (m.media_kind === 'audio') return `<div class="staff-card-sub">🎵 ${escapeHtml(m.media_name || 'MP3')}</div><audio class="live-msg-audio" src="${safeUrl}" autoplay loop controlsList="nodownload"></audio>`;
-            return `<a href="${safeUrl}" target="_blank" style="color:var(--gold-light); font-size:7px;">📎 ${escapeHtml(m.media_name || 'Dosya')}</a>`;
+            return `<a href="${safeUrl}" target="_blank" style="color:var(--gold-light); font-size:9px;">📎 ${escapeHtml(m.media_name || 'Dosya')}</a>`;
         }
 
         async function loadGroupLiveChat() {
@@ -1874,7 +1934,7 @@
 
             const chosenId = staffSel ? staffSel.value : "";
             const s = (staffCache || []).find(item => String(item.user_id) === String(chosenId)) || (staffCache || [])[0];
-            if (!s) { inspector.innerHTML = `<div class="staff-card-sub">Kayıtlı yetkili bulunmuyor.</div>`; return; }
+            if (!s) { inspector.innerHTML = `<div class="app-card"><div class="staff-card-sub">Kayıtlı yetkili bulunmuyor.</div></div>`; return; }
             if (staffSel && String(staffSel.value) !== String(s.user_id)) staffSel.value = String(s.user_id);
 
             const gp = (s.group_perms && s.group_perms[cid]) || { can_ban: s.can_ban, can_mute: s.can_mute };
@@ -1882,7 +1942,7 @@
             const muteOn = Boolean(gp.can_mute);
 
             inspector.innerHTML = `
-                <div class="staff-card-box">
+                <div class="app-card">
                     <div class="staff-card-top">
                         <div style="min-width:0; flex:1;">
                             <div class="staff-card-name">${escapeHtml(s.full_name || 'Muhafız')} (@${escapeHtml(s.username || s.user_id)})</div>
