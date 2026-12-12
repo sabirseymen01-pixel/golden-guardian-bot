@@ -528,7 +528,6 @@
         }
         .group-title { font-size: 11px; font-weight: 800; color: var(--gold-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-        /* YT KİMLİK KARTLARI LİSTESİ & TAROT KARTI SAHNESİ */
         .yt-cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
         .yt-id-thumb {
             background: var(--glass-card);
@@ -645,7 +644,6 @@
             flex-shrink: 0;
         }
 
-        /* GRUP CANLI SOHBETİNDE PAYLAŞILAN TAROT KARTI GÖRÜNÜMÜ */
         .shared-tarot-preview {
             border-radius: 12px;
             border: 1px solid var(--border-gold);
@@ -702,6 +700,21 @@
         .live-msg-img { max-width: 100%; max-height: 140px; border-radius: 8px; object-fit: cover; }
         .live-msg-video { max-width: 100%; max-height: 150px; border-radius: 8px; background: #000; }
         .live-msg-audio { width: 100%; height: 32px; }
+        .inline-dm-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 4px;
+            padding: 7px 12px;
+            border-radius: 9px;
+            background: rgba(212, 175, 55, 0.22);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-light);
+            font-size: 9px;
+            font-weight: 800;
+            text-decoration: none;
+        }
         .cmd-quick-grid { display: flex; flex-wrap: wrap; gap: 5px; }
         .cmd-chip-btn {
             background: rgba(212, 175, 55, 0.15);
@@ -1014,7 +1027,7 @@
                     <input type="file" id="liveChatMediaFile" accept="image/*,video/*,audio/*,.mp3,.mp4,.png,.jpg,.jpeg,.webp,.gif">
                     <div class="perm-btn-pair">
                         <input type="text" id="liveChatBtnText" placeholder="Buton metni">
-                        <input type="text" id="liveChatBtnUrl" placeholder="Buton linki">
+                        <input type="text" id="liveChatBtnUrl" placeholder="Link (https://...) veya @kullaniciadi">
                     </div>
                     <div class="perm-btn-pair" style="align-items:center;">
                         <label style="display:flex; align-items:center; gap:6px; font-size:9.5px; color:var(--gold-light); font-weight:700;">
@@ -1024,14 +1037,14 @@
                     </div>
                 </div>
                 <div class="app-card">
-                    <div class="staff-card-name">Hızlı Komutlar</div>
+                    <div class="staff-card-name">Hızlı Komutlar (Link veya @kullaniciadi Destekli)</div>
                     <div class="cmd-quick-grid">
                         <button type="button" class="cmd-chip-btn" onclick="presetGroupCmd('/welcome ')">/welcome</button>
                         <button type="button" class="cmd-chip-btn" onclick="presetGroupCmd('/butonmetni ')">/butonmetni</button>
-                        <button type="button" class="cmd-chip-btn" onclick="presetGroupCmd('/butonlinki ')">/butonlinki</button>
+                        <button type="button" class="cmd-chip-btn" onclick="presetGroupCmd('/butonlinki @')">/butonlinki</button>
                         <button type="button" class="cmd-chip-btn" onclick="presetGroupCmd('/duyuru ')">/duyuru</button>
                         <button type="button" class="cmd-chip-btn" onclick="presetGroupCmd('/duyurubutonmetni ')">/duyurubutonmetni</button>
-                        <button type="button" class="cmd-chip-btn" onclick="presetGroupCmd('/duyurubutonlinki ')">/duyurubutonlinki</button>
+                        <button type="button" class="cmd-chip-btn" onclick="presetGroupCmd('/duyurubutonlinki @')">/duyurubutonlinki</button>
                         <button type="button" class="cmd-chip-btn" onclick="presetGroupCmd('/zamanla ')">/zamanla</button>
                         <button type="button" class="cmd-chip-btn" onclick="presetGroupCmd('/zamanladur')">/zamanladur</button>
                         <button type="button" class="cmd-chip-btn" onclick="presetGroupCmd('/defol ')">/defol</button>
@@ -1041,7 +1054,7 @@
                         <button type="button" class="cmd-chip-btn" onclick="presetGroupCmd('/uyari ')">/uyari</button>
                         <button type="button" class="cmd-chip-btn" onclick="presetGroupCmd('/unuyari ')">/unuyari</button>
                     </div>
-                    <input type="text" id="groupCommandInput" placeholder="Komut girin...">
+                    <input type="text" id="groupCommandInput" placeholder="Örn: /duyuru Mesaj | DM Yaz | @kullaniciadi">
                     <button type="button" class="gold-btn" onclick="runGroupCommand(this)">Komutu Uygula ⚡</button>
                 </div>
             </div>
@@ -1050,7 +1063,7 @@
                 <div class="app-card">
                     <input type="text" id="grpWelcomeInput" placeholder="Hoş geldin mesajı...">
                     <input type="text" id="grpBtnTextInput" placeholder="Hoş geldin buton metni...">
-                    <input type="text" id="grpBtnUrlInput" placeholder="Hoş geldin buton linki...">
+                    <input type="text" id="grpBtnUrlInput" placeholder="Hoş geldin buton linki veya @kullaniciadi...">
                     <button type="button" class="gold-btn" onclick="saveGroupDetailSettings(this)">Grup Ayarlarını Kaydet 💾</button>
                 </div>
             </div>
@@ -1064,6 +1077,10 @@
                     <div class="perm-btn-pair">
                         <input type="text" id="grpTplNameInput" placeholder="Şablon Adı">
                         <input type="number" id="grpTplMinsInput" placeholder="Dakika" value="60">
+                    </div>
+                    <div class="perm-btn-pair">
+                        <input type="text" id="grpTplBtnTextInput" placeholder="Buton metni (opsiyonel)">
+                        <input type="text" id="grpTplBtnUrlInput" placeholder="Link veya @kullaniciadi">
                     </div>
                     <textarea id="grpTplMsgInput" rows="2" placeholder="Mesaj metni..."></textarea>
                     <button type="button" class="gold-btn" onclick="createGroupTemplate(this)">Şablon Ekle 📝</button>
@@ -1166,6 +1183,37 @@
                 .replace(/</g, "&lt;")
                 .replace(/>/g, "&gt;")
                 .replace(/"/g, "&quot;");
+        }
+
+        function normalizeButtonTarget(rawTarget) {
+            const val = String(rawTarget || "").trim();
+            if (!val) return "";
+            if (/^https?:\/\//i.test(val)) return val;
+            if (/^(t\.me|telegram\.me)\//i.test(val)) return "https://" + val;
+            const userMatch = val.match(/^@?([a-zA-Z][a-zA-Z0-9_]{3,31})$/);
+            if (userMatch) return "https://t.me/" + userMatch[1];
+            return val;
+        }
+
+        function normalizeCommandTargets(rawCmd) {
+            const cmd = String(rawCmd || "").trim();
+            if (!cmd) return "";
+
+            if (/^\/(butonlinki|duyurubutonlinki)\s+/i.test(cmd)) {
+                return cmd.replace(/^(\/(?:butonlinki|duyurubutonlinki)\s+)(.+)$/i, (_, prefix, target) => {
+                    return prefix + normalizeButtonTarget(target);
+                });
+            }
+
+            if (/^\/(duyuru|zamanla)\b/i.test(cmd) && cmd.includes("|")) {
+                const parts = cmd.split("|");
+                const lastIdx = parts.length - 1;
+                if ((/^\/duyuru\b/i.test(cmd) && parts.length >= 3) || (/^\/zamanla\b/i.test(cmd) && parts.length >= 4)) {
+                    parts[lastIdx] = " " + normalizeButtonTarget(parts[lastIdx]);
+                    return parts.join("|");
+                }
+            }
+            return cmd;
         }
 
         function readFileAsDataUrl(file) {
@@ -1996,6 +2044,7 @@
                     const bodyContent = tarotObj
                         ? renderSharedTarotBubble(tarotObj, m.media_url ? `<div class="shared-tarot-media">${renderLiveMediaElement(m)}</div>` : "")
                         : `${m.text ? `<div style="color:var(--text-main); white-space:pre-wrap;">${escapeHtml(m.text)}</div>` : ''}${renderLiveMediaElement(m)}`;
+                    const resolvedBtnUrl = m.btn_url ? normalizeButtonTarget(m.btn_url) : "";
                     return `
                         <div class="live-msg-bubble ${m.direction === 'outgoing' ? 'outgoing' : ''}">
                             <div class="live-msg-head">
@@ -2003,7 +2052,7 @@
                                 <span>${escapeHtml(m.timestamp || '')}</span>
                             </div>
                             ${bodyContent}
-                            ${m.btn_text && m.btn_url ? `<div class="staff-card-sub">🔘 ${escapeHtml(m.btn_text)} → ${escapeHtml(m.btn_url)}</div>` : ''}
+                            ${m.btn_text && resolvedBtnUrl ? `<a class="inline-dm-btn" href="${escapeHtml(resolvedBtnUrl)}" target="_blank" rel="noopener">🔘 ${escapeHtml(m.btn_text)}</a>` : ''}
                         </div>
                     `;
                 }).join('');
@@ -2015,7 +2064,7 @@
             const text = document.getElementById('liveChatTextInput').value.trim();
             const fileInput = document.getElementById('liveChatMediaFile');
             const btnText = document.getElementById('liveChatBtnText').value.trim();
-            const btnUrl = document.getElementById('liveChatBtnUrl').value.trim();
+            const btnUrl = normalizeButtonTarget(document.getElementById('liveChatBtnUrl').value);
             const pin = Boolean(document.getElementById('liveChatPinChk').checked);
             const file = fileInput?.files?.[0];
 
@@ -2057,7 +2106,7 @@
 
         async function runGroupCommand(btn) {
             const cmdInp = document.getElementById('groupCommandInput');
-            const command = (cmdInp?.value || '').trim();
+            const command = normalizeCommandTargets(cmdInp?.value || '');
             if (!command) return alert("Çalıştırılacak komutu girin.");
             const file = document.getElementById('liveChatMediaFile')?.files?.[0];
 
@@ -2090,7 +2139,7 @@
                 const payload = { user_id: user.id, chat_id: activeDetailGroupId };
                 const welcome_msg = document.getElementById('grpWelcomeInput').value.trim();
                 const btn_text = document.getElementById('grpBtnTextInput').value.trim();
-                const btn_url = document.getElementById('grpBtnUrlInput').value.trim();
+                const btn_url = normalizeButtonTarget(document.getElementById('grpBtnUrlInput').value);
                 if (welcome_msg) payload.welcome_msg = welcome_msg;
                 if (btn_text) payload.btn_text = btn_text;
                 if (btn_url) payload.btn_url = btn_url;
@@ -2116,8 +2165,8 @@
             });
             const data = await res.json();
             const all = [
-                ...(data.announcements || []).map(x => `📌 [Duyuru] ${escapeHtml(x.name)}: ${escapeHtml(x.msg)}`),
-                ...(data.schedules || []).map(x => `⏰ [${escapeHtml(x.mins)}dk] ${escapeHtml(x.name)}: ${escapeHtml(x.msg)}`)
+                ...(data.announcements || []).map(x => `📌 [Duyuru] ${escapeHtml(x.name)}: ${escapeHtml(x.msg)}${x.btnUrl ? ` • 🔗 ${escapeHtml(normalizeButtonTarget(x.btnUrl))}` : ''}`),
+                ...(data.schedules || []).map(x => `⏰ [${escapeHtml(x.mins)}dk] ${escapeHtml(x.name)}: ${escapeHtml(x.msg)}${x.btnUrl ? ` • 🔗 ${escapeHtml(normalizeButtonTarget(x.btnUrl))}` : ''}`)
             ];
             document.getElementById('groupTemplatesList').innerHTML = all.map(txt => `<div class="log-item"><span>${txt}</span></div>`).join('') || '<div class="log-item">Kayıtlı şablon yok.</div>';
         }
@@ -2126,6 +2175,8 @@
             const type = document.getElementById('grpTplTypeSelect').value;
             const name = document.getElementById('grpTplNameInput').value.trim();
             const mins = Number(document.getElementById('grpTplMinsInput').value || 60);
+            const btn_text = document.getElementById('grpTplBtnTextInput').value.trim();
+            const btn_url = normalizeButtonTarget(document.getElementById('grpTplBtnUrlInput').value);
             const msg = document.getElementById('grpTplMsgInput').value.trim();
             if (!name || !msg) return alert("Şablon adı ve mesaj zorunludur.");
             if (btn) btn.disabled = true;
@@ -2133,12 +2184,14 @@
                 const ep = type === 'schedule' ? '/api/templates/save-schedule' : '/api/templates/save-announcement';
                 const res = await fetch(ep, {
                     method: 'POST', headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ user_id: user.id, chat_id: activeDetailGroupId, name, msg, mins })
+                    body: JSON.stringify({ user_id: user.id, chat_id: activeDetailGroupId, name, msg, mins, btn_text, btn_url })
                 });
                 const d = await res.json();
                 if (d.success) {
                     playStaffSfx('ok');
                     document.getElementById('grpTplNameInput').value = '';
+                    document.getElementById('grpTplBtnTextInput').value = '';
+                    document.getElementById('grpTplBtnUrlInput').value = '';
                     document.getElementById('grpTplMsgInput').value = '';
                     showToast("✔ DB Kaydedildi: Şablon Eklendi!");
                     await loadGroupDetailTemplates();
