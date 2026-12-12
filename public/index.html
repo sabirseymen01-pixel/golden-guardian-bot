@@ -38,7 +38,6 @@
             color: var(--text-main);
         }
 
-        /* ANA EKRAN: YUMUŞATILMIŞ CAMSI ATMOSFER */
         body {
             background:
                 radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.18), transparent 60%),
@@ -50,7 +49,6 @@
             padding: 12px 12px 10px 12px;
         }
 
-        /* ÜST PROFİL & DURUM ÇUBUĞU */
         .app-topbar {
             display: flex;
             justify-content: space-between;
@@ -126,7 +124,6 @@
             cursor: pointer;
         }
 
-        /* ANA EKRAN İÇERİK ALANI */
         .homescreen-main {
             flex: 1;
             display: flex;
@@ -166,7 +163,6 @@
         .hud-metric-val { font-size: 14px; font-weight: 900; color: var(--gold-light); display: block; }
         .hud-metric-lbl { font-size: 7.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-top: 2px; display: block; }
 
-        /* MOBİL UYGULAMA İKONLARI */
         .app-grid-wrap {
             flex: 1;
             display: flex;
@@ -240,7 +236,6 @@
             text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
         }
 
-        /* ALT NAVİGASYON ÇUBUĞU */
         .app-bottom-tabs {
             width: 100%;
             max-width: 440px;
@@ -278,7 +273,6 @@
             color: var(--gold-light);
         }
 
-        /* TAM EKRAN CAMSI UYGULAMA PENCERELERİ (ANA EKRAN İLE AYNI CAMSI ARKA PLAN DERİNLİĞİ) */
         .fullpage-port {
             position: fixed;
             inset: 0;
@@ -363,7 +357,6 @@
             flex-shrink: 0;
         }
 
-        /* TÜM EKRANA YAYILAN FERAH CAMSI UYGULAMA GÖVDESİ */
         .fullpage-body {
             flex: 1;
             overflow-y: auto;
@@ -535,42 +528,100 @@
         }
         .group-title { font-size: 11px; font-weight: 800; color: var(--gold-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-        /* YT KİMLİK KARTLARI FERAH IZGARASI */
-        .yt-cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        /* YT KİMLİK KARTLARI LİSTESİ & TAROT KARTI SAHNESİ */
+        .yt-cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
         .yt-id-thumb {
             background: var(--glass-card);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             border: 1px solid var(--border-subtle);
-            border-radius: 13px;
+            border-radius: 14px;
             padding: 7px;
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 4px;
             cursor: pointer;
         }
         .yt-id-thumb.active { border-color: var(--gold-primary); background: rgba(212, 175, 55, 0.16); }
-        .yt-thumb-media { width: 100%; height: 84px; border-radius: 9px; object-fit: cover; background: #070503; }
-        .yt-expanded-stage {
-            background: var(--glass-card);
+        .yt-thumb-media { width: 100%; height: 64px; border-radius: 9px; object-fit: cover; background: rgba(10, 8, 5, 0.72); }
+        .yt-thumb-empty {
+            width: 100%;
+            height: 64px;
+            border-radius: 9px;
+            border: 1px dashed rgba(248, 236, 190, 0.28);
+            background: rgba(10, 8, 5, 0.42);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            color: var(--text-muted);
+        }
+
+        .tarot-stage-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        .tarot-card-frame {
+            width: 100%;
+            max-width: 270px;
+            aspect-ratio: 3 / 5;
+            border-radius: 20px;
+            border: 1.5px solid var(--border-gold);
+            background:
+                radial-gradient(circle at 50% 15%, rgba(212, 175, 55, 0.18), transparent 65%),
+                rgba(16, 12, 7, 0.78);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid var(--border-gold);
-            border-radius: 16px;
             padding: 12px;
             display: flex;
             flex-direction: column;
-            gap: 8px;
-        }
-        .yt-stage-media-wrap {
-            width: 100%;
-            max-height: 180px;
-            border-radius: 11px;
+            justify-content: space-between;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+            position: relative;
             overflow: hidden;
-            border: 1px solid var(--border-subtle);
-            background: #070503;
         }
-        .yt-stage-media-wrap img, .yt-stage-media-wrap video { width: 100%; max-height: 180px; display: block; object-fit: contain; }
+        .tarot-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 6px;
+        }
+        .tarot-card-surface {
+            flex: 1;
+            margin: 8px 0;
+            border-radius: 14px;
+            border: 1px solid var(--border-subtle);
+            background: rgba(9, 7, 4, 0.45);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        .tarot-card-surface img,
+        .tarot-card-surface video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .tarot-empty-placeholder {
+            font-size: 9.5px;
+            color: var(--text-muted);
+            text-align: center;
+            padding: 12px;
+        }
+        .tarot-card-lines {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
         .yt-field-row {
             display: flex;
             align-items: center;
@@ -594,10 +645,37 @@
             flex-shrink: 0;
         }
 
-        /* CANLI GRUP SOHBETİ */
+        /* GRUP CANLI SOHBETİNDE PAYLAŞILAN TAROT KARTI GÖRÜNÜMÜ */
+        .shared-tarot-preview {
+            border-radius: 12px;
+            border: 1px solid var(--border-gold);
+            background: rgba(14, 10, 6, 0.72);
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .shared-tarot-media {
+            width: 100%;
+            max-width: 170px;
+            aspect-ratio: 3 / 5;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+            margin: 0 auto;
+            background: rgba(8, 6, 4, 0.65);
+        }
+        .shared-tarot-media img,
+        .shared-tarot-media video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
         .live-chat-feed {
             min-height: 180px;
-            max-height: 240px;
+            max-height: 250px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
@@ -636,7 +714,6 @@
             cursor: pointer;
         }
 
-        /* MÜZİK ÇALAR GÖRSELİ */
         .music-cover-hero {
             display: flex;
             align-items: center;
@@ -687,7 +764,6 @@
 
     <div class="toast-popup" id="toastPopup">⚜️ İŞLEM ONAYLANDI</div>
 
-    <!-- ÜST PROFİL & TELEMETRİ ŞERİDİ -->
     <header class="app-topbar">
         <div class="profile-cluster">
             <div class="profile-avatar" id="profileAvatarInitial">G</div>
@@ -709,7 +785,6 @@
         </div>
     </header>
 
-    <!-- ANA EKRAN: HUD & UYGULAMA İKONLARI -->
     <main class="homescreen-main">
         <div class="hud-stats-card">
             <div class="hud-title-row">
@@ -729,7 +804,6 @@
         </div>
     </main>
 
-    <!-- ALT SEKME ÇUBUĞU -->
     <nav class="app-bottom-tabs">
         <button type="button" class="bottom-tab-btn active" id="btab-home" onclick="activateBottomTab('home')">
             <span>🏠</span><span>Ana</span>
@@ -759,9 +833,9 @@
         </div>
         <div class="fullpage-body">
             <div class="telemetry-sensor-bar">
-                <div class="sensor-cell"><span class="sensor-lbl">Kayıtlı Kart</span><span class="sensor-val live" id="ytSensorCount">0</span></div>
+                <div class="sensor-cell"><span class="sensor-lbl">Ekli YT Kart</span><span class="sensor-val live" id="ytSensorCount">0</span></div>
                 <div class="sensor-cell"><span class="sensor-lbl">Zamanlayıcı</span><span class="sensor-val" id="ytSensorTimer">KAPALI</span></div>
-                <div class="sensor-cell"><span class="sensor-lbl">Yayın Modu</span><span class="sensor-val live">KESİNTİSİZ</span></div>
+                <div class="sensor-cell"><span class="sensor-lbl">Toplu Mod</span><span class="sensor-val live">TÜM KARTLAR</span></div>
             </div>
 
             <div class="touch-action-bar">
@@ -771,55 +845,64 @@
             </div>
 
             <div id="ytzone-kartlar" class="touch-subview active">
-                <div class="yt-cards-grid" id="ytCardsGrid"></div>
-                <div class="yt-expanded-stage" id="ytExpandedStage" style="display:none;">
-                    <div class="staff-card-top">
-                        <div class="staff-card-name" id="ytStageTitle">Seçili YT Kartı</div>
-                        <button class="yt-del-mini" onclick="deleteActiveYtCard()">Kartı Sil</button>
+                <div class="app-card">
+                    <div class="staff-card-name">Guardian'a Ekli YT Kartları</div>
+                    <div class="yt-cards-grid" id="ytCardsGrid"></div>
+                </div>
+
+                <div class="tarot-stage-wrap" id="ytExpandedStage" style="display:none;">
+                    <div class="tarot-card-frame">
+                        <div class="tarot-card-top">
+                            <div class="staff-card-name" id="ytStageTitle">YT Kartı</div>
+                            <button type="button" class="yt-del-mini" onclick="deleteActiveYtCard()">Sil</button>
+                        </div>
+                        <div class="tarot-card-surface" id="ytStageMediaWrap"></div>
+                        <div class="tarot-card-lines" id="ytStageLinesList"></div>
                     </div>
-                    <div class="yt-stage-media-wrap" id="ytStageMediaWrap"></div>
-                    <input type="text" id="ytEditTitleInput" placeholder="Kart başlığı..." oninput="updateActiveYtTitle(this.value)">
-                    <input type="file" id="ytReplaceMediaFile" accept="image/*,video/*,.mp4,.mov,.webm,.jpg,.jpeg,.png,.webp" onchange="replaceActiveYtMedia(this)">
-                    <div style="display:flex; gap:6px;">
-                        <input type="text" id="ytNewLineInput" placeholder="Yeni yazı satırı ekle...">
-                        <button class="gold-btn" style="width:auto; padding:8px 14px;" onclick="addActiveYtLine()">+ Ekle</button>
+
+                    <div class="app-card" style="width:100%;">
+                        <input type="text" id="ytEditTitleInput" placeholder="Kart başlığını doğrudan düzenle..." oninput="updateActiveYtTitle(this.value)">
+                        <input type="file" id="ytReplaceMediaFile" accept="image/*,video/*,.mp4,.mov,.webm,.jpg,.jpeg,.png,.webp" onchange="replaceActiveYtMedia(this)">
+                        <div style="display:flex; gap:6px;">
+                            <input type="text" id="ytNewLineInput" placeholder="Karta yeni yazı satırı ekle...">
+                            <button type="button" class="gold-btn" style="width:auto; padding:8px 14px;" onclick="addActiveYtLine()">+ Satır</button>
+                        </div>
                     </div>
-                    <div id="ytStageLinesList" style="display:flex; flex-direction:column; gap:5px;"></div>
                 </div>
             </div>
 
             <div id="ytzone-ekle" class="touch-subview">
                 <div class="app-card">
-                    <div class="staff-card-name">Yeni YT Kimlik Kartı Oluştur</div>
+                    <div class="staff-card-name">Yeni YT Kartı Oluştur</div>
                     <input type="text" id="newYtTitleInput" placeholder="YT Kart Başlığı / İsim">
                     <input type="text" id="newYtLinesInput" placeholder="Kart yazıları (virgülle ayır: Unvan, Görev, Not)">
                     <input type="file" id="newYtMediaFile" accept="image/*,video/*,.mp4,.mov,.webm,.jpg,.jpeg,.png,.webp">
-                    <button class="gold-btn" onclick="createYtIdentityCard(this)">YT Kartı Ekle 🪪</button>
+                    <button type="button" class="gold-btn" onclick="createYtIdentityCard(this)">YT Kartı Ekle 🪪</button>
                 </div>
             </div>
 
             <div id="ytzone-yayin" class="touch-subview">
                 <div class="app-card">
-                    <div class="staff-card-name">Özel Duyuru Kartı (YT Kartlarından Önce Atılır)</div>
+                    <div class="staff-card-name">Özel Kart (Tüm YT Kartlarından Önce Gönderilir)</div>
                     <input type="text" id="specialIntroTitle" placeholder="Özel Kart Başlığı">
                     <input type="text" id="specialIntroMsg" placeholder="Özel Kart Mesajı...">
                     <input type="file" id="specialIntroMediaFile" accept="image/*,video/*,.mp4,.mov,.webm,.jpg,.jpeg,.png,.webp" onchange="handleSpecialIntroMedia(this)">
-                    <div class="staff-card-sub" id="specialIntroMediaLabel">Özel kart medyası: Seçilmedi</div>
+                    <div class="staff-card-sub" id="specialIntroMediaLabel">Özel kart medyası: Boş</div>
                 </div>
                 <div class="app-card">
-                    <div class="staff-card-name">Grup Seçimi &amp; Süreli Paylaşım (Dakika)</div>
+                    <div class="staff-card-name">Tüm YT Kartlarını Gruplarda Kart Görünümüyle Paylaş</div>
                     <select id="ytTargetGroupSelect">
                         <option value="0">🌐 Tüm Gruplar</option>
                     </select>
                     <div class="perm-btn-pair">
                         <input type="number" id="ytScheduleMinsInput" min="1" value="15" placeholder="Dakika">
-                        <button class="gold-btn" onclick="publishYtBatchNow(this)">Şimdi Paylaş 🚀</button>
+                        <button type="button" class="gold-btn" onclick="publishYtBatchNow(this)">Tümünü Şimdi Paylaş 🚀</button>
                     </div>
                     <div class="perm-btn-pair">
-                        <button class="gold-btn" id="ytTimerToggleBtn" onclick="toggleYtIntervalSchedule()">⏱ Süreli Yayını Başlat</button>
-                        <button class="gold-btn" onclick="saveYtSuiteState(true)">Kaydet 💾</button>
+                        <button type="button" class="gold-btn" id="ytTimerToggleBtn" onclick="toggleYtIntervalSchedule()">⏱ Süreli Yayını Başlat</button>
+                        <button type="button" class="gold-btn" onclick="saveYtSuiteState(true)">Kaydet 💾</button>
                     </div>
-                    <div class="staff-card-sub" id="ytScheduleStatusText">Video yüklendiğinde ses ve görüntü kesintisiz ve kapatılamaz şekilde gruba iletilir.</div>
+                    <div class="staff-card-sub" id="ytScheduleStatusText">Zamanlama ve anlık gönderim tüm YT kartlarını aynı anda kart şeklinde paylaşır.</div>
                 </div>
             </div>
         </div>
@@ -865,7 +948,7 @@
                     <div class="staff-card-name">Yeni Yetkili / Muhafız Ekle</div>
                     <input type="text" id="staffInputId" placeholder="Kullanıcı ID veya @username">
                     <input type="text" id="staffNameInput" placeholder="Ünvan (Örn: Muhafız)">
-                    <button class="gold-btn" onclick="addNewStaff(this)">Yetkiliyi Kaydet 🛡️</button>
+                    <button type="button" class="gold-btn" onclick="addNewStaff(this)">Yetkiliyi Kaydet 🛡️</button>
                 </div>
             </div>
 
@@ -937,7 +1020,7 @@
                         <label style="display:flex; align-items:center; gap:6px; font-size:9.5px; color:var(--gold-light); font-weight:700;">
                             <input type="checkbox" id="liveChatPinChk" style="width:auto;"> Mesajı Sabitle
                         </label>
-                        <button class="gold-btn" onclick="sendGroupLiveMessage(this)">Gönder 🚀</button>
+                        <button type="button" class="gold-btn" onclick="sendGroupLiveMessage(this)">Gönder 🚀</button>
                     </div>
                 </div>
                 <div class="app-card">
@@ -959,7 +1042,7 @@
                         <button type="button" class="cmd-chip-btn" onclick="presetGroupCmd('/unuyari ')">/unuyari</button>
                     </div>
                     <input type="text" id="groupCommandInput" placeholder="Komut girin...">
-                    <button class="gold-btn" onclick="runGroupCommand(this)">Komutu Uygula ⚡</button>
+                    <button type="button" class="gold-btn" onclick="runGroupCommand(this)">Komutu Uygula ⚡</button>
                 </div>
             </div>
 
@@ -968,7 +1051,7 @@
                     <input type="text" id="grpWelcomeInput" placeholder="Hoş geldin mesajı...">
                     <input type="text" id="grpBtnTextInput" placeholder="Hoş geldin buton metni...">
                     <input type="text" id="grpBtnUrlInput" placeholder="Hoş geldin buton linki...">
-                    <button class="gold-btn" onclick="saveGroupDetailSettings(this)">Grup Ayarlarını Kaydet 💾</button>
+                    <button type="button" class="gold-btn" onclick="saveGroupDetailSettings(this)">Grup Ayarlarını Kaydet 💾</button>
                 </div>
             </div>
 
@@ -983,7 +1066,7 @@
                         <input type="number" id="grpTplMinsInput" placeholder="Dakika" value="60">
                     </div>
                     <textarea id="grpTplMsgInput" rows="2" placeholder="Mesaj metni..."></textarea>
-                    <button class="gold-btn" onclick="createGroupTemplate(this)">Şablon Ekle 📝</button>
+                    <button type="button" class="gold-btn" onclick="createGroupTemplate(this)">Şablon Ekle 📝</button>
                 </div>
                 <div id="groupTemplatesList" style="display:flex; flex-direction:column; gap:6px;"></div>
             </div>
@@ -1028,8 +1111,8 @@
                 <input type="file" id="lobbyMp3FileInput" accept="audio/*,.mp3" onchange="handleLobbyMp3Upload(this)">
 
                 <div class="perm-btn-pair">
-                    <button class="gold-btn" onclick="toggleLobbyMusicPlay()">▶ / ⏸ Çal - Duraklat</button>
-                    <button class="gold-btn" id="lobbyLoopBtn" onclick="toggleLobbyMusicLoop()">🔁 Tekrar: Açık</button>
+                    <button type="button" class="gold-btn" onclick="toggleLobbyMusicPlay()">▶ / ⏸ Çal - Duraklat</button>
+                    <button type="button" class="gold-btn" id="lobbyLoopBtn" onclick="toggleLobbyMusicLoop()">🔁 Tekrar: Açık</button>
                 </div>
 
                 <div style="margin-top:4px;">
@@ -1156,8 +1239,8 @@
         let ytSuiteState = {
             cards: [],
             activeCardId: null,
-            introTitle: "⚜️ YT KİMLİK KARTLARI YAYINI",
-            introMsg: "Sıradaki YT kimlik kartları kesintisiz yayınlanıyor.",
+            introTitle: "⚜️ YT KİMLİK KARTLARI",
+            introMsg: "Tüm YT kartları kart görünümünde paylaşılıyor.",
             introMediaSrc: "",
             introMediaKind: "",
             introMediaName: "",
@@ -1166,10 +1249,83 @@
         };
         let ytIntervalHandle = null;
 
+        function normalizeYtItem(item, index = 0) {
+            if (!item || typeof item !== "object") return null;
+            const rawLines = Array.isArray(item.lines)
+                ? item.lines
+                : (typeof item.lines === "string"
+                    ? item.lines.split(",").map(x => x.trim()).filter(Boolean)
+                    : (Array.isArray(item.fields) ? item.fields : (item.note ? [String(item.note)] : [])));
+            const mediaSrc = item.mediaSrc || item.media_url || item.video_url || item.image_url || item.photo_url || "";
+            const inferredKind = item.mediaKind || item.media_kind ||
+                (/\.(mp4|mov|webm|mkv|avi)$/i.test(String(mediaSrc)) || String(mediaSrc).startsWith("data:video/") ? "video" : "image");
+            return {
+                id: String(item.id || item._id || item.yt_id || item.username || `yt_${index}_${Date.now()}`),
+                title: String(item.title || item.name || item.yt_name || item.username || `YT Kart #${index + 1}`),
+                lines: rawLines.map(x => String(x)).filter(Boolean),
+                mediaSrc: String(mediaSrc || ""),
+                mediaKind: inferredKind === "video" ? "video" : "image"
+            };
+        }
+
+        function mergeGuardianYtCards(remoteItems) {
+            const seen = new Set();
+            const merged = [];
+            for (const c of (ytSuiteState.cards || [])) {
+                const norm = normalizeYtItem(c, merged.length);
+                if (!norm) continue;
+                const key = `${norm.id}::${norm.title.toLowerCase()}`;
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    merged.push(norm);
+                }
+            }
+            for (const r of (remoteItems || [])) {
+                const norm = normalizeYtItem(r, merged.length);
+                if (!norm) continue;
+                const idKey = `id:${norm.id}`;
+                const titleKey = `title:${norm.title.toLowerCase()}`;
+                if (!seen.has(idKey) && !seen.has(titleKey)) {
+                    seen.add(idKey);
+                    seen.add(titleKey);
+                    merged.push(norm);
+                }
+            }
+            ytSuiteState.cards = merged;
+            if (!ytSuiteState.activeCardId && ytSuiteState.cards.length) {
+                ytSuiteState.activeCardId = ytSuiteState.cards[0].id;
+            }
+            renderYtCardsSuite();
+            refreshReportQuantities();
+        }
+
+        async function syncGuardianYtCardsFromBackend() {
+            const endpoints = ['/api/yt/list', '/api/yt-cards', '/api/guardian/yt'];
+            const collected = [];
+            for (const ep of endpoints) {
+                try {
+                    const res = await fetch(ep);
+                    if (!res.ok) continue;
+                    const data = await res.json();
+                    const list = Array.isArray(data)
+                        ? data
+                        : (Array.isArray(data?.cards) ? data.cards : (Array.isArray(data?.items) ? data.items : (Array.isArray(data?.yt_list) ? data.yt_list : [])));
+                    collected.push(...list);
+                } catch (e) {}
+            }
+            if (collected.length) {
+                mergeGuardianYtCards(collected);
+            }
+        }
+
         function loadYtSuiteState() {
             try {
                 const raw = localStorage.getItem(YT_SUITE_KEY);
-                if (raw) ytSuiteState = { ...ytSuiteState, ...JSON.parse(raw) };
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    ytSuiteState = { ...ytSuiteState, ...parsed };
+                    ytSuiteState.cards = (ytSuiteState.cards || []).map((c, idx) => normalizeYtItem(c, idx)).filter(Boolean);
+                }
             } catch (e) {}
 
             if (document.getElementById('specialIntroTitle')) document.getElementById('specialIntroTitle').value = ytSuiteState.introTitle || "";
@@ -1203,13 +1359,15 @@
             refreshReportQuantities();
         }
 
-        function renderYtMediaPreview(src, kind) {
-            if (!src) return `<div class="staff-card-sub" style="padding:14px; text-align:center;">Fotoğraf veya Video eklenmedi</div>`;
+        function renderTarotSurface(src, kind) {
+            if (!src) {
+                return `<div class="tarot-empty-placeholder">Boş Tarot Kartı<br><span style="font-size:8px; opacity:0.75;">Resim veya video ekleyince burada görünür</span></div>`;
+            }
             const safeSrc = escapeHtml(src);
             if (kind === 'video') {
-                return `<video src="${safeSrc}" autoplay loop playsinline disablePictureInPicture controlsList="nodownload noplaybackrate" style="width:100%; height:100%;"></video>`;
+                return `<video src="${safeSrc}" autoplay loop playsinline disablePictureInPicture controlsList="nodownload noplaybackrate"></video>`;
             }
-            return `<img src="${safeSrc}" alt="YT Kimlik Kartı">`;
+            return `<img src="${safeSrc}" alt="YT Tarot Kartı">`;
         }
 
         function renderYtCardsSuite() {
@@ -1220,16 +1378,21 @@
             if (!grid) return;
 
             if (!ytSuiteState.cards.length) {
-                grid.innerHTML = `<div class="app-card" style="grid-column:1/-1; text-align:center;"><div class="staff-card-sub">Henüz YT kartı yok. Üstteki "Yeni Kart" butonundan ekleyebilirsin.</div></div>`;
+                grid.innerHTML = `<div class="staff-card-sub" style="grid-column:1/-1;">Henüz YT kartı yok. "Yeni Kart" sekmesinden ekleyebilirsin.</div>`;
             } else {
                 grid.innerHTML = ytSuiteState.cards.map(c => {
                     const isSel = String(c.id) === String(ytSuiteState.activeCardId);
-                    const previewTag = c.mediaKind === 'video'
-                        ? `<video class="yt-thumb-media" src="${escapeHtml(c.mediaSrc || '')}" autoplay loop playsinline disablePictureInPicture controlsList="nodownload noplaybackrate"></video>`
-                        : `<img class="yt-thumb-media" src="${escapeHtml(c.mediaSrc || '/static/ui_ana_ekran.jpg')}" alt="${escapeHtml(c.title)}">`;
+                    let mediaThumb;
+                    if (c.mediaSrc) {
+                        mediaThumb = c.mediaKind === 'video'
+                            ? `<video class="yt-thumb-media" src="${escapeHtml(c.mediaSrc)}" autoplay loop playsinline disablePictureInPicture controlsList="nodownload noplaybackrate"></video>`
+                            : `<img class="yt-thumb-media" src="${escapeHtml(c.mediaSrc)}" alt="${escapeHtml(c.title)}">`;
+                    } else {
+                        mediaThumb = `<div class="yt-thumb-empty">BOŞ KART</div>`;
+                    }
                     return `
                         <div class="yt-id-thumb ${isSel ? 'active' : ''}" onclick="selectYtCard('${escapeHtml(c.id)}')">
-                            ${previewTag}
+                            ${mediaThumb}
                             <div class="staff-card-name">${escapeHtml(c.title || 'YT Kart')}</div>
                             <div class="staff-card-sub">${(c.lines || []).length} satır</div>
                         </div>
@@ -1245,8 +1408,8 @@
             }
 
             stage.style.display = 'flex';
-            document.getElementById('ytStageTitle').innerText = `🔍 ${activeCard.title || 'YT Kart'}`;
-            document.getElementById('ytStageMediaWrap').innerHTML = renderYtMediaPreview(activeCard.mediaSrc, activeCard.mediaKind);
+            document.getElementById('ytStageTitle').innerText = activeCard.title || 'YT Kartı';
+            document.getElementById('ytStageMediaWrap').innerHTML = renderTarotSurface(activeCard.mediaSrc, activeCard.mediaKind);
             const editTitle = document.getElementById('ytEditTitleInput');
             if (editTitle && document.activeElement !== editTitle) editTitle.value = activeCard.title || '';
 
@@ -1259,7 +1422,7 @@
                         <button type="button" class="yt-del-mini" onclick="removeActiveYtLine(${idx})">Sil</button>
                     </div>
                 `).join('')
-                : `<div class="staff-card-sub">Kart üzerinde ek yazı yok.</div>`;
+                : '';
         }
 
         function selectYtCard(cardId) {
@@ -1268,7 +1431,7 @@
             renderYtCardsSuite();
         }
 
-        async function createYtIdentityCard(btn) {
+        async function createYtIdentityCard() {
             const titleInp = document.getElementById('newYtTitleInput');
             const linesInp = document.getElementById('newYtLinesInput');
             const fileInp = document.getElementById('newYtMediaFile');
@@ -1303,7 +1466,7 @@
             const c = (ytSuiteState.cards || []).find(item => String(item.id) === String(ytSuiteState.activeCardId));
             if (!c) return;
             c.title = val;
-            document.getElementById('ytStageTitle').innerText = `🔍 ${val || 'YT Kart'}`;
+            document.getElementById('ytStageTitle').innerText = val || 'YT Kartı';
             saveYtSuiteState(false);
         }
 
@@ -1316,7 +1479,7 @@
             c.mediaKind = (file.type || "").startsWith("video/") || /\.(mp4|mov|webm|mkv|avi)$/i.test(file.name) ? "video" : "image";
             playStaffSfx('ok');
             saveYtSuiteState(false);
-            showToast("🖼️ YT kart medyası güncellendi");
+            showToast("🖼️ Medya kart üzerinde güncellendi");
         }
 
         function addActiveYtLine() {
@@ -1362,36 +1525,45 @@
             saveYtSuiteState(false);
         }
 
-        async function postCardToTargetGroup(targetChatId, titleText, bodyLines, mediaSrc, mediaKind, isSpecialIntro = false) {
+        function buildTarotPayloadMarker(cardObj, isSpecialIntro = false) {
+            return JSON.stringify({
+                tarot_card: true,
+                is_intro: Boolean(isSpecialIntro),
+                title: cardObj.title || "YT Kart",
+                lines: cardObj.lines || [],
+                mediaSrc: cardObj.mediaSrc || "",
+                mediaKind: cardObj.mediaKind || "image"
+            });
+        }
+
+        function tryParseTarotMarker(textStr) {
+            if (!textStr || typeof textStr !== "string") return null;
+            const trimmed = textStr.trim();
+            if (!trimmed.startsWith("{") || !trimmed.includes('"tarot_card":true')) return null;
+            try {
+                const parsed = JSON.parse(trimmed);
+                if (parsed && parsed.tarot_card) return parsed;
+            } catch (e) {}
+            return null;
+        }
+
+        async function postTarotCardToTargetGroup(targetChatId, cardObj, isSpecialIntro = false) {
             const fd = new FormData();
             fd.append("user_id", String(user.id));
             fd.append("chat_id", String(targetChatId));
-            fd.append("text", (titleText ? `${titleText}\n` : "") + (bodyLines || []).map(l => `• ${l}`).join("\n"));
+            fd.append("text", buildTarotPayloadMarker(cardObj, isSpecialIntro));
             fd.append("pin", isSpecialIntro ? "true" : "false");
 
-            if (mediaSrc && mediaSrc.startsWith("data:")) {
-                const ext = mediaKind === "video" ? "mp4" : "jpg";
-                fd.append("media_file", dataUrlToBlob(mediaSrc), `${isSpecialIntro ? "ozel_kart" : "yt_kart"}.${ext}`);
+            if (cardObj.mediaSrc && cardObj.mediaSrc.startsWith("data:")) {
+                const ext = cardObj.mediaKind === "video" ? "mp4" : "jpg";
+                fd.append("media_file", dataUrlToBlob(cardObj.mediaSrc), `${isSpecialIntro ? "ozel_kart" : "yt_kart"}.${ext}`);
             }
 
             await fetch('/api/group/live-chat/send', { method: 'POST', body: fd });
-            if (isSpecialIntro) {
-                try {
-                    await fetch('/api/group/command', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            user_id: user.id,
-                            chat_id: Number(targetChatId),
-                            command: `/duyuru ${(titleText || "Özel Kart")} - ${(bodyLines || []).join(" | ")}`
-                        })
-                    });
-                } catch (e) {}
-            }
         }
 
         async function publishYtBatchNow(btn) {
-            if (!ytSuiteState.cards.length) return alert("Önce en az bir YT kimlik kartı ekleyin.");
+            if (!ytSuiteState.cards.length) return alert("Önce en az bir YT kartı ekleyin.");
             const chosenCid = Number(document.getElementById('ytTargetGroupSelect')?.value || 0);
             const targetIds = chosenCid === 0 ? (globalGroupsCache || []).map(g => Number(g.chat_id)) : [chosenCid];
             if (!targetIds.length) return alert("Hedef grup bulunamadı.");
@@ -1399,17 +1571,22 @@
 
             try {
                 saveYtSuiteState(false);
-                const introTitle = ytSuiteState.introTitle || "⚜️ YT KİMLİK KARTLARI";
-                const introLines = ytSuiteState.introMsg ? [ytSuiteState.introMsg] : ["YT kartları sırayla paylaşılıyor."];
+                const introCard = {
+                    title: ytSuiteState.introTitle || "⚜️ YT KİMLİK KARTLARI",
+                    lines: ytSuiteState.introMsg ? [ytSuiteState.introMsg] : [],
+                    mediaSrc: ytSuiteState.introMediaSrc || "",
+                    mediaKind: ytSuiteState.introMediaKind || "image"
+                };
 
                 for (const cid of targetIds) {
-                    await postCardToTargetGroup(cid, introTitle, introLines, ytSuiteState.introMediaSrc, ytSuiteState.introMediaKind, true);
+                    await postTarotCardToTargetGroup(cid, introCard, true);
                     for (const card of ytSuiteState.cards) {
-                        await postCardToTargetGroup(cid, `🪪 ${card.title || "YT Kimlik Kartı"}`, card.lines || [], card.mediaSrc, card.mediaKind, false);
+                        await postTarotCardToTargetGroup(cid, card, false);
                     }
                 }
                 playStaffSfx('ok');
-                showToast("🚀 Özel kart ve YT kimlik kartları gruba iletildi!");
+                showToast(`🚀 ${ytSuiteState.cards.length} YT kartı kart görünümünde gruba gönderildi!`);
+                if (activeDetailGroupId) await loadGroupLiveChat();
             } finally {
                 if (btn) btn.disabled = false;
             }
@@ -1427,8 +1604,8 @@
             if (btn) btn.innerText = ytSuiteState.timerRunning ? "⏹ Süreli Yayını Durdur" : "⏱ Süreli Yayını Başlat";
             if (statusTxt) {
                 statusTxt.innerText = ytSuiteState.timerRunning
-                    ? `Aktif: Her ${mins} dakikada özel kart + YT kartları gruba gönderiliyor.`
-                    : `Ayarlı aralık: ${mins} dakika • Video kartlar kesintisiz yayınlanır.`;
+                    ? `Aktif: Her ${mins} dakikada tüm YT kartları kart görünümünde gruba gönderiliyor.`
+                    : `Ayarlı aralık: ${mins} dakika • Tüm YT kartları aynı anda kart olarak paylaşılır.`;
             }
         }
 
@@ -1445,7 +1622,7 @@
             restartYtInterval();
             saveYtSuiteState(false);
             playStaffSfx('ok');
-            showToast(ytSuiteState.timerRunning ? `⏱ Süreli YT yayını her ${ytSuiteState.minutes} dakikada bir başlatıldı` : "⏹ Süreli YT yayını durduruldu");
+            showToast(ytSuiteState.timerRunning ? `⏱ Süreli toplu kart yayını her ${ytSuiteState.minutes} dakikada bir başlatıldı` : "⏹ Süreli yayın durduruldu");
         }
 
         const LOBBY_MUSIC_KEY = "gg_lobby_music_sync_v1";
@@ -1468,7 +1645,7 @@
             lobbyAudio.loop = Boolean(lobbyMusicState.loop ?? true);
             if (lobbyMusicState.src && lobbyAudio.src !== lobbyMusicState.src) lobbyAudio.src = lobbyMusicState.src;
             updateLobbyMusicUI();
-            if (lobbyMusicState.playing && lobbyMusicState.src) lobbyAudio.play().catch(() => {});
+            if (lobbyMusicState.playing && lobbyAudio.src) lobbyAudio.play().catch(() => {});
         }
 
         function broadcastLobbyMusicState(pushLocal = true) {
@@ -1611,7 +1788,7 @@
             { id: 'yt', skin: '/static/ui_ana_ekran.jpg', badge: '🪪', label: 'YT Kartları', action: () => openPort('ytCardsModal') },
             { id: 'music', skin: '/static/ui_muzik.jpg', badge: '🎵', label: 'Lobi Müziği', action: () => openPort('musicModal') },
             { id: 'logs', skin: '/static/ui_genel_log.jpg', badge: '📜', label: 'Loglar', action: () => openPort('logsModal') },
-            { id: 'sync', skin: '/static/ui_ana_ekran.jpg', badge: '🔄', label: 'Yenile', action: () => { loadAllGroups(); showToast("🔄 Güncellendi"); } }
+            { id: 'sync', skin: '/static/ui_ana_ekran.jpg', badge: '🔄', label: 'Yenile', action: () => { loadAllGroups(); syncGuardianYtCardsFromBackend(); showToast("🔄 Güncellendi"); } }
         ];
 
         function buildAppTilesGrid() {
@@ -1674,6 +1851,7 @@
                 ['home', 'staff', 'groups', 'yt', 'music'].forEach(k => document.getElementById('btab-' + k)?.classList.toggle('active', k === 'yt'));
                 loadAllGroups();
                 renderYtCardsSuite();
+                syncGuardianYtCardsFromBackend();
             }
         }
         function closePort(id) {
@@ -1709,6 +1887,7 @@
                 }
                 await loadAllGroups();
                 await loadGlobalLogs();
+                await syncGuardianYtCardsFromBackend();
             } catch (e) {}
         }
 
@@ -1772,6 +1951,24 @@
             await loadGroupDetailLogs();
         }
 
+        function renderSharedTarotBubble(cardData, fallbackMediaHtml = "") {
+            const linesHtml = (cardData.lines || [])
+                .map(l => `<div class="staff-card-sub" style="color:var(--text-main);">• ${escapeHtml(l)}</div>`)
+                .join('');
+            const mediaHtml = cardData.mediaSrc
+                ? `<div class="shared-tarot-media">${cardData.mediaKind === 'video'
+                    ? `<video src="${escapeHtml(cardData.mediaSrc)}" autoplay loop playsinline disablePictureInPicture controlsList="nodownload noplaybackrate"></video>`
+                    : `<img src="${escapeHtml(cardData.mediaSrc)}" alt="${escapeHtml(cardData.title || 'Kart')}">`}</div>`
+                : fallbackMediaHtml;
+            return `
+                <div class="shared-tarot-preview">
+                    <div class="staff-card-name">${escapeHtml(cardData.title || 'YT Kartı')}</div>
+                    ${mediaHtml}
+                    ${linesHtml}
+                </div>
+            `;
+        }
+
         function renderLiveMediaElement(m) {
             if (!m || !m.media_url) return "";
             const safeUrl = escapeHtml(m.media_url);
@@ -1794,17 +1991,22 @@
                     return;
                 }
                 const wasNearBottom = (feed.scrollHeight - feed.scrollTop - feed.clientHeight) < 60;
-                feed.innerHTML = msgs.map(m => `
-                    <div class="live-msg-bubble ${m.direction === 'outgoing' ? 'outgoing' : ''}">
-                        <div class="live-msg-head">
-                            <span>${escapeHtml(m.sender || 'Üye')}${m.pinned ? ' • 📌 SABİTLİ' : ''}</span>
-                            <span>${escapeHtml(m.timestamp || '')}</span>
+                feed.innerHTML = msgs.map(m => {
+                    const tarotObj = tryParseTarotMarker(m.text || "");
+                    const bodyContent = tarotObj
+                        ? renderSharedTarotBubble(tarotObj, m.media_url ? `<div class="shared-tarot-media">${renderLiveMediaElement(m)}</div>` : "")
+                        : `${m.text ? `<div style="color:var(--text-main); white-space:pre-wrap;">${escapeHtml(m.text)}</div>` : ''}${renderLiveMediaElement(m)}`;
+                    return `
+                        <div class="live-msg-bubble ${m.direction === 'outgoing' ? 'outgoing' : ''}">
+                            <div class="live-msg-head">
+                                <span>${escapeHtml(m.sender || 'Üye')}${m.pinned ? ' • 📌 SABİTLİ' : ''}</span>
+                                <span>${escapeHtml(m.timestamp || '')}</span>
+                            </div>
+                            ${bodyContent}
+                            ${m.btn_text && m.btn_url ? `<div class="staff-card-sub">🔘 ${escapeHtml(m.btn_text)} → ${escapeHtml(m.btn_url)}</div>` : ''}
                         </div>
-                        ${m.text ? `<div style="color:var(--text-main); white-space:pre-wrap;">${escapeHtml(m.text)}</div>` : ''}
-                        ${renderLiveMediaElement(m)}
-                        ${m.btn_text && m.btn_url ? `<div class="staff-card-sub">🔘 ${escapeHtml(m.btn_text)} → ${escapeHtml(m.btn_url)}</div>` : ''}
-                    </div>
-                `).join('');
+                    `;
+                }).join('');
                 if (wasNearBottom) feed.scrollTop = feed.scrollHeight;
             } catch (e) {}
         }
@@ -1997,15 +2199,15 @@
                             <div class="staff-card-name">${escapeHtml(s.full_name || 'Muhafız')} (@${escapeHtml(s.username || s.user_id)})</div>
                             <div class="staff-card-sub">ID: ${s.user_id} • ${escapeHtml(groupLabel)}</div>
                         </div>
-                        ${isFounder ? `<button class="yt-del-mini" onclick="removeStaff(${s.user_id})">Sil</button>` : ''}
+                        ${isFounder ? `<button type="button" class="yt-del-mini" onclick="removeStaff(${s.user_id})">Sil</button>` : ''}
                     </div>
                     <div class="status-pill-row">
                         <span class="status-chip ${banOn ? 'on' : 'off'}">BAN: ${banOn ? 'AÇIK ✅' : 'KAPALI ❌'}</span>
                         <span class="status-chip ${muteOn ? 'on' : 'off'}">MUTE: ${muteOn ? 'AÇIK ✅' : 'KAPALI ❌'}</span>
                     </div>
                     <div class="perm-btn-pair">
-                        <button class="gold-btn" onclick="toggleScopedPerm(${s.user_id}, ${cid}, 'can_ban', this)">Ban ${banOn ? 'Kapat ❌' : 'Aç ✅'}</button>
-                        <button class="gold-btn" onclick="toggleScopedPerm(${s.user_id}, ${cid}, 'can_mute', this)">Mute ${muteOn ? 'Kapat ❌' : 'Aç ✅'}</button>
+                        <button type="button" class="gold-btn" onclick="toggleScopedPerm(${s.user_id}, ${cid}, 'can_ban', this)">Ban ${banOn ? 'Kapat ❌' : 'Aç ✅'}</button>
+                        <button type="button" class="gold-btn" onclick="toggleScopedPerm(${s.user_id}, ${cid}, 'can_mute', this)">Mute ${muteOn ? 'Kapat ❌' : 'Aç ✅'}</button>
                     </div>
                 </div>
             `;
