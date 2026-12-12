@@ -55,6 +55,35 @@ _live_media_memory: dict[str, dict] = {}
 _yt_suite_by_group: dict[int, dict] = {}
 GROUP_CACHE_TTL_SEC = 300.0
 
+TELEGRAM_USERNAME_RE = re.compile(r"^@?([a-zA-Z][a-zA-Z0-9_]{3,31})$")
+
+
+def normalize_button_url(raw_target: Optional[str]) -> str:
+    """
+    Buton hedefini (URL veya @kullaniciadi) normalize eder.
+    @kullaniciadi veya kullaniciadi verilirse https://t.me/<kullaniciadi> DM bağlantısı üretir.
+    """
+    val = str(raw_target or "").strip()
+    if not val or " " in val or "\n" in val:
+        return ""
+    lowered = val.lower()
+    if lowered.startswith(("http://", "https://", "tg://")):
+        return val
+    if lowered.startswith(("t.me/", "telegram.me/")):
+        return "https://" + val
+    match = TELEGRAM_USERNAME_RE.match(val)
+    if match:
+        return f"https://t.me/{match.group(1)}"
+    return ""
+
+
+def _build_url_markup(btn_text: Optional[str], raw_target: Optional[str]) -> Optional[InlineKeyboardMarkup]:
+    label = str(btn_text or "").strip()
+    url = normalize_button_url(raw_target)
+    if not label or not url:
+        return None
+    return InlineKeyboardMarkup([[InlineKeyboardButton(text=label, url=url)]])
+
 
 def log_event(level: str, message: str):
     timestamp = datetime.now().strftime("%H:%M:%S")
@@ -281,7 +310,6 @@ async def run_yt_cards_broadcast_job(chat_id: int, suite_payload: dict):
     cards = suite_payload.get("cards") or []
 
     for tid in target_ids:
-        # 1) Önce özel duyuru kartı gönderilir
         await _deliver_card_to_group(
             current_bot,
             tid,
@@ -291,7 +319,6 @@ async def run_yt_cards_broadcast_job(chat_id: int, suite_payload: dict):
             intro_media_kind,
             pin_it=True,
         )
-        # 2) Ardından tüm YT kartları sırayla paylaşılır
         for card in cards:
             c_title = f"🪪 {str(card.get('title') or 'YT Kimlik Kartı').strip()}"
             c_lines = card.get("lines") or []
@@ -467,7 +494,7 @@ async def api_group_live_chat_send(request: Request):
             chat_id = int(data.get("chat_id", 0) or 0)
             text = str(data.get("text", "") or "").strip()
             btn_text = str(data.get("btn_text", "") or "").strip()
-            btn_url = str(data.get("btn_url", "") or "").strip()
+            btn_url = normalize_button_url(data.get("btn_url", ""))
             pin_msg = bool(data.get("pin", False))
         else:
             form = await request.form()
@@ -475,7 +502,7 @@ async def api_group_live_chat_send(request: Request):
             chat_id = int(str(form.get("chat_id", "0") or "0").strip() or 0)
             text = str(form.get("text", "") or "").strip()
             btn_text = str(form.get("btn_text", "") or "").strip()
-            btn_url = str(form.get("btn_url", "") or "").strip()
+            btn_url = normalize_button_url(form.get("btn_url", ""))
             pin_msg = str(form.get("pin", "") or "").lower() in {"1", "true", "yes", "on"}
             f_item = form.get("media_file") or form.get("file")
             if f_item is not None and getattr(f_item, "filename", ""):
@@ -495,13 +522,7 @@ async def api_group_live_chat_send(request: Request):
         return {"success": False, "error": "Dosya boyutu 25 MB sınırını aşıyor."}
 
     media_rec = _store_live_media(raw_bytes, upload_name, upload_ct) if (raw_bytes and upload_name) else None
-
-    reply_markup = None
-    if btn_text and btn_url:
-        clean_url = btn_url
-        if not clean_url.startswith(("http://", "https://", "tg://")):
-            clean_url = "https://" + clean_url
-        reply_markup = InlineKeyboardMarkup([[InlineKeyboardButton(text=btn_text, url=clean_url)]])
+    reply_markup = _build_url_markup(btn_text, btn_url)
 
     tg_sent = False
     if tg_application and tg_application.bot:
@@ -618,10 +639,13 @@ async def api_group_command(request: Request):
 
     if cmd_name == "butonlinki":
         if not arg_str:
-            return {"success": False, "error": "Kullanım: /butonlinki <url>"}
-        database.update_group_setting(chat_id, "btn_url", arg_str)
-        database.log_action(chat_id, "CMD_BTN_URL", user_id, "Panel", arg_str[:60])
-        return {"success": True, "summary": "✅ Hoş geldin buton linki güncellendi."}
+            return {"success": False, "error": "Kullanım: /butonlinki <url veya @kullaniciadi>"}
+        resolved_url = normalize_button_url(arg_str)
+        if not resolved_url:
+            return {"success": False, "error": "Geçerli bir link veya @kullaniciadi girin."}
+        database.update_group_setting(chat_id, "btn_url", resolved_url)
+        database.log_action(chat_id, "CMD_BTN_URL", user_id, "Panel", resolved_url[:60])
+        return {"success": True, "summary": f"✅ Hoş geldin butonu güncellendi ({resolved_url})."}
 
     if cmd_name == "duyurubutonmetni":
         if not arg_str:
@@ -632,10 +656,13 @@ async def api_group_command(request: Request):
 
     if cmd_name == "duyurubutonlinki":
         if not arg_str:
-            return {"success": False, "error": "Kullanım: /duyurubutonlinki <url>"}
-        database.update_group_setting(chat_id, "announcement_btn_url", arg_str)
-        database.log_action(chat_id, "CMD_ANN_BTN_URL", user_id, "Panel", arg_str[:60])
-        return {"success": True, "summary": "✅ Varsayılan duyuru buton linki güncellendi."}
+            return {"success": False, "error": "Kullanım: /duyurubutonlinki <url veya @kullaniciadi>"}
+        resolved_url = normalize_button_url(arg_str)
+        if not resolved_url:
+            return {"success": False, "error": "Geçerli bir link veya @kullaniciadi girin."}
+        database.update_group_setting(chat_id, "announcement_btn_url", resolved_url)
+        database.log_action(chat_id, "CMD_ANN_BTN_URL", user_id, "Panel", resolved_url[:60])
+        return {"success": True, "summary": f"✅ Varsayılan duyuru butonu güncellendi ({resolved_url})."}
 
     if cmd_name == "duyuru":
         def_settings = database.get_announcement_settings(chat_id)
@@ -652,10 +679,8 @@ async def api_group_command(request: Request):
         if not msg_text and not media_rec:
             return {"success": False, "error": "Duyuru metni veya medya belirtin."}
 
-        reply_markup = None
-        if btn_text and btn_url:
-            clean_url = btn_url if btn_url.startswith(("http://", "https://", "tg://")) else f"https://{btn_url}"
-            reply_markup = InlineKeyboardMarkup([[InlineKeyboardButton(text=btn_text, url=clean_url)]])
+        resolved_url = normalize_button_url(btn_url)
+        reply_markup = _build_url_markup(btn_text, resolved_url)
 
         if bot:
             if media_rec:
@@ -677,7 +702,16 @@ async def api_group_command(request: Request):
                 except Exception:
                     pass
 
-        database.save_template_db(chat_id, "announcement", f"Panel Duyuru: {(msg_text or upload_name)[:24]}", msg_text, media_rec["url"] if media_rec else "", btn_text, btn_url, 0)
+        database.save_template_db(
+            chat_id,
+            "announcement",
+            f"Panel Duyuru: {(msg_text or upload_name)[:24]}",
+            msg_text,
+            media_rec["url"] if media_rec else "",
+            btn_text,
+            resolved_url,
+            0,
+        )
         _append_live_chat_item(
             chat_id,
             {
@@ -690,8 +724,8 @@ async def api_group_command(request: Request):
                 "media_kind": media_rec["kind"] if media_rec else "",
                 "media_url": media_rec["url"] if media_rec else "",
                 "media_name": media_rec["filename"] if media_rec else "",
-                "btn_text": btn_text,
-                "btn_url": btn_url,
+                "btn_text": btn_text if resolved_url else "",
+                "btn_url": resolved_url,
                 "pinned": True,
                 "timestamp": datetime.now().strftime("%H:%M:%S"),
             },
@@ -736,6 +770,7 @@ async def api_group_command(request: Request):
             btn_text = sched_settings.get("scheduled_btn_text", "")
         if not btn_url:
             btn_url = sched_settings.get("scheduled_btn_url", "")
+        resolved_url = normalize_button_url(btn_url)
 
         media_url = media_rec["url"] if media_rec else ""
         job_id = hashlib.md5(f"{chat_id}_{minutes}_{msg_text[:20]}_{media_url[-12:]}".encode()).hexdigest()
@@ -743,12 +778,12 @@ async def api_group_command(request: Request):
             send_periodic_announcement,
             "interval",
             minutes=minutes,
-            args=[bot, chat_id, msg_text, btn_text, btn_url, media_url],
+            args=[bot, chat_id, msg_text, btn_text, resolved_url, media_url],
             id=job_id,
             replace_existing=True,
         )
-        database.save_scheduled_job(job_id, chat_id, minutes, msg_text, btn_text, btn_url, media_url)
-        database.save_template_db(chat_id, "schedule", f"Panel Zamanlı ({minutes}dk)", msg_text, media_url, btn_text, btn_url, minutes)
+        database.save_scheduled_job(job_id, chat_id, minutes, msg_text, btn_text, resolved_url, media_url)
+        database.save_template_db(chat_id, "schedule", f"Panel Zamanlı ({minutes}dk)", msg_text, media_url, btn_text, resolved_url, minutes)
         database.log_action(chat_id, "CMD_ZAMANLA", user_id, "Panel", f"Her {minutes} dk başlatıldı.")
         return {"success": True, "summary": f"⏰ Her {minutes} dakikada bir çalışacak duyuru başlatıldı."}
 
@@ -1091,6 +1126,7 @@ async def api_update_settings(request: Request):
         if not database.is_authorized_staff(user_id) and not _is_founder_id(user_id):
             return {"success": False, "error": "Yetkisiz!"}
         if chat_id:
+            url_keys = {"btn_url", "announcement_btn_url", "scheduled_btn_url"}
             for key in [
                 "welcome_msg",
                 "btn_text",
@@ -1102,7 +1138,8 @@ async def api_update_settings(request: Request):
                 "scheduled_btn_url",
             ]:
                 if key in data:
-                    database.update_group_setting(chat_id, key, data[key])
+                    val = normalize_button_url(data[key]) if key in url_keys else data[key]
+                    database.update_group_setting(chat_id, key, val)
         return {"success": True}
     except Exception as e:
         return {"success": False, "error": str(e)}
@@ -1136,6 +1173,7 @@ async def api_save_announcement(data: TemplateData):
         founder = _is_founder_id(data.user_id)
         if not database.is_authorized_staff(data.user_id) and not founder:
             return {"success": False, "error": "Yetkisiz!"}
+        resolved_url = normalize_button_url(data.btn_url)
         database.save_template_db(
             data.chat_id,
             "announcement",
@@ -1143,7 +1181,7 @@ async def api_save_announcement(data: TemplateData):
             data.msg,
             data.media,
             data.btn_text,
-            data.btn_url,
+            resolved_url,
             0,
             data.template_id,
         )
@@ -1159,6 +1197,7 @@ async def api_save_schedule(data: TemplateData):
         founder = _is_founder_id(data.user_id)
         if not database.is_authorized_staff(data.user_id) and not founder:
             return {"success": False, "error": "Yetkisiz!"}
+        resolved_url = normalize_button_url(data.btn_url)
         database.save_template_db(
             data.chat_id,
             "schedule",
@@ -1166,7 +1205,7 @@ async def api_save_schedule(data: TemplateData):
             data.msg,
             data.media,
             data.btn_text,
-            data.btn_url,
+            resolved_url,
             data.mins,
             data.template_id,
         )
@@ -1280,7 +1319,7 @@ async def get_target_user(update: Update, context: ContextTypes.DEFAULT_TYPE):
         return target
     if context.args:
         clean_arg = context.args[0].strip().lstrip("@").lower()
-        if clean_arg.isdigit() or (clean_arg.startswith("-") and clean_arg[1:].isdigit()):
+        if clean_arg.isdigit() or (clean_arg.startswith("-") and clean_target[1:].isdigit()):
             try:
                 member = await context.bot.get_chat_member(chat_id, int(clean_arg))
                 return member.user
@@ -1311,7 +1350,6 @@ async def send_periodic_announcement(bot, chat_id, text, btn_text, btn_url, medi
         current_bot = bot or (tg_application and tg_application.bot)
         if not current_bot:
             return
-        reply_markup = None
         if not btn_text or not btn_url:
             sched_settings = database.get_announcement_settings(chat_id)
             if not btn_text:
@@ -1319,12 +1357,7 @@ async def send_periodic_announcement(bot, chat_id, text, btn_text, btn_url, medi
             if not btn_url:
                 btn_url = sched_settings.get("scheduled_btn_url", "")
 
-        if btn_text and btn_url:
-            clean_url = str(btn_url).strip()
-            if " " not in clean_url and "\n" not in clean_url:
-                if not clean_url.startswith(("http://", "https://", "tg://")):
-                    clean_url = "https://" + clean_url
-                reply_markup = InlineKeyboardMarkup([[InlineKeyboardButton(text=btn_text, url=clean_url)]])
+        reply_markup = _build_url_markup(btn_text, btn_url)
 
         media_str = str(media_url or "").strip()
         if media_str.startswith("/api/group/media/"):
@@ -1368,13 +1401,13 @@ async def cmd_start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "📜 Yönetici Komutları:\n"
         "- /welcome <mesaj> - Hoş geldin mesajı\n"
         "- /butonmetni <yazı> - Hoş geldin butonu yazısı\n"
-        "- /butonlinki <url> - Hoş geldin butonu linki\n"
+        "- /butonlinki <url veya @kullaniciadi> - Hoş geldin butonu linki / DM\n"
         "- /duyuru <mesaj> - Duyuru gönder (Otomatik Pinlenir)\n"
-        "- /duyuru <mesaj> | <buton metni> | <link> - Özel butonlu duyuru\n"
+        "- /duyuru <mesaj> | <buton metni> | <link veya @kullaniciadi> - Özel butonlu duyuru\n"
         "- /duyurubutonmetni <yazı> - Varsayılan duyuru butonu yazısı\n"
-        "- /duyurubutonlinki <url> - Varsayılan duyuru butonu linki\n"
+        "- /duyurubutonlinki <url veya @kullaniciadi> - Varsayılan duyuru butonu linki / DM\n"
         "- /zamanla <dakika> <mesaj> - Periyodik duyuru başlat\n"
-        "- /zamanla <dakika> | <mesaj> | <buton metni> | <link> - Butonlu periyodik duyuru\n"
+        "- /zamanla <dakika> | <mesaj> | <buton metni> | <link veya @kullaniciadi> - Butonlu periyodik duyuru\n"
         "- /zamanladur veya /zamanla dur - Zamanlanmış paylaşımı durdur\n"
         "- /defol <kullanıcı> - Banla\n"
         "- /undefol <kullanıcı> - Ban kaldır\n"
@@ -1421,8 +1454,12 @@ async def cmd_butonlinki(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if not await is_user_admin(update, context):
         return
     if context.args:
-        database.update_group_setting(update.effective_chat.id, "btn_url", context.args[0].strip())
-        await send_auto_delete_message(context, update.effective_chat.id, "✅ Hoş geldin buton linki güncellendi!", 4)
+        resolved = normalize_button_url(context.args[0])
+        if resolved:
+            database.update_group_setting(update.effective_chat.id, "btn_url", resolved)
+            await send_auto_delete_message(context, update.effective_chat.id, "✅ Hoş geldin buton hedefi güncellendi!", 4)
+        else:
+            await send_auto_delete_message(context, update.effective_chat.id, "❌ Geçerli link veya @kullaniciadi girin!", 4)
     try:
         await update.message.delete()
     except Exception:
@@ -1446,8 +1483,12 @@ async def cmd_duyurubutonlinki(update: Update, context: ContextTypes.DEFAULT_TYP
     if not await is_user_admin(update, context):
         return
     if context.args:
-        database.update_group_setting(update.effective_chat.id, "announcement_btn_url", context.args[0].strip())
-        await send_auto_delete_message(context, update.effective_chat.id, "✅ Duyuru buton linki güncellendi!", 4)
+        resolved = normalize_button_url(context.args[0])
+        if resolved:
+            database.update_group_setting(update.effective_chat.id, "announcement_btn_url", resolved)
+            await send_auto_delete_message(context, update.effective_chat.id, "✅ Duyuru buton hedefi güncellendi!", 4)
+        else:
+            await send_auto_delete_message(context, update.effective_chat.id, "❌ Geçerli link veya @kullaniciadi girin!", 4)
     try:
         await update.message.delete()
     except Exception:
@@ -1492,12 +1533,8 @@ async def cmd_duyuru(update: Update, context: ContextTypes.DEFAULT_TYPE):
         if len(parts) > 2 and parts[2]:
             btn_url = parts[2]
 
-    reply_markup = None
-    if btn_text and btn_url:
-        clean_url = str(btn_url).strip()
-        if not clean_url.startswith(("http://", "https://", "tg://")):
-            clean_url = "https://" + clean_url
-        reply_markup = InlineKeyboardMarkup([[InlineKeyboardButton(text=btn_text, url=clean_url)]])
+    resolved_url = normalize_button_url(btn_url)
+    reply_markup = _build_url_markup(btn_text, resolved_url)
 
     try:
         stored_media = ""
@@ -1535,7 +1572,7 @@ async def cmd_duyuru(update: Update, context: ContextTypes.DEFAULT_TYPE):
         )
 
         auto_name = f"Chat Duyurusu: {msg_text[:20]}..." if msg_text else "Chat Duyurusu"
-        database.save_template_db(chat_id, "announcement", auto_name, msg_text, stored_media, btn_text, btn_url, 0)
+        database.save_template_db(chat_id, "announcement", auto_name, msg_text, stored_media, btn_text, resolved_url, 0)
     except Exception as e:
         logger.error(f"Duyuru hata: {e}")
     try:
@@ -1628,20 +1665,21 @@ async def cmd_zamanla(update: Update, context: ContextTypes.DEFAULT_TYPE):
             btn_text = sched_settings.get("scheduled_btn_text", "")
         if not btn_url:
             btn_url = sched_settings.get("scheduled_btn_url", "")
+    resolved_url = normalize_button_url(btn_url)
 
     job_id = hashlib.md5(f"{chat_id}_{minutes}_{msg_text[:20]}_{media_url[-12:]}".encode()).hexdigest()
     scheduler.add_job(
         send_periodic_announcement,
         "interval",
         minutes=minutes,
-        args=[context.bot, chat_id, msg_text, btn_text, btn_url, media_url],
+        args=[context.bot, chat_id, msg_text, btn_text, resolved_url, media_url],
         id=job_id,
         replace_existing=True,
     )
 
-    database.save_scheduled_job(job_id, chat_id, minutes, msg_text, btn_text, btn_url, media_url)
+    database.save_scheduled_job(job_id, chat_id, minutes, msg_text, btn_text, resolved_url, media_url)
     auto_name = f"Chat Zamanlı ({minutes}dk): {msg_text[:15]}..." if msg_text else f"Periyodik {minutes}dk"
-    database.save_template_db(chat_id, "schedule", auto_name, msg_text, media_url, btn_text, btn_url, minutes)
+    database.save_template_db(chat_id, "schedule", auto_name, msg_text, media_url, btn_text, resolved_url, minutes)
 
     admin_user = update.effective_user
     database.log_action(
