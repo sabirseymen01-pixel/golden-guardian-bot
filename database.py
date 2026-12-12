@@ -40,6 +40,7 @@ def save_yt_suite_db(chat_id: int, payload: dict):
             "introMsg": str(payload.get("introMsg") or ""),
             "introMediaSrc": str(payload.get("introMediaSrc") or ""),
             "introMediaKind": str(payload.get("introMediaKind") or ""),
+            "introMediaName": str(payload.get("introMediaName") or ""),
             "minutes": max(1, int(payload.get("minutes") or 15)),
             "timerRunning": bool(payload.get("timerRunning", False)),
             "updated_at": _now_str(),
@@ -63,6 +64,51 @@ def get_all_yt_suites_db() -> list:
         return list(yt_suites_col.find({}, {"_id": 0}))
     except Exception:
         return []
+
+
+def get_merged_yt_suite(chat_id: int = 0) -> dict:
+    cid = int(chat_id or 0)
+    primary = get_yt_suite_db(cid) or {}
+    all_suites = get_all_yt_suites_db()
+
+    merged_cards: list[dict] = []
+    seen_keys: set[str] = set()
+
+    def _add_cards(card_list: list):
+        for idx, c in enumerate(card_list or []):
+            if not isinstance(c, dict):
+                continue
+            card_id = str(c.get("id") or c.get("_id") or c.get("yt_id") or "").strip()
+            title = str(c.get("title") or c.get("name") or "").strip()
+            dedup_key = f"id:{card_id}" if card_id else f"title:{title.lower()}::{idx}"
+            if dedup_key in seen_keys:
+                continue
+            seen_keys.add(dedup_key)
+            merged_cards.append({
+                **c,
+                "id": card_id or f"yt_{idx}",
+                "title": title or f"YT Kart #{len(merged_cards) + 1}",
+                "lines": list(c.get("lines") or []),
+                "mediaSrc": str(c.get("mediaSrc") or ""),
+                "mediaKind": str(c.get("mediaKind") or "image"),
+            })
+
+    _add_cards(primary.get("cards") or [])
+    for suite in all_suites:
+        if int(suite.get("chat_id", 0) or 0) != cid:
+            _add_cards(suite.get("cards") or [])
+
+    return {
+        "chat_id": cid,
+        "cards": merged_cards,
+        "introTitle": str(primary.get("introTitle") or "⚜️ YT KİMLİK KARTLARI YAYINI"),
+        "introMsg": str(primary.get("introMsg") or ""),
+        "introMediaSrc": str(primary.get("introMediaSrc") or ""),
+        "introMediaKind": str(primary.get("introMediaKind") or ""),
+        "introMediaName": str(primary.get("introMediaName") or ""),
+        "minutes": max(1, int(primary.get("minutes") or 15)),
+        "timerRunning": bool(primary.get("timerRunning", False)),
+    }
 
 
 def save_group_live_message(chat_id: int, item: dict):
